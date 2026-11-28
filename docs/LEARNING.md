@@ -2,7 +2,7 @@
 
 Claude reads this to decide what to explain (skip **owned** concepts) and what it may write for you (a pattern marked **owned** moves to the delegate zone).
 
-Status: `new` (not done yet) · `practiced` (done once, with help) · `owned` (done it, can explain it without notes; set by Karim after a teach-back in `/ship`)
+Status: `new` (not done yet) · `practiced` (done once, with help) · `owned` (done it, can explain it without notes; set by Karim after a teach-back in `/ship-user`)
 
 Seeded from the decisions log. Adjust the statuses honestly; only you can promote something to `owned`.
 
@@ -32,7 +32,7 @@ Seeded from the decisions log. Adjust the statuses honestly; only you can promot
 
 ## Teach-back log
 
-Short answers you gave in `/ship`, kept so you can see progress. Newest first.
+Short answers you gave in `/ship-user`, kept so you can see progress. Newest first.
 
 - 2026-11-24 · 1d login/logout · _Minutes left on the dashboard:_ partly. No new service or query needed (extend the existing Tenant `select` in `getAccountSummary`); the part inside `<Suspense>` runs at request time, only the fallback is prerendered.
 - 2026-11-24 · 1d login/logout · _`global` signOut while Supabase is unreachable:_ right (cookies stay, she's still logged in). Added: she sees `/login` and wrongly believes she's logged out; on a shared computer the next person gets her account.
