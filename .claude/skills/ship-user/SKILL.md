@@ -1,5 +1,5 @@
 ---
-name: ship
+name: ship-user
 description: Finish a slice. Runs the full CI check locally, proposes commits for Karim to run, updates roadmap.md, and runs a short teach-back that updates docs/LEARNING.md.
 disable-model-invocation: true
 allowed-tools: Bash(npm run format:check) Bash(npm run lint) Bash(npm run typecheck) Bash(npm run test:unit) Bash(npm run test:integration) Bash(npm run build) Bash(git status *) Bash(git diff *) Bash(git log *)

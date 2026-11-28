@@ -32,4 +32,4 @@ Read the full diff with `git diff main...HEAD` (or the base in $ARGUMENTS) and o
 
 - Findings ranked **blocker / should-fix / nit**, each with `file:line`, the concrete scenario that breaks ("two requests with the same invite at the same time → …"), and a question or hint toward the fix. **Do not write the fixed code.**
 - One thing done well, specifically (so he knows what to keep doing).
-- If there are no blockers: "Ready for `/ship`."
+- If there are no blockers: "Ready for `/ship-user`."
