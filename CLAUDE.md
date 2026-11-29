@@ -27,7 +27,7 @@ Karim is a junior backend engineer building this to become a strong engineer, le
 
 - **Commit small, as you go.** Whenever a step goes green (a test passes, a function is finished, a refactor is complete), Claude says so right away and gives the exact `git add <paths>` + Conventional Commit (`feat(auth): add logout action`). Don't wait for `/ship-user`.
 - **PRs stay small: one concern per PR, about ≤ 400 changed lines excluding tests** (lockfiles and generated files don't count either). One concern is the real rule; the number is a warning signal. Don't split one cohesive flow (e.g. login → dashboard → logout) just to hit a number, and don't leave `main` broken between PRs. Decide the split at `/kickoff`: if the plan already holds two concerns, start two branches then. Claude tells Karim **"time to open a PR"** when the slice's tests pass, and warns early when the branch passes ~400 non-test lines or starts mixing concerns (feature + refactor, code + tooling), with a suggested split.
-- Tooling and docs changes go in their own `chore/` or `docs/` PR, not inside a feature branch.
+- A slice's own `docs/roadmap.md` / `docs/LEARNING.md` updates go in that slice's PR as its last `docs(...)` commit. Unrelated tooling or docs changes (workflow, skills, other chunks) get their own `chore/` or `docs/` PR.
 
 **Workflows (skills):** `/status` where am I? · `/kickoff` start a slice · `/hint` stuck · `/review` review my diff · `/decide` design question · `/ship-user` checks, commits, PR, roadmap + learning update.
 
