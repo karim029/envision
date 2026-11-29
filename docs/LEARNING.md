@@ -24,6 +24,11 @@ Seeded from the decisions log. Adjust the statuses honestly; only you can promot
 | Protected pages (`requireAuthContext` in a page loader), logout          | practiced | `dashboard/page.tsx`, `auth/actions.ts` (PR #14) |
 | Cache Components: `<Suspense>`, `connection()`, prefetch vs request time | practiced | `require-auth-context.ts` (PR #14)               |
 | Tenant-scoped service reads (`id` + `tenantId`, cross-tenant test)       | practiced | `account-service.ts` (PR #14)                    |
+| Health check: DB ping + timeout (`Promise.race`), 503 for monitors       | practiced | `health-service.ts` (PR #20)                     |
+| Monitoring a separate process (worker health, alerts)                    | new       | Chunk 4                                          |
+| **Design:** contract from rules (types, signature, tests), scored /4     | new       | first: `finalizeSession` (Chunk 2a)              |
+| **Design:** design note (data flow, transactions, concurrency, queries)  | new       | Chunk 2a                                         |
+| **Design:** scoping a slice (Done Gate, split, what to park)             | new       | Chunk 2b                                         |
 | Postgres concurrency under load (`Promise.all` races)                    | new       | Chunk 2                                          |
 | LiveKit tokens, rooms, webhooks                                          | new       | Chunk 4                                          |
 | Voice agent pipeline (STT → LLM → TTS)                                   | new       | Chunk 4                                          |
@@ -33,6 +38,10 @@ Seeded from the decisions log. Adjust the statuses honestly; only you can promot
 ## Teach-back log
 
 Short answers you gave in `/ship-user`, kept so you can see progress. Newest first.
+
+- 2026-11-29 · 1e health/keep-alive · _Worker on another server, how do you know it's down:_ didn't know (new concept). Answer: each process reports its own health; `/api/health` must not check the worker, or a worker outage would make the web app look down too.
+- 2026-11-29 · 1e health/keep-alive · _200 + error body instead of 503:_ partly ("assumes the DB works"). Added the concrete break: `curl --fail` only fails on status ≥ 400, so keep-alive stays green while the DB is down, no email is sent, and you find out from a tester.
+- 2026-11-29 · 1e health/keep-alive · _Why inject `ping`:_ right (fake ping in tests). Added: a real DB can't be made to fail or hang on demand without breaking other tests; the default param keeps the route's call simple, `dbHealthCheck()`.
 
 - 2026-11-24 · 1d login/logout · _Minutes left on the dashboard:_ partly. No new service or query needed (extend the existing Tenant `select` in `getAccountSummary`); the part inside `<Suspense>` runs at request time, only the fallback is prerendered.
 - 2026-11-24 · 1d login/logout · _`global` signOut while Supabase is unreachable:_ right (cookies stay, she's still logged in). Added: she sees `/login` and wrongly believes she's logged out; on a shared computer the next person gets her account.
