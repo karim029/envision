@@ -1,4 +1,7 @@
-const ONE_MINUTE_IN_SECONDS: number = 60;
+import { SessionStatus } from "@/generated/prisma/enums";
+import { prisma } from "@/server/db/client";
+
+const ONE_MINUTE_IN_SECONDS = 60;
 
 export function minutesForDuration(seconds: number): number {
   if (seconds < 0) {
@@ -27,5 +30,84 @@ export type FinalizeSessionInput = {
 export async function finalizeSession(
   input: FinalizeSessionInput,
 ): Promise<FinalizeSessionResult> {
-  throw new Error("TODO: implement");
+  const cost = minutesForDuration(input.durationSeconds);
+
+  const result = await prisma.$transaction(
+    async (tx): Promise<FinalizeSessionResult> => {
+      const completedRows = await tx.interviewSession.updateManyAndReturn({
+        where: {
+          id: input.sessionId,
+          status: SessionStatus.IN_PROGRESS,
+        },
+        data: {
+          status: SessionStatus.COMPLETED,
+        },
+        select: {
+          tenantId: true,
+        },
+      });
+      if (completedRows.length === 0) {
+        const session = await tx.interviewSession.findUnique({
+          where: {
+            id: input.sessionId,
+          },
+          select: {
+            status: true,
+          },
+        });
+        if (!session || session.status === SessionStatus.PENDING) {
+          return {
+            result: "not_finalizable",
+          };
+        } else {
+          return {
+            result: "already_finalized",
+          };
+        }
+      }
+      const tenantId = completedRows[0].tenantId;
+      const { count } = await tx.tenant.updateMany({
+        where: {
+          id: tenantId,
+          minutesBalance: {
+            gte: cost,
+          },
+        },
+        data: {
+          minutesBalance: {
+            decrement: cost,
+          },
+        },
+      });
+      let minutesCharged = 0;
+
+      if (count === 0) {
+        const { minutesBalance } = await tx.tenant.findUniqueOrThrow({
+          select: {
+            minutesBalance: true,
+          },
+          where: {
+            id: tenantId,
+          },
+        });
+        minutesCharged = minutesBalance;
+        await tx.tenant.update({
+          where: {
+            id: tenantId,
+          },
+          data: {
+            minutesBalance: 0,
+          },
+        });
+      } else {
+        minutesCharged = cost;
+      }
+      return {
+        result: "finalized",
+        minutesCharged,
+        tenantId,
+      };
+    },
+  );
+  return result;
 }
