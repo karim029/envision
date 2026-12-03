@@ -20,7 +20,7 @@ Build strictly in order. A chunk is done when its **Done Gate** passes. Progress
 
 ## Chunk 3: Document parsing & candidate persona
 
-- **Goal:** In-memory CV parser (PDF only, PDF library behind an injected adapter; size limit, reject `< 100` extracted chars); JD is pasted text with length validation; XML-delimited persona prompt builder (`<candidate_cv>`, `<job_description>`). See roadmap 2026-12-03 (D6).
+- **Goal:** In-memory CV parser (PDF only, `unpdf` called directly inside `parseCv`, its errors translated to our result type; size limit, reject `< 100` extracted chars); JD is pasted text with length validation; XML-delimited persona prompt builder (`<candidate_cv>`, `<job_description>`). See roadmap 2026-12-03 (D6).
 - **Done Gate:** Unit tests cover scanned-PDF rejection, prompt-injection containment, strict persona instructions.
 
 ## Chunk 4: Mic check, LiveKit rooms & voice worker
