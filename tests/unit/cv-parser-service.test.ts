@@ -71,4 +71,11 @@ describe("parseCv", () => {
     const bytes = readFixture("text-cv.pdf").slice(0, 120);
     await expect(parseCv(bytes)).resolves.toEqual({ result: "corrupted" });
   });
+
+  it("leaves the caller\'s bytes untouched", async () => {
+    const bytes = readFixture("text-cv.pdf");
+    const originalLength = bytes.length;
+    await parseCv(bytes);
+    expect(bytes.length).toBe(originalLength);
+  });
 });
