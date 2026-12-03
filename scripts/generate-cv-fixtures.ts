@@ -3,6 +3,8 @@
  *   tests/fixtures/cv/text-cv.pdf      a normal exported CV (has a text layer)
  *   tests/fixtures/cv/scanned-cv.pdf   one image, no text layer (what a scanner produces)
  *   tests/fixtures/cv/password-cv.pdf  encrypted with a user password (AES-256, R5)
+ *   tests/fixtures/cv/whitespace-cv.pdf  ~160 characters of text, only 80 non-whitespace
+ *   tests/fixtures/cv/99-chars-cv.pdf / 100-chars-cv.pdf  the minimum-text boundary
  *
  * Built by hand (no PDF tool needed) so the bytes are reproducible. Run:
  *   npx tsx scripts/generate-cv-fixtures.ts
@@ -40,21 +42,40 @@ const catalogAndPage = (resources: string) => [
   `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources ${resources} /Contents 4 0 R >>`,
 ];
 
-function textCv(): Buffer {
-  const lines = [
-    "Jane Doe - Senior Backend Engineer",
-    "Experience: 6 years building payment APIs in Node.js and PostgreSQL.",
-    "Led the migration of a monolith billing system to event-driven services.",
-    "Skills: TypeScript, SQL, system design, mentoring junior engineers.",
-  ];
+/** One page with a text layer: each string is drawn on its own line. */
+function textPdf(lines: string[]): Buffer {
   const content = lines
-    .map((line, i) => `BT /F1 12 Tf 72 ${720 - i * 20} Td (${line}) Tj ET`)
+    .map((line, i) => `BT /F1 12 Tf 72 ${720 - i * 14} Td (${line}) Tj ET`)
     .join("\n");
   return buildPdf([
     ...catalogAndPage("<< /Font << /F1 5 0 R >> >>"),
     stream("", content),
     "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
   ]);
+}
+
+function textCv(): Buffer {
+  return textPdf([
+    "Jane Doe - Senior Backend Engineer",
+    "Experience: 6 years building payment APIs in Node.js and PostgreSQL.",
+    "Led the migration of a monolith billing system to event-driven services.",
+    "Skills: TypeScript, SQL, system design, mentoring junior engineers.",
+  ]);
+}
+
+/** Lots of whitespace, few real characters: like page numbers on scanned pages. */
+function whitespaceCv(): Buffer {
+  // 40 lines of "1      2": unpdf returns ~160 characters, but only 80 that are not whitespace.
+  return textPdf(Array.from({ length: 40 }, () => "1      2"));
+}
+
+/** Exactly `count` non-whitespace characters, spread over lines of 10. */
+function nonWhitespaceCv(count: number): Buffer {
+  const lines: string[] = [];
+  for (let left = count; left > 0; left -= 10) {
+    lines.push("x".repeat(Math.min(10, left)).split("").join(" "));
+  }
+  return textPdf(lines);
 }
 
 function scannedCv(): Buffer {
@@ -95,4 +116,7 @@ mkdirSync(OUT_DIR, { recursive: true });
 writeFileSync(join(OUT_DIR, "text-cv.pdf"), textCv());
 writeFileSync(join(OUT_DIR, "scanned-cv.pdf"), scannedCv());
 writeFileSync(join(OUT_DIR, "password-cv.pdf"), passwordCv());
-console.log(`Wrote 3 fixtures to ${OUT_DIR}`);
+writeFileSync(join(OUT_DIR, "whitespace-cv.pdf"), whitespaceCv());
+writeFileSync(join(OUT_DIR, "99-chars-cv.pdf"), nonWhitespaceCv(99));
+writeFileSync(join(OUT_DIR, "100-chars-cv.pdf"), nonWhitespaceCv(100));
+console.log(`Wrote 6 fixtures to ${OUT_DIR}`);

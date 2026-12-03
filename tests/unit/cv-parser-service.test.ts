@@ -40,6 +40,25 @@ describe("parseCv", () => {
     await expect(parseCv(bytes)).resolves.toEqual({ result: "scanned_pdf" });
   });
 
+  it("returns scanned_pdf when the text is mostly whitespace", async () => {
+    // ~160 characters come back, but only 80 of them are not whitespace.
+    const bytes = readFixture("whitespace-cv.pdf");
+    await expect(parseCv(bytes)).resolves.toEqual({ result: "scanned_pdf" });
+  });
+
+  it("returns scanned_pdf when there are 99 non-whitespace characters", async () => {
+    const bytes = readFixture("99-chars-cv.pdf");
+    await expect(parseCv(bytes)).resolves.toEqual({ result: "scanned_pdf" });
+  });
+
+  it("returns parsed when there are exactly 100 non-whitespace characters", async () => {
+    const bytes = readFixture("100-chars-cv.pdf");
+    await expect(parseCv(bytes)).resolves.toEqual({
+      result: "parsed",
+      text: expect.any(String),
+    });
+  });
+
   it("returns password_protected when the PDF needs a password to open", async () => {
     const bytes = readFixture("password-cv.pdf");
     await expect(parseCv(bytes)).resolves.toEqual({
