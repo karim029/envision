@@ -6,38 +6,44 @@ Status: `new` (not done yet) · `practiced` (done once, with help) · `owned` (d
 
 Seeded from the decisions log. Adjust the statuses honestly; only you can promote something to `owned`.
 
-| Concept / pattern                                                        | Status    | Evidence (file, PR or commit)                    |
-| ------------------------------------------------------------------------ | --------- | ------------------------------------------------ |
-| Zod env validation, fail at build                                        | practiced | `src/env.ts`                                     |
-| Route Handler (`app/api/*/route.ts`)                                     | practiced | `/api/health`, `/auth/confirm`                   |
-| Prisma migrations (`migrate dev` / `deploy`), RLS by hand                | practiced | init migration                                   |
-| Vitest integration harness (`_test` guard, truncate, serial)             | practiced | `tests/integration/`                             |
-| Interactive `$transaction` + conditional `updateMany` claim              | practiced | `onboardTenant`                                  |
-| READ COMMITTED visibility / "on conflict, re-read"                       | practiced | `onboardTenant`                                  |
-| Supabase SSR auth: `getClaims`, `verifyOtp` + `token_hash`               | practiced | `/auth/confirm`                                  |
-| Server Component page (data loaded on the server)                        | practiced | `signup/page.tsx` (invite check on load)         |
-| Server Actions + `useActionState` forms                                  | practiced | `signup/actions.ts`, `login/actions.ts`          |
-| Proxy (`src/proxy.ts`, formerly middleware) session refresh              | practiced | `src/proxy.ts`, `lib/supabase/proxy.ts`          |
-| Adapter pattern: wrap a vendor SDK, unit-test the mapping                | practiced | `log-in-adapter.ts`, `sign-up-adapter.ts`        |
-| Ports & adapters: inject vendor capabilities into services               | practiced | `signUpWithInvite(fields, { signUp })`           |
-| Expand → migrate → contract migrations on live data                      | new       | after beta data exists                           |
-| Protected pages (`requireAuthContext` in a page loader), logout          | practiced | `dashboard/page.tsx`, `auth/actions.ts` (PR #14) |
-| Cache Components: `<Suspense>`, `connection()`, prefetch vs request time | practiced | `require-auth-context.ts` (PR #14)               |
-| Tenant-scoped service reads (`id` + `tenantId`, cross-tenant test)       | practiced | `account-service.ts` (PR #14)                    |
-| Health check: DB ping + timeout (`Promise.race`), 503 for monitors       | practiced | `health-service.ts` (PR #20)                     |
-| Monitoring a separate process (worker health, alerts)                    | new       | Chunk 4                                          |
-| **Design:** contract from rules (types, signature, tests), scored /4     | new       | first: `finalizeSession` (Chunk 2a)              |
-| **Design:** design note (data flow, transactions, concurrency, queries)  | new       | Chunk 2a                                         |
-| **Design:** scoping a slice (Done Gate, split, what to park)             | new       | Chunk 2b                                         |
-| Postgres concurrency under load (`Promise.all` races)                    | new       | Chunk 2                                          |
-| LiveKit tokens, rooms, webhooks                                          | new       | Chunk 4                                          |
-| Voice agent pipeline (STT → LLM → TTS)                                   | new       | Chunk 4                                          |
-| Background jobs / retries (Inngest)                                      | new       | Chunk 5                                          |
-| LLM structured outputs                                                   | new       | Chunk 5                                          |
+| Concept / pattern                                                                 | Status    | Evidence (file, PR or commit)                                 |
+| --------------------------------------------------------------------------------- | --------- | ------------------------------------------------------------- |
+| Zod env validation, fail at build                                                 | practiced | `src/env.ts`                                                  |
+| Route Handler (`app/api/*/route.ts`)                                              | practiced | `/api/health`, `/auth/confirm`                                |
+| Prisma migrations (`migrate dev` / `deploy`), RLS by hand                         | practiced | init migration                                                |
+| Vitest integration harness (`_test` guard, truncate, serial)                      | practiced | `tests/integration/`                                          |
+| Interactive `$transaction` + conditional `updateMany` claim                       | practiced | `onboardTenant`, `finalizeSession`                            |
+| READ COMMITTED visibility / "on conflict, re-read"                                | practiced | `onboardTenant`, `finalizeSession`                            |
+| Supabase SSR auth: `getClaims`, `verifyOtp` + `token_hash`                        | practiced | `/auth/confirm`                                               |
+| Server Component page (data loaded on the server)                                 | practiced | `signup/page.tsx` (invite check on load)                      |
+| Server Actions + `useActionState` forms                                           | practiced | `signup/actions.ts`, `login/actions.ts`                       |
+| Proxy (`src/proxy.ts`, formerly middleware) session refresh                       | practiced | `src/proxy.ts`, `lib/supabase/proxy.ts`                       |
+| Adapter pattern: wrap a vendor SDK, unit-test the mapping                         | practiced | `log-in-adapter.ts`, `sign-up-adapter.ts`                     |
+| Ports & adapters: inject vendor capabilities into services                        | practiced | `signUpWithInvite(fields, { signUp })`                        |
+| Expand → migrate → contract migrations on live data                               | new       | after beta data exists                                        |
+| Protected pages (`requireAuthContext` in a page loader), logout                   | practiced | `dashboard/page.tsx`, `auth/actions.ts` (PR #14)              |
+| Cache Components: `<Suspense>`, `connection()`, prefetch vs request time          | practiced | `require-auth-context.ts` (PR #14)                            |
+| Tenant-scoped service reads (`id` + `tenantId`, cross-tenant test)                | practiced | `account-service.ts` (PR #14)                                 |
+| Health check: DB ping + timeout (`Promise.race`), 503 for monitors                | practiced | `health-service.ts` (PR #20)                                  |
+| Monitoring a separate process (worker health, alerts)                             | new       | Chunk 4                                                       |
+| **Design:** contract from rules (types, signature, tests), scored /4              | practiced | `minutesForDuration` 4/4, `finalizeSession` contract 4/4 (2a) |
+| **Design:** design note (data flow, transactions, concurrency, queries)           | practiced | 2a finalize steps, designed with guidance                     |
+| **Design:** scoping a slice (Done Gate, split, what to park)                      | new       | 2b                                                            |
+| DB `CHECK` constraint by hand (`migrate dev --create-only`) + test the DB refuses | practiced | `tenant-balance-constraint.test.ts` (2a)                      |
+| Results for expected outcomes vs throws for unexpected (webhook retry semantics)  | practiced | `FinalizeSessionResult` (2a)                                  |
+| Postgres concurrency under load (`Promise.all` races)                             | practiced | `session-service.test.ts` 10-at-once test (2a)                |
+| LiveKit tokens, rooms, webhooks                                                   | new       | Chunk 4                                                       |
+| Voice agent pipeline (STT → LLM → TTS)                                            | new       | Chunk 4                                                       |
+| Background jobs / retries (Inngest)                                               | new       | Chunk 5                                                       |
+| LLM structured outputs                                                            | new       | Chunk 5                                                       |
 
 ## Teach-back log
 
 Short answers you gave in `/ship-user`, kept so you can see progress. Newest first.
+
+- 2026-12-03 · 2a charge minutes · _Gate as one conditional update vs read-first:_ mostly right ("reads race, charge twice"). Corrected: the conditional update stops the race (row lock + `WHERE` re-check after the wait); the transaction keeps gate + charge together; worst case is up to 10 charges, not exactly 10.
+- 2026-12-03 · 2a charge minutes · _Throw for `already_finalized`:_ right (500 → pointless LiveKit retries; a result gives 200). Added: every retry hits the DB again and fake errors hide real outages in the logs.
+- 2026-12-03 · 2a charge minutes · _Saving the transcript in Chunk 4:_ right (after the gate; the clamp means the charge never refuses). Added: same transaction; a DB error rolls everything back, including the status, so LiveKit's retry runs cleanly.
 
 - 2026-11-29 · 1e health/keep-alive · _Worker on another server, how do you know it's down:_ didn't know (new concept). Answer: each process reports its own health; `/api/health` must not check the worker, or a worker outage would make the web app look down too.
 - 2026-11-29 · 1e health/keep-alive · _200 + error body instead of 503:_ partly ("assumes the DB works"). Added the concrete break: `curl --fail` only fails on status ≥ 400, so keep-alive stays green while the DB is down, no email is sent, and you find out from a tester.
