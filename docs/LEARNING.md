@@ -6,40 +6,49 @@ Status: `new` (not done yet) · `practiced` (done once, with help) · `owned` (d
 
 Seeded from the decisions log. Adjust the statuses honestly; only you can promote something to `owned`.
 
-| Concept / pattern                                                                 | Status    | Evidence (file, PR or commit)                                 |
-| --------------------------------------------------------------------------------- | --------- | ------------------------------------------------------------- |
-| Zod env validation, fail at build                                                 | practiced | `src/env.ts`                                                  |
-| Route Handler (`app/api/*/route.ts`)                                              | practiced | `/api/health`, `/auth/confirm`                                |
-| Prisma migrations (`migrate dev` / `deploy`), RLS by hand                         | practiced | init migration                                                |
-| Vitest integration harness (`_test` guard, truncate, serial)                      | practiced | `tests/integration/`                                          |
-| Interactive `$transaction` + conditional `updateMany` claim                       | practiced | `onboardTenant`, `finalizeSession`                            |
-| READ COMMITTED visibility / "on conflict, re-read"                                | practiced | `onboardTenant`, `finalizeSession`                            |
-| Supabase SSR auth: `getClaims`, `verifyOtp` + `token_hash`                        | practiced | `/auth/confirm`                                               |
-| Server Component page (data loaded on the server)                                 | practiced | `signup/page.tsx` (invite check on load)                      |
-| Server Actions + `useActionState` forms                                           | practiced | `signup/actions.ts`, `login/actions.ts`                       |
-| Proxy (`src/proxy.ts`, formerly middleware) session refresh                       | practiced | `src/proxy.ts`, `lib/supabase/proxy.ts`                       |
-| Adapter pattern: wrap a vendor SDK, unit-test the mapping                         | practiced | `log-in-adapter.ts`, `sign-up-adapter.ts`                     |
-| Ports & adapters: inject vendor capabilities into services                        | practiced | `signUpWithInvite(fields, { signUp })`                        |
-| Expand → migrate → contract migrations on live data                               | new       | after beta data exists                                        |
-| Protected pages (`requireAuthContext` in a page loader), logout                   | practiced | `dashboard/page.tsx`, `auth/actions.ts` (PR #14)              |
-| Cache Components: `<Suspense>`, `connection()`, prefetch vs request time          | practiced | `require-auth-context.ts` (PR #14)                            |
-| Tenant-scoped service reads (`id` + `tenantId`, cross-tenant test)                | practiced | `account-service.ts` (PR #14)                                 |
-| Health check: DB ping + timeout (`Promise.race`), 503 for monitors                | practiced | `health-service.ts` (PR #20)                                  |
-| Monitoring a separate process (worker health, alerts)                             | new       | Chunk 4                                                       |
-| **Design:** contract from rules (types, signature, tests), scored /4              | practiced | `minutesForDuration` 4/4, `finalizeSession` contract 4/4 (2a) |
-| **Design:** design note (data flow, transactions, concurrency, queries)           | practiced | 2a finalize steps, designed with guidance                     |
-| **Design:** scoping a slice (Done Gate, split, what to park)                      | new       | 2b                                                            |
-| DB `CHECK` constraint by hand (`migrate dev --create-only`) + test the DB refuses | practiced | `tenant-balance-constraint.test.ts` (2a)                      |
-| Results for expected outcomes vs throws for unexpected (webhook retry semantics)  | practiced | `FinalizeSessionResult` (2a)                                  |
-| Postgres concurrency under load (`Promise.all` races)                             | practiced | `session-service.test.ts` 10-at-once test (2a)                |
-| LiveKit tokens, rooms, webhooks                                                   | new       | Chunk 4                                                       |
-| Voice agent pipeline (STT → LLM → TTS)                                            | new       | Chunk 4                                                       |
-| Background jobs / retries (Inngest)                                               | new       | Chunk 5                                                       |
-| LLM structured outputs                                                            | new       | Chunk 5                                                       |
+| Concept / pattern                                                                                     | Status    | Evidence (file, PR or commit)                                                                                  |
+| ----------------------------------------------------------------------------------------------------- | --------- | -------------------------------------------------------------------------------------------------------------- |
+| Zod env validation, fail at build                                                                     | practiced | `src/env.ts`                                                                                                   |
+| Route Handler (`app/api/*/route.ts`)                                                                  | practiced | `/api/health`, `/auth/confirm`                                                                                 |
+| Prisma migrations (`migrate dev` / `deploy`), RLS by hand                                             | practiced | init migration                                                                                                 |
+| Vitest integration harness (`_test` guard, truncate, serial)                                          | practiced | `tests/integration/`                                                                                           |
+| Interactive `$transaction` + conditional `updateMany` claim                                           | practiced | `onboardTenant`, `finalizeSession`                                                                             |
+| READ COMMITTED visibility / "on conflict, re-read"                                                    | practiced | `onboardTenant`, `finalizeSession`                                                                             |
+| Supabase SSR auth: `getClaims`, `verifyOtp` + `token_hash`                                            | practiced | `/auth/confirm`                                                                                                |
+| Server Component page (data loaded on the server)                                                     | practiced | `signup/page.tsx` (invite check on load)                                                                       |
+| Server Actions + `useActionState` forms                                                               | practiced | `signup/actions.ts`, `login/actions.ts`                                                                        |
+| Proxy (`src/proxy.ts`, formerly middleware) session refresh                                           | practiced | `src/proxy.ts`, `lib/supabase/proxy.ts`                                                                        |
+| Adapter pattern: wrap a vendor SDK, unit-test the mapping                                             | practiced | `log-in-adapter.ts`, `sign-up-adapter.ts`                                                                      |
+| Ports & adapters: inject vendor capabilities into services                                            | practiced | `signUpWithInvite(fields, { signUp })`; 3a: decided _not_ to use one for unpdf                                 |
+| Expand → migrate → contract migrations on live data                                                   | new       | after beta data exists                                                                                         |
+| Protected pages (`requireAuthContext` in a page loader), logout                                       | practiced | `dashboard/page.tsx`, `auth/actions.ts` (PR #14)                                                               |
+| Cache Components: `<Suspense>`, `connection()`, prefetch vs request time                              | practiced | `require-auth-context.ts` (PR #14)                                                                             |
+| Tenant-scoped service reads (`id` + `tenantId`, cross-tenant test)                                    | practiced | `account-service.ts` (PR #14)                                                                                  |
+| Health check: DB ping + timeout (`Promise.race`), 503 for monitors                                    | practiced | `health-service.ts` (PR #20)                                                                                   |
+| Monitoring a separate process (worker health, alerts)                                                 | new       | Chunk 4                                                                                                        |
+| **Design:** contract from rules (types, signature, tests), scored /4                                  | practiced | `minutesForDuration` 4/4, `finalizeSession` contract 4/4 (2a), `ParseCvResult` (3a, help on grouping + naming) |
+| **Design:** design note (data flow, transactions, concurrency, queries)                               | practiced | 2a finalize steps, designed with guidance                                                                      |
+| **Design:** scoping a slice (Done Gate, split, what to park)                                          | practiced | Chunk 3 split, 2b → 4a, D6, JD as pasted text (2026-12-03)                                                     |
+| DB `CHECK` constraint by hand (`migrate dev --create-only`) + test the DB refuses                     | practiced | `tenant-balance-constraint.test.ts` (2a)                                                                       |
+| Results for expected outcomes vs throws for unexpected (webhook retry semantics)                      | practiced | `FinalizeSessionResult` (2a)                                                                                   |
+| Postgres concurrency under load (`Promise.all` races)                                                 | practiced | `session-service.test.ts` 10-at-once test (2a)                                                                 |
+| Parsing untrusted uploads: size limit, magic bytes, in-memory only                                    | practiced | `cv-parser-service.ts` (3a)                                                                                    |
+| Bytes in JS: `Uint8Array`, `TextEncoder`/`TextDecoder`, `slice` vs `subarray`, detached `ArrayBuffer` | practiced | `parseCv` (3a): two bugs found by tests                                                                        |
+| `catch (error: unknown)` + `instanceof` narrowing                                                     | practiced | `parseCv` (3a)                                                                                                 |
+| Test fixtures (generated real files) + asymmetric matchers (`stringContaining`, `any`)                | practiced | `cv-parser-service.test.ts` (3a)                                                                               |
+| Learning a library: docs → types (Ctrl+click) → experiment                                            | practiced | unpdf (3a), probes run by Claude                                                                               |
+| LiveKit tokens, rooms, webhooks                                                                       | new       | Chunk 4                                                                                                        |
+| Voice agent pipeline (STT → LLM → TTS)                                                                | new       | Chunk 4                                                                                                        |
+| Background jobs / retries (Inngest)                                                                   | new       | Chunk 5                                                                                                        |
+| LLM structured outputs                                                                                | new       | Chunk 5                                                                                                        |
 
 ## Teach-back log
 
 Short answers you gave in `/ship-user`, kept so you can see progress. Newest first.
+
+- 2026-12-04 · 3a CV parser · _Why check magic bytes ourselves:_ partly ("cheaper, don't trust the library"). Added: keeps untrusted bytes away from a complex parser (attack surface), and it's what separates `not_pdf` from `corrupted` — unpdf throws the same error for a JPEG and a broken PDF.
+- 2026-12-04 · 3a CV parser · _Passing `bytes` without `.slice()`:_ right (reused bytes would be empty). Added: logging, hashing or retrying would be silently wrong with no error; a function shouldn't change its inputs.
+- 2026-12-04 · 3a CV parser · _Adding DOCX:_ right (PK magic bytes, library, rename). Added: magic bytes now route to a parser (content sniffing); `PK` matches any ZIP so the DOCX library is the second check; the rename touches service, tests and UI.
 
 - 2026-12-03 · 2a charge minutes · _Gate as one conditional update vs read-first:_ mostly right ("reads race, charge twice"). Corrected: the conditional update stops the race (row lock + `WHERE` re-check after the wait); the transaction keeps gate + charge together; worst case is up to 10 charges, not exactly 10.
 - 2026-12-03 · 2a charge minutes · _Throw for `already_finalized`:_ right (500 → pointless LiveKit retries; a result gives 200). Added: every retry hits the DB again and fake errors hide real outages in the logs.

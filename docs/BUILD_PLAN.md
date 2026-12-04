@@ -15,17 +15,17 @@ Build strictly in order. A chunk is done when its **Done Gate** passes. Progress
 ## Chunk 2: Session lifecycle & minute guardrail (finalize-once)
 
 - **Goal:** `billingService`: atomic minute deduction (conditional `updateMany`) and state transitions `PENDING → IN_PROGRESS → COMPLETED → GRADED | GRADING_FAILED`. Repeat finalize calls match 0 rows and deduct nothing.
-- **Open question to settle in `/decide` before coding:** a call may start with `minutesBalance > 0` but run up to 10 min. What happens at finalize if `cost > minutesBalance`? (Options: cap call length at `min(planCap, balance)` when issuing the token; clamp deduction to the balance; or both.) The transcript must never be lost because the deduction failed.
+- **Settled (roadmap 2026-11-30):** cap the call at `min(planCap, balance)` in Chunk 4 + clamp the deduction to the balance at finalize, backed by a DB `CHECK`. Creating sessions moved to Chunk 4 (4a).
 - **Done Gate:** 10 concurrent `Promise.all` finalize calls for one session deduct once and `minutesBalance` never goes negative.
 
 ## Chunk 3: Document parsing & candidate persona
 
-- **Goal:** In-memory parser (`documentParserService`, max 5 MB, reject `< 100` extracted chars); XML-delimited persona prompt builder (`<candidate_cv>`, `<job_description>`). See roadmap D6 (PDF-only first?).
+- **Goal:** In-memory CV parser (PDF only, `unpdf` called directly inside `parseCv`, its errors translated to our result type; size limit, reject `< 100` extracted chars); JD is pasted text with length validation; XML-delimited persona prompt builder (`<candidate_cv>`, `<job_description>`). See roadmap 2026-12-03 (D6).
 - **Done Gate:** Unit tests cover scanned-PDF rejection, prompt-injection containment, strict persona instructions.
 
 ## Chunk 4: Mic check, LiveKit rooms & voice worker
 
-- **Goal:** Pre-call mic permission + level check UI; `POST /api/livekit/token` (balance > 0, max 1 active session per user, `emptyTimeout: 60`, `maxParticipants: 2`); countdown UI with 1-min warning before the 10-min `DEMO` cutoff (45 min `PRO`); `POST /api/webhooks/livekit` (signature verified); `@livekit/agents` worker. Decide worker hosting first (roadmap D3).
+- **Goal:** 4a new-interview page (paste JD + upload CV → parse → `PENDING` session storing `cvText`/`jdText`, max 1 active session per user); pre-call mic permission + level check UI; `POST /api/livekit/token` (balance > 0, max 1 active session per user, `emptyTimeout: 60`, `maxParticipants: 2`); countdown UI with 1-min warning before the 10-min `DEMO` cutoff (45 min `PRO`); `POST /api/webhooks/livekit` (signature verified); `@livekit/agents` worker. Decide worker hosting first (roadmap D3).
 - **Done Gate:** Complete a live mock interview in the browser, watch the countdown, hang up (or hit cutoff), verify transcript + minute deduction in Postgres.
 
 ## Chunk 5: Async grading & report UI
