@@ -27,7 +27,7 @@ Seeded from the decisions log. Adjust the statuses honestly; only you can promot
 | Health check: DB ping + timeout (`Promise.race`), 503 for monitors                                    | practiced | `health-service.ts` (PR #20)                                                                                   |
 | Monitoring a separate process (worker health, alerts)                                                 | new       | Chunk 4                                                                                                        |
 | **Design:** contract from rules (types, signature, tests), scored /4                                  | practiced | `minutesForDuration` 4/4, `finalizeSession` contract 4/4 (2a), `ParseCvResult` (3a, help on grouping + naming) |
-| **Design:** design note (data flow, transactions, concurrency, queries)                               | practiced | 2a finalize steps, designed with guidance                                                                      |
+| **Design:** design note (data flow, transactions, concurrency, queries)                               | practiced | 2a finalize steps, designed with guidance; 3b answers consolidated with help                                   |
 | **Design:** scoping a slice (Done Gate, split, what to park)                                          | practiced | Chunk 3 split, 2b → 4a, D6, JD as pasted text (2026-12-03)                                                     |
 | DB `CHECK` constraint by hand (`migrate dev --create-only`) + test the DB refuses                     | practiced | `tenant-balance-constraint.test.ts` (2a)                                                                       |
 | Results for expected outcomes vs throws for unexpected (webhook retry semantics)                      | practiced | `FinalizeSessionResult` (2a)                                                                                   |
@@ -37,6 +37,10 @@ Seeded from the decisions log. Adjust the statuses honestly; only you can promot
 | `catch (error: unknown)` + `instanceof` narrowing                                                     | practiced | `parseCv` (3a)                                                                                                 |
 | Test fixtures (generated real files) + asymmetric matchers (`stringContaining`, `any`)                | practiced | `cv-parser-service.test.ts` (3a)                                                                               |
 | Learning a library: docs → types (Ctrl+click) → experiment                                            | practiced | unpdf (3a), probes run by Claude                                                                               |
+| Prompt-injection containment: XML tags + output encoding (escape `<` `>`), rules last                 | practiced | `candidate-prompt.ts` (3b)                                                                                     |
+| Prompt as a pure function: wording constants vs assembly, tests pin structure + key phrases           | practiced | `candidate-prompt.ts` (3b), template literal written by Claude on request                                      |
+| String assertions: `toContain`, `indexOf` ordering, counting with `split`, `it.todo`                  | practiced | `candidate-prompt.test.ts` (3b)                                                                                |
+| Tests that tell implementations apart (mutation-testing mindset)                                      | practiced | `jd-service.test.ts` whitespace tests (3b)                                                                     |
 | LiveKit tokens, rooms, webhooks                                                                       | new       | Chunk 4                                                                                                        |
 | Voice agent pipeline (STT → LLM → TTS)                                                                | new       | Chunk 4                                                                                                        |
 | Background jobs / retries (Inngest)                                                                   | new       | Chunk 5                                                                                                        |
@@ -45,6 +49,10 @@ Seeded from the decisions log. Adjust the statuses honestly; only you can promot
 ## Teach-back log
 
 Short answers you gave in `/ship-user`, kept so you can see progress. Newest first.
+
+- 2026-12-06 · 3b JD + persona prompt · _Escape all `<` `>` vs delete `</candidate_cv>`:_ mostly right (variants slip through). Corrected: our own tags are never touched; the real danger is that deleting can _assemble_ a new tag from leftover pieces (`</cand</candidate_cv>idate_cv>`), which escaping can't.
+- 2026-12-06 · 3b JD + persona prompt · _Escaping the whole prompt:_ right (our tags get escaped, CV/JD tests fail). Added: containment tests fail too, while the ordering test still passes because of the `indexOf` -1 trap — several tests checking different things protect you.
+- 2026-12-06 · 3b JD + persona prompt · _The Chunk 5 grader:_ partly (escape the transcript). Added: the HR user has a motive to inject by speaking; CV text can leak in through the candidate's answers (indirect injection); reuse tags + escaping + rules last, move `escapeTags` to a shared file; structured outputs narrow what an injection can do.
 
 - 2026-12-04 · 3a CV parser · _Why check magic bytes ourselves:_ partly ("cheaper, don't trust the library"). Added: keeps untrusted bytes away from a complex parser (attack surface), and it's what separates `not_pdf` from `corrupted` — unpdf throws the same error for a JPEG and a broken PDF.
 - 2026-12-04 · 3a CV parser · _Passing `bytes` without `.slice()`:_ right (reused bytes would be empty). Added: logging, hashing or retrying would be silently wrong with no error; a function shouldn't change its inputs.
