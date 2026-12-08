@@ -2,8 +2,9 @@
 //   npx prisma migrate dev --name <name>   (never `db push`)
 
 generator client {
-  provider = "prisma-client"
-  output   = "../src/generated/prisma"
+  provider        = "prisma-client"
+  output          = "../src/generated/prisma"
+  previewFeatures = ["partialIndexes"]
 }
 
 datasource db {
@@ -85,13 +86,15 @@ model InterviewSession {
   status    SessionStatus @default(PENDING)
   createdAt DateTime      @default(now())
   updatedAt DateTime      @updatedAt
+  cvText    String
+  jdText    String
 
   tenant     Tenant        @relation(fields: [tenantId], references: [id], onDelete: Restrict)
   user       User          @relation(fields: [userId], references: [id], onDelete: Restrict)
   evaluation HrEvaluation?
 
+  @@unique([userId], where: raw("status = ANY (ARRAY['PENDING'::\"SessionStatus\", 'IN_PROGRESS'::\"SessionStatus\"])"), map: "InterviewSession_one_active_per_user")
   @@index([tenantId])
-  @@index([userId, status]) // "max 1 active session per user" lookup (Chunk 4)
 }
 
 model HrEvaluation {

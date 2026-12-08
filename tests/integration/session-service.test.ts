@@ -33,6 +33,9 @@ async function seedSession({
       tenantId: tenant.id,
       userId: user.id,
       status: sessionStatus,
+      // finalizeSession never reads the documents; any text satisfies NOT NULL.
+      cvText: "test cv",
+      jdText: "test jd",
     },
   });
 
