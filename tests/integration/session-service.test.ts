@@ -7,6 +7,7 @@ import {
   createInterviewSession,
   finalizeSession,
 } from "@/server/services/session-service";
+import { MIN_JD_CHARS } from "@/server/services/jd-service";
 
 /** The `ctx` a service receives: who is calling, as requireAuthContext() would resolve it. */
 type TestCtx = { tenantId: string; userId: string };
@@ -293,6 +294,24 @@ describe("createInterviewSession", () => {
         cvBytes: readCvFixture("text-cv.pdf"),
       }),
     ).resolves.toEqual({ result: "out_of_minutes" });
+    const rows = await prisma.interviewSession.count({
+      where: {
+        userId: ctx.userId,
+      },
+    });
+    expect(rows).toBe(0);
+  });
+  it("returns invalid_jd with reason too_short when the JD is too short", async () => {
+    const ctx = await seedUser();
+    await expect(
+      createInterviewSession(ctx, {
+        cvBytes: readCvFixture("text-cv.pdf"),
+        jdText: "a".repeat(MIN_JD_CHARS - 1),
+      }),
+    ).resolves.toEqual({
+      result: "invalid_jd",
+      reason: { result: "too_short" },
+    });
     const rows = await prisma.interviewSession.count({
       where: {
         userId: ctx.userId,
