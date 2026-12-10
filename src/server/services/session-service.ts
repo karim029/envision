@@ -137,5 +137,18 @@ export async function createInterviewSession(
   ctx: Pick<AuthContext, "tenantId" | "userId">,
   input: CreateInterviewSessionInput,
 ): Promise<CreateInterviewSessionResult> {
+  const { minutesBalance } = await prisma.tenant.findUniqueOrThrow({
+    select: {
+      minutesBalance: true,
+    },
+    where: {
+      id: ctx.tenantId,
+    },
+  });
+  if (minutesBalance <= 0) {
+    return {
+      result: "out_of_minutes",
+    };
+  }
   throw new Error("TODO: Implement");
 }
