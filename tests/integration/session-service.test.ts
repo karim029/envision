@@ -357,4 +357,29 @@ describe("createInterviewSession", () => {
       jdText: VALID_JD,
     });
   });
+  it("replaces a stale Pending session with a new one", async () => {
+    const ctx = await seedUser();
+    const oldSessionId = await seedExistingSession(ctx, SessionStatus.PENDING);
+    const result = await createInterviewSession(ctx, {
+      jdText: VALID_JD,
+      cvBytes: readCvFixture("text-cv.pdf"),
+    });
+    expect(result).toEqual({
+      result: "created",
+      sessionId: expect.any(String),
+    });
+    if (result.result !== "created") {
+      throw new Error("expected created");
+    }
+    expect(result.sessionId).not.toBe(oldSessionId);
+
+    await expect(
+      prisma.interviewSession.findUnique({
+        where: {
+          id: oldSessionId,
+        },
+      }),
+    ).resolves.toBeNull();
+    await expect(countSessions(ctx.userId)).resolves.toBe(1);
+  });
 });
