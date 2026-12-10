@@ -398,4 +398,25 @@ describe("createInterviewSession", () => {
     );
     await expect(countSessions(ctx.userId)).resolves.toBe(1);
   });
+  it("creates a new session when the  user only has finished ones", async () => {
+    const ctx = await seedUser();
+    const finishedSessionId = await seedExistingSession(
+      ctx,
+      SessionStatus.COMPLETED,
+    );
+    const result = await createInterviewSession(ctx, {
+      jdText: VALID_JD,
+      cvBytes: readCvFixture("text-cv.pdf"),
+    });
+    expect(result).toEqual({
+      result: "created",
+      sessionId: expect.any(String),
+    });
+    if (result.result !== "created") {
+      throw new Error("expected created");
+    }
+    expect(result.sessionId).not.toBe(finishedSessionId);
+
+    await expect(countSessions(ctx.userId)).resolves.toBe(2);
+  });
 });
