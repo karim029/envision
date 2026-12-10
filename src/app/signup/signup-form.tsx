@@ -4,19 +4,16 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useActionState, type ComponentProps } from "react";
-import { signUpAction } from "./actions";
-import type {
-  SignUpField,
-  SignUpOutcome,
-} from "@/server/services/signup-service";
+import { signUpAction, type SignUpState } from "./actions";
+import type { SignUpField } from "@/server/services/signup-service";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { AlertCircleIcon } from "lucide-react";
-import { CHECK_EMAIL_MESSAGE, signUpErrorMessage } from "./messages";
+import { signUpErrorMessage } from "./messages";
 
 /** What the form remembers between submits. */
 interface FormState {
   /** What signUpAction returned last time (null = not submitted yet). */
-  outcome: SignUpOutcome | null;
+  outcome: SignUpState;
   /** What Sara typed  given back as defaultValue so React's reset doesn't wipe it. */
   values: { companyName: string; email: string };
 }
@@ -48,13 +45,6 @@ export function SignupForm({ inviteToken }: { inviteToken: string }) {
   const [state, formAction, pending] = useActionState(submit, initialState);
   const { outcome, values } = state;
 
-  if (outcome?.status === "check_email") {
-    return (
-      <Alert>
-        <AlertDescription>{CHECK_EMAIL_MESSAGE}</AlertDescription>
-      </Alert>
-    );
-  }
   const errorMessage = outcome ? signUpErrorMessage(outcome) : null;
   const fieldErrors =
     outcome?.status === "invalid_input" ? outcome.fieldErrors : {};

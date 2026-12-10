@@ -6,9 +6,13 @@ import {
   signUpWithInvite,
   type SignUpOutcome,
 } from "@/server/services/signup-service";
+import { redirect } from "next/navigation";
 
 /** null = the form hasn't been submitted yet. */
-export type SignUpState = SignUpOutcome | null;
+export type SignUpState = Exclude<
+  SignUpOutcome,
+  { status: "check_email" }
+> | null;
 
 /**
  * Thin glue between the signup form and signUpWithInvite (no rules here — the service has them):
@@ -33,5 +37,8 @@ export async function signUpAction(
       signUp: createSupabaseSignUp(supabase),
     },
   );
+  if (outcome.status === "check_email") {
+    redirect("/signup/check-email");
+  }
   return outcome;
 }
