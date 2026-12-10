@@ -1,18 +1,21 @@
 import { prisma } from "@/server/db/client";
 import { randomUUID } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { SessionStatus } from "@/generated/prisma/enums";
 import { describe, expect, it } from "vitest";
-import { finalizeSession } from "@/server/services/session-service";
+import {
+  createInterviewSession,
+  finalizeSession,
+} from "@/server/services/session-service";
 
-async function seedSession({
-  tenantName,
-  sessionStatus,
+/** The `ctx` a service receives: who is calling, as requireAuthContext() would resolve it. */
+type TestCtx = { tenantId: string; userId: string };
+
+/** A tenant with `startingBalance` minutes and one user in it. */
+async function seedUser({
+  tenantName = "test tenant",
   startingBalance = 30,
-}: {
-  tenantName: string;
-  sessionStatus: SessionStatus;
-  startingBalance?: number;
-}) {
+}: { tenantName?: string; startingBalance?: number } = {}): Promise<TestCtx> {
   const tenant = await prisma.tenant.create({
     data: {
       name: tenantName,
@@ -28,22 +31,51 @@ async function seedSession({
     },
   });
 
+  return { tenantId: tenant.id, userId: user.id };
+}
+
+/** An existing session for this user, inserted directly (bypasses the service). */
+async function seedExistingSession(
+  ctx: TestCtx,
+  status: SessionStatus,
+): Promise<string> {
   const session = await prisma.interviewSession.create({
     data: {
-      tenantId: tenant.id,
-      userId: user.id,
-      status: sessionStatus,
-      // finalizeSession never reads the documents; any text satisfies NOT NULL.
+      tenantId: ctx.tenantId,
+      userId: ctx.userId,
+      status,
+      // Tests that seed sessions never read the documents; any text satisfies NOT NULL.
       cvText: "test cv",
       jdText: "test jd",
     },
   });
-
-  return {
-    tenantId: tenant.id,
-    sessionId: session.id,
-  };
+  return session.id;
 }
+
+async function seedSession({
+  tenantName,
+  sessionStatus,
+  startingBalance = 30,
+}: {
+  tenantName: string;
+  sessionStatus: SessionStatus;
+  startingBalance?: number;
+}) {
+  const ctx = await seedUser({ tenantName, startingBalance });
+  const sessionId = await seedExistingSession(ctx, sessionStatus);
+  return { tenantId: ctx.tenantId, sessionId };
+}
+
+/** Real PDF bytes from the 3a fixtures (regenerate with scripts/generate-cv-fixtures.ts). */
+function readCvFixture(pdfName: string): Uint8Array {
+  return new Uint8Array(readFileSync("tests/fixtures/cv/" + pdfName));
+}
+
+/** A JD that passes validateJd: 6 × 68 = 408 non-whitespace chars (min 300), 492 total (max 10,000). */
+const VALID_JD =
+  "We are hiring a backend engineer to build payment APIs in Node.js and PostgreSQL. ".repeat(
+    6,
+  );
 
 async function readBalance(tenantId: string): Promise<number> {
   const { minutesBalance } = await prisma.tenant.findUniqueOrThrow({
@@ -249,5 +281,23 @@ describe("finalizeSession", () => {
     await expect(readStatus(session.sessionId)).resolves.toBe(
       SessionStatus.COMPLETED,
     );
+  });
+});
+
+describe("createInterviewSession", () => {
+  it("returns out_of_minutes when tenant balance is 0", async () => {
+    const ctx = await seedUser({ startingBalance: 0 });
+    await expect(
+      createInterviewSession(ctx, {
+        jdText: VALID_JD,
+        cvBytes: readCvFixture("text-cv.pdf"),
+      }),
+    ).resolves.toEqual({ result: "out_of_minutes" });
+    const rows = await prisma.interviewSession.count({
+      where: {
+        userId: ctx.userId,
+      },
+    });
+    expect(rows).toBe(0);
   });
 });

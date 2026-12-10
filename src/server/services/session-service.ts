@@ -1,5 +1,8 @@
 import { SessionStatus } from "@/generated/prisma/enums";
 import { prisma } from "@/server/db/client";
+import type { JdValidationResult } from "./jd-service";
+import type { ParseCvResult } from "./cv-parser-service";
+import type { AuthContext } from "./auth-context-service";
 
 const ONE_MINUTE_IN_SECONDS = 60;
 
@@ -110,4 +113,29 @@ export async function finalizeSession(
     },
   );
   return result;
+}
+
+export type CreateInterviewSessionInput = {
+  cvBytes: Uint8Array;
+  jdText: string;
+};
+
+export type CreateInterviewSessionResult =
+  | { result: "out_of_minutes" }
+  | {
+      result: "invalid_jd";
+      reason: Exclude<JdValidationResult, { result: "validated" }>;
+    }
+  | {
+      result: "invalid_cv";
+      reason: Exclude<ParseCvResult, { result: "parsed" }>;
+    }
+  | { result: "active_session_exists" }
+  | { result: "created"; sessionId: string };
+
+export async function createInterviewSession(
+  ctx: Pick<AuthContext, "tenantId" | "userId">,
+  input: CreateInterviewSessionInput,
+): Promise<CreateInterviewSessionResult> {
+  throw new Error("TODO: Implement");
 }
