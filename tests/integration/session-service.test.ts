@@ -382,4 +382,20 @@ describe("createInterviewSession", () => {
     ).resolves.toBeNull();
     await expect(countSessions(ctx.userId)).resolves.toBe(1);
   });
+  it("refuses with active_session_exists and leaves a live call untouched", async () => {
+    const ctx = await seedUser();
+    const liveSessionId = await seedExistingSession(
+      ctx,
+      SessionStatus.IN_PROGRESS,
+    );
+    const result = await createInterviewSession(ctx, {
+      jdText: VALID_JD,
+      cvBytes: readCvFixture("text-cv.pdf"),
+    });
+    expect(result).toEqual({ result: "active_session_exists" });
+    await expect(readStatus(liveSessionId)).resolves.toBe(
+      SessionStatus.IN_PROGRESS,
+    );
+    await expect(countSessions(ctx.userId)).resolves.toBe(1);
+  });
 });
