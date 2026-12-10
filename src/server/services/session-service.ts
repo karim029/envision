@@ -1,7 +1,7 @@
 import { SessionStatus } from "@/generated/prisma/enums";
 import { prisma } from "@/server/db/client";
-import type { JdValidationResult } from "./jd-service";
-import type { ParseCvResult } from "./cv-parser-service";
+import { validateJd, type JdValidationResult } from "./jd-service";
+import { parseCv, type ParseCvResult } from "./cv-parser-service";
 import type { AuthContext } from "./auth-context-service";
 
 const ONE_MINUTE_IN_SECONDS = 60;
@@ -19,10 +19,10 @@ export function minutesForDuration(seconds: number): number {
 
 export type FinalizeSessionResult =
   | {
-      result: "finalized";
-      minutesCharged: number;
-      tenantId: string;
-    }
+    result: "finalized";
+    minutesCharged: number;
+    tenantId: string;
+  }
   | { result: "already_finalized" }
   | { result: "not_finalizable" };
 
@@ -123,13 +123,13 @@ export type CreateInterviewSessionInput = {
 export type CreateInterviewSessionResult =
   | { result: "out_of_minutes" }
   | {
-      result: "invalid_jd";
-      reason: Exclude<JdValidationResult, { result: "validated" }>;
-    }
+    result: "invalid_jd";
+    reason: Exclude<JdValidationResult, { result: "validated" }>;
+  }
   | {
-      result: "invalid_cv";
-      reason: Exclude<ParseCvResult, { result: "parsed" }>;
-    }
+    result: "invalid_cv";
+    reason: Exclude<ParseCvResult, { result: "parsed" }>;
+  }
   | { result: "active_session_exists" }
   | { result: "created"; sessionId: string };
 
@@ -149,6 +149,15 @@ export async function createInterviewSession(
     return {
       result: "out_of_minutes",
     };
+  }
+
+  const jd = validateJd(input.jdText);
+  if (jd.result !== "validated") {
+    return { result: "invalid_jd", reason: jd };
+  }
+  const cv = await parseCv(input.cvBytes);
+  if (cv.result !== "parsed") {
+    return { result: "invalid_cv", reason: cv };
   }
   throw new Error("TODO: Implement");
 }
