@@ -419,4 +419,30 @@ describe("createInterviewSession", () => {
 
     await expect(countSessions(ctx.userId)).resolves.toBe(2);
   });
+
+  it("keeps exactly one active session when five creates race", async () => {
+    const ctx = await seedUser();
+
+    // 5 clicks at once. Awaiting Promise.all also proves no call threw:
+    // P2002 must come back as a result, never as a crash.
+    const results = await Promise.all(
+      Array.from({ length: 5 }, () =>
+        createInterviewSession(ctx, {
+          jdText: VALID_JD,
+          cvBytes: readCvFixture("text-cv.pdf"),
+        }),
+      ),
+    );
+
+    const created = results.filter((r) => r.result === "created");
+    const refused = results.filter((r) => r.result === "active_session_exists");
+
+    // Only these two outcomes are possible; anything else makes the sum < 5.
+    expect(created.length + refused.length).toBe(5);
+    // Not "exactly 1": a call that starts after another committed replaces
+    // its PENDING row and also returns created. Timing decides how many.
+    expect(created.length).toBeGreaterThanOrEqual(1);
+    // The invariant, whatever the timing.
+    await expect(countSessions(ctx.userId)).resolves.toBe(1);
+  });
 });
