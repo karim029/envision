@@ -98,6 +98,14 @@ async function readStatus(sessionId: string): Promise<SessionStatus> {
   return status;
 }
 
+async function countSessions(userId: string): Promise<number> {
+  return prisma.interviewSession.count({
+    where: {
+      userId: userId,
+    },
+  });
+}
+
 describe("finalizeSession", () => {
   it("completes the session and charges the minutes when it is in progress", async () => {
     const session = await seedSession({
@@ -294,12 +302,8 @@ describe("createInterviewSession", () => {
         cvBytes: readCvFixture("text-cv.pdf"),
       }),
     ).resolves.toEqual({ result: "out_of_minutes" });
-    const rows = await prisma.interviewSession.count({
-      where: {
-        userId: ctx.userId,
-      },
-    });
-    expect(rows).toBe(0);
+
+    await expect(countSessions(ctx.userId)).resolves.toBe(0);
   });
   it("returns invalid_jd with reason too_short when the JD is too short", async () => {
     const ctx = await seedUser();
@@ -312,11 +316,19 @@ describe("createInterviewSession", () => {
       result: "invalid_jd",
       reason: { result: "too_short" },
     });
-    const rows = await prisma.interviewSession.count({
-      where: {
-        userId: ctx.userId,
-      },
+    await expect(countSessions(ctx.userId)).resolves.toBe(0);
+  });
+  it("returns invalid_cv with reason scanned_pdf whhen the cv is scanned", async () => {
+    const ctx = await seedUser();
+    await expect(
+      createInterviewSession(ctx, {
+        cvBytes: readCvFixture("scanned-cv.pdf"),
+        jdText: VALID_JD,
+      }),
+    ).resolves.toEqual({
+      result: "invalid_cv",
+      reason: { result: "scanned_pdf" },
     });
-    expect(rows).toBe(0);
+    await expect(countSessions(ctx.userId)).resolves.toBe(0);
   });
 });
