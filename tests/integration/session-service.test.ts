@@ -318,7 +318,7 @@ describe("createInterviewSession", () => {
     });
     await expect(countSessions(ctx.userId)).resolves.toBe(0);
   });
-  it("returns invalid_cv with reason scanned_pdf whhen the cv is scanned", async () => {
+  it("returns invalid_cv with reason scanned_pdf when the cv is scanned", async () => {
     const ctx = await seedUser();
     await expect(
       createInterviewSession(ctx, {
@@ -330,5 +330,31 @@ describe("createInterviewSession", () => {
       reason: { result: "scanned_pdf" },
     });
     await expect(countSessions(ctx.userId)).resolves.toBe(0);
+  });
+  it("creates a PENDING session with the CV and JD for the caller", async () => {
+    const ctx = await seedUser();
+    const result = await createInterviewSession(ctx, {
+      jdText: VALID_JD,
+      cvBytes: readCvFixture("text-cv.pdf"),
+    });
+    expect(result).toEqual({
+      result: "created",
+      sessionId: expect.any(String),
+    });
+    if (result.result !== "created") {
+      throw new Error("expected created");
+    }
+    const row = await prisma.interviewSession.findUniqueOrThrow({
+      where: {
+        id: result.sessionId,
+      },
+    });
+    expect(row).toMatchObject({
+      status: SessionStatus.PENDING,
+      tenantId: ctx.tenantId,
+      userId: ctx.userId,
+      cvText: expect.stringContaining("Jane Doe"),
+      jdText: VALID_JD,
+    });
   });
 });
