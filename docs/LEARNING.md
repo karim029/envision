@@ -54,6 +54,23 @@ Seeded from the decisions log. Adjust the statuses honestly; only you can promot
 | Background jobs / retries (Inngest)                                                                          | new       | Chunk 5                                                                                                        |
 | LLM structured outputs                                                                                       | new       | Chunk 5                                                                                                        |
 
+## Frontend track
+
+All UI follows `docs/DESIGN.md`. Karim writes every screen; a UI pattern marked **owned** here may be repeated by Claude (owned-pattern rule in CLAUDE.md).
+
+| Concept / pattern                                                                                 | Status | Evidence (file, PR or commit)                            |
+| ------------------------------------------------------------------------------------------------- | ------ | -------------------------------------------------------- |
+| Layout: flexbox and grid (`gap`, `grid-cols-*`, sidebar + content)                                | new    | flexbox basics practiced in 4a (see above); grid not yet |
+| Tailwind + theme tokens (`bg-primary`, `text-muted-foreground`, `@theme inline`, no raw colors)   | new    |                                                          |
+| shadcn composition (combine primitives, `variant` / `size`, `asChild`, no Card-wrapping)          | new    | `CardTitle` override, `asChild` link (4a)                |
+| Server vs Client Components for UI (`"use client"` only where there's state or events)            | new    | `interview-form.tsx` client wrapper (4a)                 |
+| Forms with Server Actions: pending (`disabled` + spinner), inline field + form errors, keep input | new    | 4a `/interviews/new` (errors), not yet to DESIGN.md      |
+| The 4 screen states: empty, loading (skeleton as `<Suspense>` fallback), error + retry, success   | new    |                                                          |
+| Responsive design (mobile first, `sm:` / `md:` / `lg:`, table → list rows, sidebar → sheet)       | new    |                                                          |
+| Accessibility basics (contrast, focus ring, labels, `aria-*`, 44px targets, keyboard)             | new    |                                                          |
+
+**First practice: restyle the existing screens to DESIGN.md, one PR per screen** (`/design` before, `/design-review` before the PR): login · signup · check-email · onboarding · dashboard (the first signed-in screen also builds the S1 shell) · interviews/new · interviews/[id] · auth/error.
+
 ## Teach-back log
 
 Short answers you gave in `/ship-user`, kept so you can see progress. Newest first.
