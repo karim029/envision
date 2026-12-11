@@ -9,7 +9,10 @@ export default function LoginPage() {
   return (
     <div className="flex flex-col md:flex-row min-h-svh">
       <section className="md:basis-5/12 px-4 py-6 md:px-12 md:py-10 flex flex-col gap-6 text-primary-foreground bg-primary">
-        <Link href="/" className="inline-flex items-center gap-2 font-semibold">
+        <Link
+          href="/"
+          className="inline-flex min-h-11 items-center gap-2 self-start rounded-lg font-semibold focus-visible:outline-primary-foreground"
+        >
           <span className="grid size-7 place-items-center rounded-lg bg-primary-foreground text-primary">
             <AudioLinesIcon className="size-4" aria-hidden="true" />
           </span>
