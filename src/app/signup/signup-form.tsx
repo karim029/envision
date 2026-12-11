@@ -112,19 +112,25 @@ function Field({
   return (
     <div className="grid gap-2">
       <Label htmlFor={name}>{label}</Label>
-      <Input
-        id={name}
-        name={name}
-        required
-        aria-invalid={errors ? true : undefined}
-        aria-describedby={errors ? errorId : undefined}
-        {...inputProps}
-      />
-      {errors && (
-        <p id={errorId} className="text-small text-destructive">
-          {errors[0]}
-        </p>
-      )}
+      <div>
+        <Input
+          id={name}
+          name={name}
+          required
+          aria-invalid={errors ? true : undefined}
+          aria-describedby={errors ? errorId : undefined}
+          {...inputProps}
+        />
+        {/* Always rendered so screen readers announce the error when it appears.
+            pt-2 lives on the <p>, so an empty region adds no space. */}
+        <div aria-live="polite">
+          {errors && (
+            <p id={errorId} className="pt-2 text-small text-destructive">
+              {errors[0]}
+            </p>
+          )}
+        </div>
+      </div>
     </div>
   );
 }
