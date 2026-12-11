@@ -79,3 +79,5 @@ Next.js App Router (TS strict) on Vercel Hobby · Supabase Postgres + Auth (`@su
 - npm `latest` for `prisma` is a v8 RC. Keep all Prisma packages on exactly `7.10.1`.
 - Supabase URLs never go in local `.env`; hosted DB only receives `migrate deploy` from CI.
 - Vercel previews are auth-protected: check them in a logged-in browser, not `curl`.
+- Prisma 7 `migrate dev` does **not** run `prisma generate`. After a schema change, run `npx prisma generate` or the client types are stale.
+- Write partial-index predicates in Postgres's normalized form (`status = ANY (ARRAY['A'::"Enum", ...])`), or every `migrate dev` sees drift. Check with `npx prisma migrate diff --from-config-datasource --to-schema prisma/schema.prisma --script` (must print an empty migration).
