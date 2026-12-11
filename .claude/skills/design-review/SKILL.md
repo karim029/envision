@@ -1,0 +1,40 @@
+---
+name: design-review
+description: Review a UI route against docs/DESIGN.md before a PR. Foundations are hard failures, picks are consistency checks, anything else becomes an offer to run /design. Screenshots at desktop and mobile width, at most 5 issues, never edits files.
+argument-hint: "[route, e.g. /dashboard]"
+disable-model-invocation: true
+allowed-tools: Bash(git diff *) Bash(git status *) Bash(git log *) Read Grep Glob
+---
+
+Design review of route: $ARGUMENTS
+
+Changed UI files on this branch:
+!`git diff main...HEAD --name-only -- src/app src/components 2>/dev/null || true`
+
+**Don't edit any files.** Karim fixes; you explain.
+
+## Steps
+
+1. **Dev server.** Check that `http://localhost:3000` responds. If not, ask Karim to run `npm run dev` and stop until he confirms.
+2. **Screenshots** of the route at **1280px** and **375px** wide.
+   - Use Playwright only if it's already in `node_modules`, otherwise a browser tool if this session has one. **Don't install anything without asking** (Playwright is parked in the roadmap backlog).
+   - Signed-in routes need a logged-in browser; a fresh headless browser only sees `/login`. If no browser tool is available, ask Karim for the two DevTools screenshots (device toolbar → 1280 and 375) and wait.
+3. **Read `docs/DESIGN.md`**, then grep the changed files above (excluding `src/components/ui/`):
+   - **Foundations (hard failures):**
+     - Hex values or raw Tailwind colors (`bg-white`, `text-gray-600`, …).
+     - Spacing steps outside 1, 2, 3, 4, 6, 8, 10, 12, or arbitrary widths (`w-[`, `max-w-[`).
+     - Missing states: no `<Suspense>` skeleton fallback, no empty-state branch, a bare `Loading...`.
+     - Inputs without a `<Label htmlFor>`, icon-only buttons without `aria-label`, errors without `aria-describedby` / `aria-invalid`.
+     - Contrast below 4.5:1 (text) or 3:1 (focus ring, icons, dots), targets under 44px.
+   - **Picks (consistency):**
+     - Bordered, filled or shadowed grouping containers, including `<Card` (no boxes).
+     - Colors beyond the palette blues and the three status tokens.
+     - Status shown as a filled pill instead of dot + label.
+     - Sidebar or side panel brighter than the page.
+     - Any other logged pick the screen ignores.
+4. **Critique in this order:** hierarchy → layout/alignment → spacing → color/contrast → states → mobile → accessibility. **At most 5 issues, worst first.** Tag each one:
+   - **Foundation:** must fix. Say what's wrong (`file:line` or the screenshot area), the principle or minimum it breaks, and the fix in words (class names are fine, no full code blocks).
+   - **Pick:** inconsistent with a logged pick. Name the pick and its date, and the fix in words.
+   - **Open:** looks off, but no foundation or pick covers it. **Don't impose a fix.** Name the principle at stake and offer: "run `/design <question>` to pick from options".
+5. **Keep:** name one specific thing that works well, and why.
+6. End with "Fix these, then `/design-review` again or open the PR." If there are no Foundation or Pick issues: "Ready for the PR."

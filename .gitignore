@@ -48,3 +48,6 @@ next-env.d.ts
 
 # Claude Code personal settings (written by /config)
 .claude/settings.local.json
+
+# Throwaway HTML design previews from /design (not app code)
+/design-previews/
