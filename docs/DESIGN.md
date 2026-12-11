@@ -24,7 +24,8 @@ Copy into `:root` in `src/app/globals.css`. Components use only the Tailwind nam
 | `--secondary` · `--muted` · `--accent`               | `#E3EAFA`                                         | Secondary buttons · skeletons · hover and selected states              |
 | `--secondary-foreground` · `--accent-foreground`     | `#1B2140`                                         | Text on them                                                           |
 | `--muted-foreground`                                 | `#545B77`                                         | Secondary text (helper text, meta, timestamps)                         |
-| `--border` · `--input`                               | `#CED8F2`                                         | Input borders                                                          |
+| `--border`                                           | `#CED8F2`                                         | Dividers and section lines (decorative, exempt from 3:1)               |
+| `--input`                                            | `#7786B8`                                         | Input borders (3.36:1 on the page)                                     |
 | `--ring`                                             | `#6D7CB0`                                         | Focus ring, at full strength                                           |
 | `--destructive`                                      | `#A94B55`                                         | Ending/deleting buttons, field errors, failed status dot               |
 | `--success`                                          | `#3A7556`                                         | Success status dot (e.g. graded)                                       |
@@ -37,7 +38,7 @@ Copy into `:root` in `src/app/globals.css`. Components use only the Tailwind nam
 | `--radius`                                           | `0.875rem`                                        | Corner radius (shadcn derives `rounded-sm` … `rounded-4xl` from it)    |
 
 - **One token per status:** `--success`, `--warning`, `--destructive`. No `-subtle` / `-strong` variants, no pale status backgrounds. Add `--color-success: var(--success);` and `--color-warning: var(--warning);` to `@theme inline` (`--color-destructive` is already there).
-- **Focus ring at full strength:** in `@layer base`, change `outline-ring/50` to `outline-ring`.
+- **Focus ring at full strength:** in `@layer base`, change `outline-ring/50` to `outline-ring`; in `src/components/ui/button.tsx`, `input.tsx` and `textarea.tsx`, change `focus-visible:ring-ring/50` to `focus-visible:ring-ring`. Check any primitive added later for the same `/50`.
 - **`.dark { … }`:** not designed, backlog. Nothing adds the `dark` class, so leave the block as it is.
 
 ## Typography
@@ -64,8 +65,8 @@ Font family is a pick (Inter): load it with `next/font/google`, `variable: "--fo
 
 ## Accessibility minimums (non-negotiable)
 
-- Text contrast ≥ **4.5:1**. Focus ring, icons and status dots ≥ **3:1**.
-- Touch targets ≥ **44px** (`h-11` for main actions).
+- Text contrast ≥ **4.5:1**. Focus ring, icons, status dots and **input borders** ≥ **3:1** against what they sit on (WCAG 1.4.11: an input's border is often the only thing that shows it's a field). Dividers are decorative and exempt, so `--border` can stay soft while `--input` is firmer.
+- Touch targets ≥ **44px**. This is stricter than WCAG 2.2 AA (24px) on purpose. Set it **once in the shadcn primitives, never per use**: `ui/button.tsx` size `default` → `h-11`, `lg` → `h-12`, `icon` → `size-11`; `ui/input.tsx` → `h-11`. The `xs`, `sm`, `icon-xs` and `icon-sm` button sizes are not used for anything tappable.
 - Real `<button>`, `<a>` and `<label>`; every input has a visible label. Icon-only buttons get an `aria-label`. Errors use `aria-describedby` + `aria-invalid`.
 - Live changes (timer warning, errors) are announced with `aria-live="polite"`.
 - Measured: status colors are ≥ 5.0:1 on white and on the page. On `#E3EAFA`, `--warning` is 4.44:1, so warning-colored **text** never sits on a hover/selected fill.
@@ -120,6 +121,7 @@ Karim's choices, newest last. Reuse them; reopen one with `/design <topic>`. Lin
   ```
 
 - **2026-12-11 · Lists (L1).** Picked: tables for comparable records. Rejected: L2 list rows, L3 card grid.
+- **2026-12-11 · Input border.** Picked: B `#7786B8` as its own `--input` token (3.36:1 on the page, still lighter than the ring, so focus changes both the border and the halo). `--border` stays `#CED8F2` for dividers. Rejected: A `#7E8DBE` (3.07:1, too close to the minimum on dim screens), C `#6D7CB0` (same as the ring, so focus only adds the halo).
 
 ## Open questions (not decided: show options, don't assume)
 

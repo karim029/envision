@@ -21,7 +21,7 @@ Changed UI files on this branch:
    - Signed-in routes need a logged-in browser; a fresh headless browser only sees `/login`. If no browser tool is available, ask Karim for the two DevTools screenshots (device toolbar → 1280 and 375) and wait.
 3. **Read `docs/DESIGN.md`**, then grep the changed files above (excluding `src/components/ui/`):
    - **Foundations (hard failures):**
-     - Hex values or raw Tailwind colors (`bg-white`, `text-gray-600`, …).
+     - Hex values or raw Tailwind colors (`bg-white`, `text-gray-600`, …). `src/app/globals.css` is exempt: it's the token file, where the hex values belong.
      - Spacing steps outside 1, 2, 3, 4, 6, 8, 10, 12, or arbitrary widths (`w-[`, `max-w-[`).
      - Missing states: no `<Suspense>` skeleton fallback, no empty-state branch, a bare `Loading...`.
      - Inputs without a `<Label htmlFor>`, icon-only buttons without `aria-label`, errors without `aria-describedby` / `aria-invalid`.
