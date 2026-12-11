@@ -1,0 +1,42 @@
+---
+name: design
+description: Design a screen, feature or open visual question by showing Karim 2–3 options as one static HTML preview, waiting for his pick, logging it in docs/DESIGN.md, then giving a build spec (not code).
+argument-hint: "[screen, feature or question, e.g. dashboard, table separation]"
+disable-model-invocation: true
+---
+
+Design: $ARGUMENTS
+
+Installed shadcn primitives:
+!`ls src/components/ui 2>/dev/null || true`
+
+Learning tracker (UI patterns marked **owned** may be repeated by Claude; everything else Karim writes):
+!`cat docs/LEARNING.md 2>/dev/null || true`
+
+**Visual choices are Karim's.** Claude shows options, recommends one and waits. Foundations and accessibility minimums in `docs/DESIGN.md` are fixed. Karim writes all UI code: this skill produces a preview, a pick and a spec, **never app code**. Every recommendation names the principle behind it (hierarchy, alignment, spacing, contrast, consistency).
+
+## Steps (stop where marked)
+
+1. **Frame it.** Read `docs/DESIGN.md`. In a few lines:
+   - The user, their **one** main goal on this screen, and the data shown (and which service provides it).
+   - **Picks that apply** (reused as they are, e.g. S1 shell, no boxes, status dots).
+   - **Open questions** this screen raises: anything in DESIGN.md's open list it touches, plus any visual question no pick covers. For a new screen, its overall layout is always one of them.
+2. **Build the preview:** one static file, `design-previews/<screen>.html` at the repo root (git-ignored, throwaway, never inside `src/`).
+   - Plain HTML + CSS. No React, no Tailwind, no JS unless a hover/toggle needs it to be judged.
+   - Inter from Google Fonts (`<link>`), and the **exact tokens** from DESIGN.md as CSS variables in `:root`.
+   - Realistic Envision content (roles, synthetic candidate names, durations, levels, minutes left). Never real personal data.
+   - For each open question: **2–3 genuinely different** options, side by side, labelled **A / B / C**, each with one line on its trade-off. Every option already applies the existing picks.
+   - Each option must pass the accessibility minimums. If one can't, say which minimum it breaks and show the closest passing version instead.
+3. **Hand it over:** give the file path to open in a browser, your recommendation with the visual reason (the principle), then **stop and wait for Karim's pick**. He may mix ("A's header with B's table"): if so, update the preview and confirm before moving on.
+4. **Log the pick** in DESIGN.md's Picks section: `- **YYYY-MM-DD · <topic>.** Picked: … Rejected: …` (the options he didn't choose). Remove the question from the open list if it was there. Log only what he chose, nothing else.
+5. **Build spec** (words, file paths and class names; no full code):
+   - **Files:** paths to create or change (`src/app/...`, `src/components/...`).
+   - **Component tree:** an indented outline, each node marked **Server** or **Client** (Client only where there's state or events), with why.
+   - **shadcn:** the primitives to use, and the exact `npx shadcn@latest add <names>` for any not installed above. Karim runs it.
+   - **Layout:** flex or grid, container width, key Tailwind classes (spacing steps from Foundations only).
+   - **Tokens** for text, surfaces, status dots and borders. No raw colors.
+   - **4 states:** empty (exact sentence + action), loading (skeleton shape), error (message + retry), success.
+   - **Responsive:** what changes under 640px and under 1024px. If that's an open question, show it as options in step 2 rather than deciding.
+   - **Accessibility checklist:** labels, `aria-*`, focus order, contrast, 44px targets, live regions.
+   - **Next.js:** if a Next pattern is involved (Suspense, Server Action, dynamic route), name the guide in `node_modules/next/dist/docs/` to read first.
+6. **Hand over:** "Your move: build it. `/hint` if stuck, `/design-review <route>` before the PR." Give the branch (`feat/ui-<screen>`) and the commit to make once built, e.g. `git add <paths>` + `git commit -m "feat(ui): restyle login to design system"`. The pick logged in DESIGN.md goes in that branch as a `docs(design): ...` commit.
