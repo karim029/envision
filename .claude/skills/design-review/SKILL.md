@@ -11,7 +11,7 @@ Design review of route: $ARGUMENTS
 Changed UI files on this branch:
 !`git diff main...HEAD --name-only -- src/app src/components 2>/dev/null || true`
 
-**Don't edit any files.** Karim fixes; you explain.
+**Don't edit files during the review.** After it, styling issues (classes, layout, contrast, sizes) are Claude's to fix once Karim says go; logic issues (state, ARIA wiring driven by results, data, errors) are Karim's. Explain every issue in plain words first: what the user would notice, then the fix.
 
 ## Steps
 
