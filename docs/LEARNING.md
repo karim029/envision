@@ -56,7 +56,7 @@ Seeded from the decisions log. Adjust the statuses honestly; only you can promot
 
 ## Frontend track
 
-All UI follows `docs/DESIGN.md`. Karim writes every screen; a UI pattern marked **owned** here may be repeated by Claude (owned-pattern rule in CLAUDE.md).
+All UI follows `docs/DESIGN.md`. Since 2026-12-12 UI is **split by layer**: Claude writes the presentation (layout, Tailwind, styling), Karim writes the logic (forms, Server Actions, state, data loading, errors). The goal is reading and changing UI code confidently, not memorizing classes. Login (`feat/ui-login`) was the last screen Karim styled by hand.
 
 | Concept / pattern                                                                                 | Status | Evidence (file, PR or commit)                            |
 | ------------------------------------------------------------------------------------------------- | ------ | -------------------------------------------------------- |

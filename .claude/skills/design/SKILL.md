@@ -10,10 +10,10 @@ Design: $ARGUMENTS
 Installed shadcn primitives:
 !`ls src/components/ui 2>/dev/null || true`
 
-Learning tracker (UI patterns marked **owned** may be repeated by Claude; everything else Karim writes):
+Learning tracker (what Karim already owns, so you know what to explain and what to skip):
 !`cat docs/LEARNING.md 2>/dev/null || true`
 
-**Visual choices are Karim's.** Claude shows options, recommends one and waits. Foundations and accessibility minimums in `docs/DESIGN.md` are fixed. Karim writes all UI code: this skill produces a preview, a pick and a spec, **never app code**. Every recommendation names the principle behind it (hierarchy, alignment, spacing, contrast, consistency).
+**Visual choices are Karim's.** Claude shows options, recommends one and waits. Foundations and accessibility minimums in `docs/DESIGN.md` are fixed. UI work is **split by layer** (CLAUDE.md): Claude writes the presentation (layout, Tailwind, styling), Karim writes the logic (forms, Server Actions, state, data loading, errors). Every recommendation names the principle behind it (hierarchy, alignment, spacing, contrast, consistency).
 
 ## Steps (stop where marked)
 
@@ -29,7 +29,7 @@ Learning tracker (UI patterns marked **owned** may be repeated by Claude; everyt
    - Each option must pass the accessibility minimums. If one can't, say which minimum it breaks and show the closest passing version instead.
 3. **Hand it over:** give the file path to open in a browser, your recommendation with the visual reason (the principle), then **stop and wait for Karim's pick**. He may mix ("A's header with B's table"): if so, update the preview and confirm before moving on.
 4. **Log the pick** in DESIGN.md's Picks section: `- **YYYY-MM-DD · <topic>.** Picked: … Rejected: …` (the options he didn't choose). Remove the question from the open list if it was there. Log only what he chose, nothing else.
-5. **Build spec** (words, file paths and class names; no full code):
+5. **Build the presentation** (Claude writes it) and **hand Karim the logic.** Use the checklist below to build the styled markup: keep existing logic as it is, and leave new logic as a `TODO(Karim)` stub with its contract (types, signature). Then explain the markup in 2–3 plain lines (no class-by-class lecture), and give Karim **one logic step at a time**: what it does in plain words, why, the doc to read, and a test or check that proves it works. Checklist:
    - **Files:** paths to create or change (`src/app/...`, `src/components/...`).
    - **Component tree:** an indented outline, each node marked **Server** or **Client** (Client only where there's state or events), with why.
    - **shadcn:** the primitives to use, and the exact `npx shadcn@latest add <names>` for any not installed above. Karim runs it.
@@ -39,4 +39,4 @@ Learning tracker (UI patterns marked **owned** may be repeated by Claude; everyt
    - **Responsive:** what changes under 640px and under 1024px. If that's an open question, show it as options in step 2 rather than deciding.
    - **Accessibility checklist:** labels, `aria-*`, focus order, contrast, 44px targets, live regions.
    - **Next.js:** if a Next pattern is involved (Suspense, Server Action, dynamic route), name the guide in `node_modules/next/dist/docs/` to read first.
-6. **Hand over:** "Your move: build it. `/hint` if stuck, `/design-review <route>` before the PR." Give the branch (`feat/ui-<screen>`) and the commit to make once built, e.g. `git add <paths>` + `git commit -m "feat(ui): restyle login to design system"`. The pick logged in DESIGN.md goes in that branch as a `docs(design): ...` commit.
+6. **Wrap up:** once Karim's logic works, `/design-review <route>` before the PR. Give the branch (`feat/ui-<screen>`) and the commit to make once built, e.g. `git add <paths>` + `git commit -m "feat(ui): restyle login to design system"`. The pick logged in DESIGN.md goes in that branch as a `docs(design): ...` commit.
