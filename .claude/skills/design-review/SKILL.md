@@ -28,7 +28,7 @@ Changed UI files on this branch:
      - Contrast below 4.5:1 (text) or 3:1 (focus ring, icons, dots), targets under 44px.
    - **Picks (consistency):**
      - Bordered, filled or shadowed grouping containers, including `<Card` (no boxes).
-     - Colors beyond the palette blues and the three status tokens.
+     - Colors beyond the palette's own shades and the three status tokens.
      - Status shown as a filled pill instead of dot + label.
      - Sidebar or side panel brighter than the page.
      - Any other logged pick the screen ignores.
