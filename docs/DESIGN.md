@@ -83,7 +83,7 @@ Font family is a pick (Inter): load it with `next/font/google`, `variable: "--fo
 
 Karim's choices, newest last. Reuse them; reopen one with `/design <topic>`. Lines in the wireframes mark screen regions, not borders.
 
-- **2026-12-11 · Palette.** Picked: the 7-shade blue `#4D5A8F` `#6D7CB0` `#8F9DCC` `#B3C0E6` `#CED8F2` `#E3EAFA` `#F5F8FF`, light mode only for the beta. Rejected: indigo, teal and green presets; a dark theme.
+- **2026-12-11 · Palette.** Picked: the 7-shade blue `#4D5A8F` `#6D7CB0` `#8F9DCC` `#B3C0E6` `#CED8F2` `#E3EAFA` `#F5F8FF`, light mode only for the beta. Rejected: indigo, teal and green presets; a dark theme. **Provisional:** Karim isn't fully convinced by the tones (2026-12-11); it's the working palette until the revisit in the roadmap backlog.
 - **2026-12-11 · Type and shape.** Picked: Inter; round corners (`--radius: 0.875rem`). Rejected: not recorded.
 - **2026-12-11 · App shell (S1).** Picked: left sidebar on every signed-in page except the live interview: logo, nav, free-minutes meter, account at the bottom; content `max-w-5xl`; under 768px a top bar + menu sheet (shadcn `sidebar` includes it). The sidebar and side panels use the page background, never brighter than it. Rejected: a white sidebar; a darker `#E3EAFA` sidebar.
 
@@ -122,8 +122,22 @@ Karim's choices, newest last. Reuse them; reopen one with `/design <topic>`. Lin
 
 - **2026-12-11 · Lists (L1).** Picked: tables for comparable records. Rejected: L2 list rows, L3 card grid.
 - **2026-12-11 · Input border.** Picked: B `#7786B8` as its own `--input` token (3.36:1 on the page, still lighter than the ring, so focus changes both the border and the halo). `--border` stays `#CED8F2` for dividers. Rejected: A `#7E8DBE` (3.07:1, too close to the minimum on dim screens), C `#6D7CB0` (same as the ring, so focus only adds the halo).
+- **2026-12-11 · Login layout (B).** Picked: a solid `bg-primary` brand panel (logo, eyebrow, headline, one sentence, 3 steps; the pitch centered under the logo) beside the form on the page background; under 768px the panel shrinks to a logo band above the form. **An exception to "No boxes"** for this page: the panel is a page region that tells the story, not a container grouping content. Rejected: A centered column (calmest, but says nothing about Envision), C quiet split on the page background (keeps "No boxes", less striking). No "beta" wording anywhere in the UI (2026-12-11): testers and the public see a finished product; "beta" is internal only.
+
+  ```
+  ┌──────────────────────────┬──────────────────────────────┐
+  │ ◼ Envision   (bg-primary)│                              │
+  │                          │   Log in                     │
+  │ INTERVIEW PRACTICE …     │   Welcome back. …            │
+  │ Practice the interview   │   Work email  [            ] │
+  │ before the real one.     │   Password    [            ] │
+  │ ① ② ③ steps              │   [         Log in         ] │
+  │                          │   New here? …                │
+  └──────────────────────────┴──────────────────────────────┘
+   <768px: [◼ Envision] band, then the form
+  ```
 
 ## Open questions (not decided: show options, don't assume)
 
 - **How table rows and sections are separated.** Candidates: space only + hover tint · soft stripes · whisper lines (`#E3EAFA`). The next `/design` that includes a table must show these options.
-- Also open (they were rules in the first draft, never picked): tables under 640px · the dot for in-flight statuses (starting, live, grading) · button styles beyond primary · the layout of every screen not designed yet (auth pages, onboarding, dashboard, new interview, results report, settings).
+- Also open (they were rules in the first draft, never picked): tables under 640px · the dot for in-flight statuses (starting, live, grading) · button styles beyond primary · the layout of every screen not designed yet (signup, check-email, auth error, onboarding, dashboard, new interview, results report, settings; for the auth pages, reusing the login layout is the obvious first option to show).
