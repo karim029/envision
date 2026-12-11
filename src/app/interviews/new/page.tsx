@@ -7,6 +7,7 @@ import {
 } from "@/components/ui/card";
 import { requireAuthContext } from "@/server/auth/require-auth-context";
 import { Suspense } from "react";
+import { InterviewForm } from "./interview-form";
 
 export default function NewInterviewPage() {
   return (
@@ -29,7 +30,7 @@ async function NewInterviewCard() {
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <p>Form goes here</p>
+        <InterviewForm />
       </CardContent>
     </Card>
   );
