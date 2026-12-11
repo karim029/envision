@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { LoginForm } from "./login-form";
 import { AudioLinesIcon } from "lucide-react";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Log in" };
 
 export default function LoginPage() {
   return (
@@ -45,8 +48,19 @@ export default function LoginPage() {
           </ol>
         </div>
       </section>
-      <main className="flex-1">
-        <LoginForm />
+      <main className="flex flex-1 items-center justify-center px-4 pt-8 pb-12 md:p-12">
+        <div className="flex w-full max-w-sm flex-col gap-8">
+          <div className="flex flex-col gap-2">
+            <h1 className="text-title font-semibold">Log in</h1>
+            <p className="text-muted-foreground">
+              Welcome back. Pick up where you left off.
+            </p>
+          </div>
+          <LoginForm />
+          <p className="text-small text-muted-foreground">
+            New here? Use the link in your invite email to create an account.
+          </p>
+        </div>
       </main>
     </div>
   );
