@@ -1,12 +1,10 @@
-import { Alert, AlertDescription } from "@/components/ui/alert";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { MailIcon } from "lucide-react";
 import { CHECK_EMAIL_MESSAGE } from "../messages";
+import { SignupPanel } from "../signup-panel";
+
+export const metadata: Metadata = { title: "Check your email" };
 
 /**
  * Where signUpAction redirects after a successful signup.
@@ -15,18 +13,30 @@ import { CHECK_EMAIL_MESSAGE } from "../messages";
  */
 export default function CheckEmailPage() {
   return (
-    <main className="flex min-h-svh items-center justify-center p-4">
-      <Card className="w-full max-w-sm">
-        <CardHeader>
-          <CardTitle>Check your email</CardTitle>
-          <CardDescription>Your account is almost ready.</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <Alert>
-            <AlertDescription>{CHECK_EMAIL_MESSAGE}</AlertDescription>
-          </Alert>
-        </CardContent>
-      </Card>
-    </main>
+    <div className="flex min-h-svh flex-col md:flex-row">
+      <SignupPanel />
+      <main className="flex flex-1 items-center justify-center px-4 pt-8 pb-12 md:p-12">
+        <div className="flex w-full max-w-sm flex-col gap-8">
+          <div className="flex flex-col gap-4">
+            <span className="grid size-11 place-items-center rounded-full bg-secondary text-primary">
+              <MailIcon className="size-5" aria-hidden="true" />
+            </span>
+            <div className="flex flex-col gap-2">
+              <h1 className="text-title font-semibold">Check your email</h1>
+              <p className="text-muted-foreground">{CHECK_EMAIL_MESSAGE}</p>
+            </div>
+          </div>
+          <p className="text-small text-muted-foreground">
+            Can&apos;t find it? Check your spam folder. Back to{" "}
+            <Link
+              href="/login"
+              className="font-medium text-primary underline-offset-4 hover:underline"
+            >
+              log in
+            </Link>
+          </p>
+        </div>
+      </main>
+    </div>
   );
 }
