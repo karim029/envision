@@ -69,7 +69,11 @@ All UI follows `docs/DESIGN.md`. Karim writes every screen; a UI pattern marked 
 | Responsive design (mobile first, `sm:` / `md:` / `lg:`, table → list rows, sidebar → sheet)       | new    |                                                          |
 | Accessibility basics (contrast, focus ring, labels, `aria-*`, 44px targets, keyboard)             | new    |                                                          |
 
-**First practice: restyle the existing screens to DESIGN.md, one PR per screen** (`/design` before, `/design-review` before the PR): login · signup · check-email · onboarding · dashboard (the first signed-in screen also builds the S1 shell) · interviews/new · interviews/[id] · auth/error.
+**First practice: restyle the existing screens to DESIGN.md, one PR per screen** (`/design` before, `/design-review` before the PR):
+
+1. **Foundations first, as its own PR** (no layout changes): the tokens in `globals.css`, Inter in `layout.tsx`, a metadata title template there (`"%s · Envision"`, replacing "Create Next App"), and the shadcn primitive sizes + full-strength focus ring. Every page's colours change at once, so say that in the PR description.
+2. login · signup · check-email · onboarding · dashboard (the first signed-in screen also builds the S1 shell) · interviews/new · interviews/[id] · auth/error.
+3. **Landing page `/`**, replacing the Next.js starter page. It's what a portfolio visitor sees first, so it ships before the beta.
 
 ## Teach-back log
 
