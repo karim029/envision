@@ -15,6 +15,7 @@
     "ask": [
       "Edit(/src/server/**)",
       "Edit(/src/app/**)",
+      "Edit(/src/components/**)",
       "Edit(/src/lib/supabase/**)",
       "Edit(/src/proxy.ts)",
       "Edit(/src/env*.ts)",
