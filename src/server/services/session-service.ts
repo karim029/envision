@@ -1,5 +1,9 @@
 import { SessionStatus } from "@/generated/prisma/enums";
 import { prisma } from "@/server/db/client";
+import { validateJd, type JdValidationResult } from "./jd-service";
+import { parseCv, type ParseCvResult } from "./cv-parser-service";
+import type { AuthContext } from "./auth-context-service";
+import { Prisma } from "@/generated/prisma/client";
 
 const ONE_MINUTE_IN_SECONDS = 60;
 
@@ -110,4 +114,83 @@ export async function finalizeSession(
     },
   );
   return result;
+}
+
+export type CreateInterviewSessionInput = {
+  cvBytes: Uint8Array;
+  jdText: string;
+};
+
+export type CreateInterviewSessionResult =
+  | { result: "out_of_minutes" }
+  | {
+      result: "invalid_jd";
+      reason: Exclude<JdValidationResult, { result: "validated" }>;
+    }
+  | {
+      result: "invalid_cv";
+      reason: Exclude<ParseCvResult, { result: "parsed" }>;
+    }
+  | { result: "active_session_exists" }
+  | { result: "created"; sessionId: string };
+
+export async function createInterviewSession(
+  ctx: Pick<AuthContext, "tenantId" | "userId">,
+  input: CreateInterviewSessionInput,
+): Promise<CreateInterviewSessionResult> {
+  const { minutesBalance } = await prisma.tenant.findUniqueOrThrow({
+    select: {
+      minutesBalance: true,
+    },
+    where: {
+      id: ctx.tenantId,
+    },
+  });
+  if (minutesBalance <= 0) {
+    return {
+      result: "out_of_minutes",
+    };
+  }
+
+  const jd = validateJd(input.jdText);
+  if (jd.result !== "validated") {
+    return { result: "invalid_jd", reason: jd };
+  }
+  const cv = await parseCv(input.cvBytes);
+  if (cv.result !== "parsed") {
+    return { result: "invalid_cv", reason: cv };
+  }
+
+  try {
+    const [, session] = await prisma.$transaction([
+      prisma.interviewSession.deleteMany({
+        where: {
+          userId: ctx.userId,
+          tenantId: ctx.tenantId,
+          status: SessionStatus.PENDING,
+        },
+      }),
+      prisma.interviewSession.create({
+        select: {
+          id: true,
+        },
+        data: {
+          tenantId: ctx.tenantId,
+          userId: ctx.userId,
+          status: SessionStatus.PENDING,
+          cvText: cv.text,
+          jdText: jd.text,
+        },
+      }),
+    ]);
+    return { result: "created", sessionId: session.id };
+  } catch (error: unknown) {
+    if (
+      error instanceof Prisma.PrismaClientKnownRequestError &&
+      error.code === "P2002"
+    ) {
+      return { result: "active_session_exists" };
+    }
+    throw error;
+  }
 }

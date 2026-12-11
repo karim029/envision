@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import {
   Card,
+  CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
@@ -9,7 +10,7 @@ import { logOutAction } from "@/app/auth/actions";
 import { Suspense } from "react";
 import { requireAuthContext } from "@/server/auth/require-auth-context";
 import { getAccountSummary } from "@/server/services/account-service";
-
+import Link from "next/link";
 /**
  * Protected dashboard, in three layers:
  * - DashboardPage: synchronous static shell (prerendered); the fallback ships in it.
@@ -22,6 +23,19 @@ export default function DashboardPage() {
       <Suspense fallback={<p>Loading...</p>}>
         <AccountHeader></AccountHeader>
       </Suspense>
+      <Card>
+        <CardHeader>
+          <CardTitle>Practice an interview</CardTitle>
+          <CardDescription>
+            Paste a job description, upload a CV, and interview an AI candidate.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <Button asChild>
+            <Link href="/interviews/new">New interview</Link>
+          </Button>
+        </CardContent>
+      </Card>
     </main>
   );
 }

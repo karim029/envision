@@ -1,18 +1,22 @@
 import { prisma } from "@/server/db/client";
 import { randomUUID } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { SessionStatus } from "@/generated/prisma/enums";
 import { describe, expect, it } from "vitest";
-import { finalizeSession } from "@/server/services/session-service";
+import {
+  createInterviewSession,
+  finalizeSession,
+} from "@/server/services/session-service";
+import { MIN_JD_CHARS } from "@/server/services/jd-service";
 
-async function seedSession({
-  tenantName,
-  sessionStatus,
+/** The `ctx` a service receives: who is calling, as requireAuthContext() would resolve it. */
+type TestCtx = { tenantId: string; userId: string };
+
+/** A tenant with `startingBalance` minutes and one user in it. */
+async function seedUser({
+  tenantName = "test tenant",
   startingBalance = 30,
-}: {
-  tenantName: string;
-  sessionStatus: SessionStatus;
-  startingBalance?: number;
-}) {
+}: { tenantName?: string; startingBalance?: number } = {}): Promise<TestCtx> {
   const tenant = await prisma.tenant.create({
     data: {
       name: tenantName,
@@ -28,19 +32,51 @@ async function seedSession({
     },
   });
 
+  return { tenantId: tenant.id, userId: user.id };
+}
+
+/** An existing session for this user, inserted directly (bypasses the service). */
+async function seedExistingSession(
+  ctx: TestCtx,
+  status: SessionStatus,
+): Promise<string> {
   const session = await prisma.interviewSession.create({
     data: {
-      tenantId: tenant.id,
-      userId: user.id,
-      status: sessionStatus,
+      tenantId: ctx.tenantId,
+      userId: ctx.userId,
+      status,
+      // Tests that seed sessions never read the documents; any text satisfies NOT NULL.
+      cvText: "test cv",
+      jdText: "test jd",
     },
   });
-
-  return {
-    tenantId: tenant.id,
-    sessionId: session.id,
-  };
+  return session.id;
 }
+
+async function seedSession({
+  tenantName,
+  sessionStatus,
+  startingBalance = 30,
+}: {
+  tenantName: string;
+  sessionStatus: SessionStatus;
+  startingBalance?: number;
+}) {
+  const ctx = await seedUser({ tenantName, startingBalance });
+  const sessionId = await seedExistingSession(ctx, sessionStatus);
+  return { tenantId: ctx.tenantId, sessionId };
+}
+
+/** Real PDF bytes from the 3a fixtures (regenerate with scripts/generate-cv-fixtures.ts). */
+function readCvFixture(pdfName: string): Uint8Array {
+  return new Uint8Array(readFileSync("tests/fixtures/cv/" + pdfName));
+}
+
+/** A JD that passes validateJd: 6 × 68 = 408 non-whitespace chars (min 300), 492 total (max 10,000). */
+const VALID_JD =
+  "We are hiring a backend engineer to build payment APIs in Node.js and PostgreSQL. ".repeat(
+    6,
+  );
 
 async function readBalance(tenantId: string): Promise<number> {
   const { minutesBalance } = await prisma.tenant.findUniqueOrThrow({
@@ -60,6 +96,14 @@ async function readStatus(sessionId: string): Promise<SessionStatus> {
     where: { id: sessionId },
   });
   return status;
+}
+
+async function countSessions(userId: string): Promise<number> {
+  return prisma.interviewSession.count({
+    where: {
+      userId: userId,
+    },
+  });
 }
 
 describe("finalizeSession", () => {
@@ -246,5 +290,159 @@ describe("finalizeSession", () => {
     await expect(readStatus(session.sessionId)).resolves.toBe(
       SessionStatus.COMPLETED,
     );
+  });
+});
+
+describe("createInterviewSession", () => {
+  it("returns out_of_minutes when tenant balance is 0", async () => {
+    const ctx = await seedUser({ startingBalance: 0 });
+    await expect(
+      createInterviewSession(ctx, {
+        jdText: VALID_JD,
+        cvBytes: readCvFixture("text-cv.pdf"),
+      }),
+    ).resolves.toEqual({ result: "out_of_minutes" });
+
+    await expect(countSessions(ctx.userId)).resolves.toBe(0);
+  });
+  it("returns invalid_jd with reason too_short when the JD is too short", async () => {
+    const ctx = await seedUser();
+    await expect(
+      createInterviewSession(ctx, {
+        cvBytes: readCvFixture("text-cv.pdf"),
+        jdText: "a".repeat(MIN_JD_CHARS - 1),
+      }),
+    ).resolves.toEqual({
+      result: "invalid_jd",
+      reason: { result: "too_short" },
+    });
+    await expect(countSessions(ctx.userId)).resolves.toBe(0);
+  });
+  it("returns invalid_cv with reason scanned_pdf when the cv is scanned", async () => {
+    const ctx = await seedUser();
+    await expect(
+      createInterviewSession(ctx, {
+        cvBytes: readCvFixture("scanned-cv.pdf"),
+        jdText: VALID_JD,
+      }),
+    ).resolves.toEqual({
+      result: "invalid_cv",
+      reason: { result: "scanned_pdf" },
+    });
+    await expect(countSessions(ctx.userId)).resolves.toBe(0);
+  });
+  it("creates a PENDING session with the CV and JD for the caller", async () => {
+    const ctx = await seedUser();
+    const result = await createInterviewSession(ctx, {
+      jdText: VALID_JD,
+      cvBytes: readCvFixture("text-cv.pdf"),
+    });
+    expect(result).toEqual({
+      result: "created",
+      sessionId: expect.any(String),
+    });
+    if (result.result !== "created") {
+      throw new Error("expected created");
+    }
+    const row = await prisma.interviewSession.findUniqueOrThrow({
+      where: {
+        id: result.sessionId,
+      },
+    });
+    expect(row).toMatchObject({
+      status: SessionStatus.PENDING,
+      tenantId: ctx.tenantId,
+      userId: ctx.userId,
+      cvText: expect.stringContaining("Jane Doe"),
+      jdText: VALID_JD,
+    });
+  });
+  it("replaces a stale Pending session with a new one", async () => {
+    const ctx = await seedUser();
+    const oldSessionId = await seedExistingSession(ctx, SessionStatus.PENDING);
+    const result = await createInterviewSession(ctx, {
+      jdText: VALID_JD,
+      cvBytes: readCvFixture("text-cv.pdf"),
+    });
+    expect(result).toEqual({
+      result: "created",
+      sessionId: expect.any(String),
+    });
+    if (result.result !== "created") {
+      throw new Error("expected created");
+    }
+    expect(result.sessionId).not.toBe(oldSessionId);
+
+    await expect(
+      prisma.interviewSession.findUnique({
+        where: {
+          id: oldSessionId,
+        },
+      }),
+    ).resolves.toBeNull();
+    await expect(countSessions(ctx.userId)).resolves.toBe(1);
+  });
+  it("refuses with active_session_exists and leaves a live call untouched", async () => {
+    const ctx = await seedUser();
+    const liveSessionId = await seedExistingSession(
+      ctx,
+      SessionStatus.IN_PROGRESS,
+    );
+    const result = await createInterviewSession(ctx, {
+      jdText: VALID_JD,
+      cvBytes: readCvFixture("text-cv.pdf"),
+    });
+    expect(result).toEqual({ result: "active_session_exists" });
+    await expect(readStatus(liveSessionId)).resolves.toBe(
+      SessionStatus.IN_PROGRESS,
+    );
+    await expect(countSessions(ctx.userId)).resolves.toBe(1);
+  });
+  it("creates a new session when the  user only has finished ones", async () => {
+    const ctx = await seedUser();
+    const finishedSessionId = await seedExistingSession(
+      ctx,
+      SessionStatus.COMPLETED,
+    );
+    const result = await createInterviewSession(ctx, {
+      jdText: VALID_JD,
+      cvBytes: readCvFixture("text-cv.pdf"),
+    });
+    expect(result).toEqual({
+      result: "created",
+      sessionId: expect.any(String),
+    });
+    if (result.result !== "created") {
+      throw new Error("expected created");
+    }
+    expect(result.sessionId).not.toBe(finishedSessionId);
+
+    await expect(countSessions(ctx.userId)).resolves.toBe(2);
+  });
+
+  it("keeps exactly one active session when five creates race", async () => {
+    const ctx = await seedUser();
+
+    // 5 clicks at once. Awaiting Promise.all also proves no call threw:
+    // P2002 must come back as a result, never as a crash.
+    const results = await Promise.all(
+      Array.from({ length: 5 }, () =>
+        createInterviewSession(ctx, {
+          jdText: VALID_JD,
+          cvBytes: readCvFixture("text-cv.pdf"),
+        }),
+      ),
+    );
+
+    const created = results.filter((r) => r.result === "created");
+    const refused = results.filter((r) => r.result === "active_session_exists");
+
+    // Only these two outcomes are possible; anything else makes the sum < 5.
+    expect(created.length + refused.length).toBe(5);
+    // Not "exactly 1": a call that starts after another committed replaces
+    // its PENDING row and also returns created. Timing decides how many.
+    expect(created.length).toBeGreaterThanOrEqual(1);
+    // The invariant, whatever the timing.
+    await expect(countSessions(ctx.userId)).resolves.toBe(1);
   });
 });
