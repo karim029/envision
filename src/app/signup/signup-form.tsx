@@ -6,8 +6,7 @@ import { Label } from "@/components/ui/label";
 import { useActionState, type ComponentProps } from "react";
 import { signUpAction, type SignUpState } from "./actions";
 import type { SignUpField } from "@/server/services/signup-service";
-import { Alert, AlertDescription } from "@/components/ui/alert";
-import { AlertCircleIcon } from "lucide-react";
+import { AlertCircleIcon, Loader2Icon } from "lucide-react";
 import { signUpErrorMessage } from "./messages";
 
 /** What the form remembers between submits. */
@@ -50,12 +49,6 @@ export function SignupForm({ inviteToken }: { inviteToken: string }) {
     outcome?.status === "invalid_input" ? outcome.fieldErrors : {};
   return (
     <form action={formAction} className="grid gap-4">
-      {errorMessage && (
-        <Alert variant="destructive">
-          <AlertCircleIcon />
-          <AlertDescription>{errorMessage}</AlertDescription>
-        </Alert>
-      )}
       <Field
         name="companyName"
         label="Company name"
@@ -82,8 +75,23 @@ export function SignupForm({ inviteToken }: { inviteToken: string }) {
         errors={fieldErrors.password}
       />
       <input type="hidden" name="inviteToken" value={inviteToken}></input>
+      <div aria-live="polite">
+        {errorMessage && (
+          <p className="flex gap-2 text-small text-destructive">
+            <AlertCircleIcon className="size-4 shrink-0" aria-hidden="true" />
+            {errorMessage}
+          </p>
+        )}
+      </div>
       <Button type="submit" disabled={pending} className="w-full">
-        {pending ? "Creating account..." : "Create account"}
+        {pending ? (
+          <>
+            <Loader2Icon className="animate-spin" aria-hidden="true" />
+            Creating account…
+          </>
+        ) : (
+          "Create account"
+        )}
       </Button>
     </form>
   );
@@ -113,7 +121,7 @@ function Field({
         {...inputProps}
       />
       {errors && (
-        <p id={errorId} className="text-sm text-destructive">
+        <p id={errorId} className="text-small text-destructive">
           {errors[0]}
         </p>
       )}
