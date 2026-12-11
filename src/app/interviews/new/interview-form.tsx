@@ -6,24 +6,47 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { MAX_JD_CHARS } from "@/server/services/jd-service";
 import { useActionState } from "react";
-import { createInterviewAction } from "./actions";
+import { createInterviewAction, type CreateInterviewState } from "./actions";
 import { CV_MESSAGES, formErrorMessage, JD_MESSAGES } from "./messages";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { AlertCircleIcon } from "lucide-react";
 
+interface FormState {
+  outcome: CreateInterviewState;
+  values: {
+    jd: string;
+  };
+}
+const initialState: FormState = {
+  outcome: null,
+  values: {
+    jd: "",
+  },
+};
+
+async function submit(prev: FormState, formData: FormData): Promise<FormState> {
+  const outcome = await createInterviewAction(prev.outcome, formData);
+  const rawJd = formData.get("jd");
+  const jd = typeof rawJd === "string" ? rawJd : "";
+  return {
+    outcome: outcome,
+    values: {
+      jd: jd,
+    },
+  };
+}
+
 export function InterviewForm() {
-  const [state, formAction, pending] = useActionState(
-    createInterviewAction,
-    null,
-  );
-  const formError = state ? formErrorMessage(state) : null;
+  const [state, formAction, pending] = useActionState(submit, initialState);
+  const { outcome, values } = state;
+  const formError = outcome ? formErrorMessage(outcome) : null;
   const jdError =
-    state?.result === "invalid_jd"
-      ? JD_MESSAGES[state.reason.result]
+    outcome?.result === "invalid_jd"
+      ? JD_MESSAGES[outcome.reason.result]
       : undefined;
   const cvError =
-    state?.result === "invalid_cv"
-      ? CV_MESSAGES[state.reason.result]
+    outcome?.result === "invalid_cv"
+      ? CV_MESSAGES[outcome.reason.result]
       : undefined;
 
   return (
@@ -37,6 +60,7 @@ export function InterviewForm() {
       <div className="flex flex-col gap-2">
         <Label htmlFor="jd">Job description</Label>
         <Textarea
+          defaultValue={values.jd}
           aria-invalid={jdError ? true : undefined}
           aria-describedby={jdError ? "jd-error" : undefined}
           id="jd"
