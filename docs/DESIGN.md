@@ -138,8 +138,9 @@ Karim's choices, newest last. Reuse them; reopen one with `/design <topic>`. Lin
   ```
 
 - **2026-12-12 · Signup layout.** Picked: the login layout (shared `AuthPanel` component) with its own panel text, written for the finished product (eyebrow "Interview practice for HR teams", headline "Hire better by interviewing better.", one sentence on the AI candidate and the scoring). Rejected: the same pitch and steps as login. **Copy rule (Karim, 2026-12-12):** screen text describes the finished product, never the testing phase: no invites, beta or free-minute numbers in marketing copy (error messages that describe how the code works today are fine).
+- **2026-12-12 · Check-email layout.** Picked: the auth layout with the signup panel (shared `SignupPanel`), so signup → check-email reads as one flow; right side: a mail icon, "Check your email", one sentence, a spam hint and a "Back to log in" link. Rejected: a centered page with no panel (calm, but breaks the flow from signup).
 
 ## Open questions (not decided: show options, don't assume)
 
 - **How table rows and sections are separated.** Candidates: space only + hover tint · soft stripes · whisper lines (`#E3EAFA`). The next `/design` that includes a table must show these options.
-- Also open (they were rules in the first draft, never picked): tables under 640px · the dot for in-flight statuses (starting, live, grading) · button styles beyond primary · the layout of every screen not designed yet (check-email, auth error, onboarding, dashboard, new interview, results report, settings; for the auth pages, reusing the login layout is the obvious first option to show).
+- Also open (they were rules in the first draft, never picked): tables under 640px · the dot for in-flight statuses (starting, live, grading) · button styles beyond primary · the layout of every screen not designed yet (auth error, onboarding, dashboard, new interview, results report, settings; for the auth pages, reusing the login layout is the obvious first option to show).
