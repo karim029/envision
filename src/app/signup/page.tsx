@@ -2,25 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { AlertCircleIcon } from "lucide-react";
-import { AuthPanel } from "@/components/auth-panel";
 import { checkInvite } from "@/server/services/invite-service";
 import { INVITE_PROBLEM_MESSAGES, MISSING_INVITE_MESSAGE } from "./messages";
 import { SignupForm } from "./signup-form";
+import { SignupPanel } from "./signup-panel";
 
 export const metadata: Metadata = { title: "Create account" };
 
 export default function SignupPage({ searchParams }: PageProps<"/signup">) {
   return (
     <div className="flex min-h-svh flex-col md:flex-row">
-      <AuthPanel
-        eyebrow="Interview practice for HR teams"
-        headline="Hire better by interviewing better."
-      >
-        <p className="text-secondary">
-          Rehearse with an AI candidate built from a real CV, then get scored on
-          depth, bias and follow-up questions.
-        </p>
-      </AuthPanel>
+      <SignupPanel />
       <main className="flex flex-1 items-center justify-center px-4 pt-8 pb-12 md:p-12">
         <div className="flex w-full max-w-sm flex-col gap-8">
           <div className="flex flex-col gap-2">
