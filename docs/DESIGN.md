@@ -50,14 +50,14 @@ Copy into `:root` in `src/app/globals.css`. Generated from one hue (Lagoon, OKLC
 
 Font family is a pick (Inter): load it with `next/font/google`, `variable: "--font-sans"`, in `src/app/layout.tsx`. Docs: `node_modules/next/dist/docs/01-app/01-getting-started/13-fonts.md`.
 
-| Role          | Size / weight                | Tailwind                                                                        |
-| ------------- | ---------------------------- | ------------------------------------------------------------------------------- |
-| Display       | 40px / 600, tracking -0.03em | `text-display font-semibold`: marketing headlines only (auth showcase, landing) |
-| Page title    | 28px / 600                   | `text-title font-semibold` (add `--text-title: 1.75rem;` to `@theme`)           |
-| Section title | 18px / 600                   | `text-lg font-semibold`                                                         |
-| Body          | 14px / 400                   | `text-sm`                                                                       |
-| Small         | 13px / 400                   | `text-small` (add `--text-small: 0.8125rem;` to `@theme`)                       |
-| Label         | 12px / 500                   | `text-xs font-medium`                                                           |
+| Role          | Size / weight                              | Tailwind                                                                                           |
+| ------------- | ------------------------------------------ | -------------------------------------------------------------------------------------------------- |
+| Display       | 40px / 600, tracking -0.03em               | `text-display font-semibold`: marketing headlines only (auth showcase, landing)                    |
+| Page title    | 28px / 600, leading 1.25, tracking -0.02em | `text-title font-semibold` (`--text-title` + its `--line-height` / `--letter-spacing` in `@theme`) |
+| Section title | 18px / 600                                 | `text-lg font-semibold`                                                                            |
+| Body          | 14px / 400                                 | `text-sm`                                                                                          |
+| Small         | 13px / 400                                 | `text-small` (add `--text-small: 0.8125rem;` to `@theme`)                                          |
+| Label         | 12px / 500                                 | `text-xs font-medium`                                                                              |
 
 - Reading text (transcript, report, descriptions) stops at `max-w-prose` (~65ch).
 - Timers, minutes and table figures use `tabular-nums`, so digits don't jitter.
@@ -147,9 +147,10 @@ Karim's choices, newest last. Reuse them; reopen one with `/design <topic>`. Lin
 - **2026-12-12 · Check-email layout.** **Superseded 2026-12-12 by "Auth pages: product window".** Picked: the auth layout with the signup panel (shared `SignupPanel`), so signup → check-email reads as one flow; right side: a mail icon, "Check your email", one sentence, a spam hint and a "Back to log in" link. Rejected: a centered page with no panel (calm, but breaks the flow from signup).
 - **2026-12-12 · Palette: Lagoon.** Picked: Lagoon (`--primary` `#04778B`), a cool teal-blue, from 10 generated palettes that all pass every contrast pair (Teal, Emerald, Ocean, Indigo, Violet, Plum, Rose, Ember, Lagoon, Graphite). Teal was the close runner-up. Rejected: the earlier blue (Karim wasn't convinced), Rose and Ember (too close to the error red), Emerald (too close to the success green), Graphite (least memorable). Light mode only. The logo is still a placeholder.
 - **2026-12-12 · Auth pages: product window (direction 2).** Picked for login, signup and check-email (one `AuthLayout`): the form on **white** (`bg-card`, so the tinted panel separates clearly from the page) with the logo top-left and a privacy line at the bottom ("CVs are read as text. The original file is never stored.", must stay true); on laptops (`lg`+) an inset tinted panel (`bg-surface-brand` + `bg-brand-mesh`, `rounded-3xl`, 12px inset) on the right with a display headline, one sentence, and a framed window of the live interview screen (transcript + JD topics, pick I2) cropped off the panel's edge. Neutral grey input borders, white inputs, layered shadows, 10px radius. Modelled on Stripe, Attio, Ramp and Clerk. Rejected: 1 "Quiet" centered column with no panel (Linear/Vercel: timeless but shows nothing of the product), 3 "Dark editorial" near-black panel with a waveform (Vercel/Raycast: bold, but dark needs care everywhere), and the earlier saturated teal panel with a persona card (read as a template: colour block, wireframe-like card, flat type hierarchy, clutter).
+- **2026-12-12 · Onboarding layout.** Picked: the same `AuthLayout` as the auth pages, so a signup that didn't finish still feels like the same flow; left side: the check-email icon badge (teal, not a warning colour: nothing is the user's fault), "Your account isn't set up yet", one sentence ("get in touch with us", no invite or beta wording) and a full-width outline Log out button. Rejected: a centered page with no panel. **Outline buttons** (from this pick): white (`bg-card`), a neutral `border-foreground/15` border and `shadow-control`, so they sit beside inputs as the same family.
 
 ## Open questions (not decided: show options, don't assume)
 
 - **How the HR interviewer level (Junior → Lead) is presented**, in the report and in any marketing. Beware: next to a job title ("Backend Engineer · Senior") it reads like the _candidate's_ seniority. Decide with the level design in Chunk 5.
 - **How table rows and sections are separated.** Candidates: space only + hover tint · soft stripes · whisper lines (`--border`). The next `/design` that includes a table must show these options.
-- Also open (they were rules in the first draft, never picked): tables under 640px · the dot for in-flight statuses (starting, live, grading) · button styles beyond primary · the layout of every screen not designed yet (auth error, onboarding, dashboard, new interview, results report, settings; for the auth pages, reusing the login layout is the obvious first option to show).
+- Also open (they were rules in the first draft, never picked): tables under 640px · the dot for in-flight statuses (starting, live, grading) · button styles beyond primary · the layout of every screen not designed yet (auth error, dashboard, new interview, results report, settings; for the auth pages, reusing the login layout is the obvious first option to show).
