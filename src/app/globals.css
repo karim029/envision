@@ -135,6 +135,9 @@
 }
 @theme {
   --text-title: 1.75rem;
+  /* Large text needs tighter leading and tracking than body copy (1.5 / 0). */
+  --text-title--line-height: 1.25;
+  --text-title--letter-spacing: -0.02em;
   --text-small: 0.8125rem;
   /* Marketing headlines only (auth showcase, landing). */
   --text-display: 2.5rem;
