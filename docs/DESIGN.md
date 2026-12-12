@@ -43,7 +43,7 @@ Copy into `:root` in `src/app/globals.css`. Generated from one hue (Lagoon, OKLC
 - **One token per status:** `--success`, `--warning`, `--destructive`. No `-subtle` / `-strong` variants, no pale status backgrounds. Add `--color-success: var(--success);` and `--color-warning: var(--warning);` to `@theme inline` (`--color-destructive` is already there).
 - **Focus ring at full strength:** in `@layer base`, change `outline-ring/50` to `outline-ring`; in `src/components/ui/button.tsx`, `input.tsx` and `textarea.tsx`, change `focus-visible:ring-ring/50` to `focus-visible:ring-ring`. Check any primitive added later for the same `/50`.
 - **Depth:** layered shadow tokens in `@theme`, tinted from `--foreground`/`--primary`: `shadow-control` (inputs), `shadow-button` (primary buttons, with an inset highlight), `shadow-window` (product windows). Never one heavy drop shadow. **Showcase:** `bg-surface-brand` + `bg-brand-mesh` (two soft spots made from `--primary`), at most one per page.
-- **Autofill:** `globals.css` delays the browser's autofill fill, so inputs stay white.
+- **Autofill:** `globals.css` covers the browser's autofill fill with a white inset shadow on Tailwind's `--tw-inset-shadow` layer only, so inputs stay white and the focus and error rings still show. Works because inputs use `shadow-control` (which writes the composed `box-shadow`); an input without a `shadow-*` utility would not get the cover.
 - **`.dark { … }`:** not designed, backlog. Nothing adds the `dark` class, so leave the block as it is.
 
 ## Typography
