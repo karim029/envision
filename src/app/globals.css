@@ -38,6 +38,8 @@
   --color-primary-foreground: var(--primary-foreground);
   --color-primary: var(--primary);
   --color-primary-hover: var(--primary-hover);
+  --color-primary-deep: var(--primary-deep);
+  --color-surface-brand: var(--surface-brand);
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
@@ -63,6 +65,11 @@
   --primary: #04778b;
   --primary-hover: #03697b;
   --primary-foreground: #ffffff;
+  /* Darker end for brand gradients (logo mark). Always darker than --primary, so text
+     measured on --primary stays readable. Follows any palette. */
+  --primary-deep: color-mix(in oklch, var(--primary), black 32%);
+  /* Soft brand tint for one showcase surface (auth product panel). Text: 15.4:1, muted 5.9:1. */
+  --surface-brand: #eaf6f8;
   --secondary: #d5f5fd;
   --secondary-foreground: #02242b;
   --muted: #d5f5fd;
@@ -73,14 +80,16 @@
   --success: #3a7556;
   --warning: #8a6420;
   --border: #c8e8f0;
-  --input: #5393a3;
+  /* Neutral grey, 3.46:1 on white: inputs read as fields without tinting them teal. */
+  --input: #7c8d91;
   --ring: #0a849a;
   --chart-1: #04778b;
   --chart-2: #3894a8;
   --chart-3: #6fb0c0;
   --chart-4: #a0cdd8;
   --chart-5: #c5e4ed;
-  --radius: 0.875rem;
+  /* Controls 10px (rounded-lg), cards 14px (rounded-xl), large panels 22px (rounded-3xl). */
+  --radius: 0.625rem;
   --sidebar: #f4fcfd;
   --sidebar-foreground: #02242b;
   --sidebar-primary: #04778b;
@@ -127,7 +136,41 @@
 @theme {
   --text-title: 1.75rem;
   --text-small: 0.8125rem;
+  /* Marketing headlines only (auth showcase, landing). */
+  --text-display: 2.5rem;
+  --text-display--line-height: 1.1;
+  --text-display--letter-spacing: -0.03em;
+  /* Layered shadows (ambient + key), tinted with the text colour so they follow the palette. */
+  --shadow-control: 0 1px 2px
+    color-mix(in oklch, var(--foreground) 6%, transparent);
+  --shadow-button:
+    inset 0 1px 0 rgb(255 255 255 / 0.16),
+    0 1px 2px color-mix(in oklch, var(--foreground) 20%, transparent),
+    0 4px 12px -4px color-mix(in oklch, var(--primary) 50%, transparent);
+  --shadow-window:
+    0 40px 80px -24px color-mix(in oklch, var(--foreground) 35%, transparent),
+    0 12px 24px -12px color-mix(in oklch, var(--foreground) 20%, transparent);
 }
+
+/* Soft brand glow for the showcase surface: two blurred spots made from --primary. */
+@utility bg-brand-mesh {
+  background-image:
+    radial-gradient(
+      45% 40% at 85% 15%,
+      color-mix(in oklch, var(--primary) 22%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      40% 40% at 10% 95%,
+      color-mix(
+        in oklch,
+        color-mix(in oklch, var(--primary), white 55%) 40%,
+        transparent
+      ),
+      transparent 70%
+    );
+}
+
 @layer base {
   * {
     @apply border-border outline-ring;
@@ -137,5 +180,13 @@
   }
   html {
     @apply font-sans;
+  }
+  /* Keep the browser's blue autofill fill away: delay its background change indefinitely
+     (box-shadow tricks would hide our focus ring). */
+  input:-webkit-autofill {
+    -webkit-text-fill-color: var(--foreground);
+    transition:
+      background-color 600000s 0s,
+      color 600000s 0s;
   }
 }
