@@ -1,4 +1,6 @@
-# Envision
+# Calibr (codename `envision`)
+
+**Calibr** is the public brand users see; `envision` stays the internal codename (repo, package, database names, Vercel and Supabase projects). Never rename those. The brand name lives only in `src/lib/brand.ts` and the wordmark in `src/components/logo.tsx`. Name and colours are provisional until the product is done.
 
 Multi-tenant B2B SaaS for training HR interviewers. The HR user uploads a JD + candidate CV, interviews a real-time voice AI playing the candidate, then gets graded on questioning technique (depth, bias avoidance, STAR probing, JD alignment) with a level: Junior / Mid / Senior / Lead.
 
