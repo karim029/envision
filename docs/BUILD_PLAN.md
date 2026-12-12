@@ -1,4 +1,4 @@
-# Envision — Build Plan (Chunks 0–6)
+# Calibr — Build Plan (Chunks 0–6)
 
 Build strictly in order. A chunk is done when its **Done Gate** passes. Progress lives in `roadmap.md`.
 

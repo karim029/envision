@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Geist_Mono } from "next/font/google";
+import { brand } from "@/lib/brand";
 import "./globals.css";
 
 const inter = Inter({
@@ -13,9 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: { template: "%s · Envision", default: "Envision" },
-  description:
-    "Practice interviews with an AI candidate and get graded on your questioning.",
+  title: { template: `%s · ${brand.name}`, default: brand.name },
+  description: brand.description,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

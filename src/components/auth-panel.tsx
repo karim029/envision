@@ -1,6 +1,8 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { AudioLinesIcon, CheckIcon, LockIcon } from "lucide-react";
+import { CheckIcon, LockIcon } from "lucide-react";
+import { Logo } from "@/components/logo";
+import { brand } from "@/lib/brand";
 
 /**
  * Page frame for login, signup and check-email. DESIGN.md pick "Auth pages: product window".
@@ -14,12 +16,9 @@ export function AuthLayout({ children }: { children: ReactNode }) {
       <div className="flex flex-1 flex-col px-4 py-6 md:px-12 lg:py-8">
         <Link
           href="/"
-          className="inline-flex min-h-11 items-center gap-2 self-start rounded-lg font-semibold tracking-tight"
+          className="inline-flex min-h-11 items-center self-start rounded-lg"
         >
-          <span className="grid size-8 place-items-center rounded-lg bg-linear-to-b from-primary to-primary-deep text-primary-foreground shadow-button">
-            <AudioLinesIcon className="size-4" aria-hidden="true" />
-          </span>
-          Envision
+          <Logo className="text-2xl" />
         </Link>
         <main className="flex flex-1 items-center justify-center py-12">
           <div className="flex w-full max-w-sm flex-col gap-8">{children}</div>
@@ -39,7 +38,7 @@ export function AuthLayout({ children }: { children: ReactNode }) {
 function ProductShowcase() {
   return (
     <section
-      aria-label="About Envision"
+      aria-label={`About ${brand.name}`}
       className="relative m-3 hidden overflow-hidden rounded-3xl bg-surface-brand lg:flex lg:basis-1/2 xl:basis-5/12"
     >
       <div className="bg-brand-mesh absolute inset-0" aria-hidden="true" />

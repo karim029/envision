@@ -1,6 +1,6 @@
 ---
 name: kickoff
-description: Start a new slice of Envision work. Orients to the current chunk and Done Gate, teaches the new concepts, splits the work into learn zone and delegate zone, gets Karim's plan, then writes contracts and failing tests.
+description: Start a new slice of Calibr work. Orients to the current chunk and Done Gate, teaches the new concepts, splits the work into learn zone and delegate zone, gets Karim's plan, then writes contracts and failing tests.
 argument-hint: [what we're building, e.g. "billing finalize-once"]
 disable-model-invocation: true
 ---
@@ -23,7 +23,7 @@ Read `docs/BUILD_PLAN.md` for the chunk's goal and Done Gate.
 ## Steps (stop and wait for Karim where marked)
 
 1. **Orient (3 lines max).** Which chunk, which part of it, and the Done Gate this slice moves toward. If the slice is out of order or is a backlog item, say so and push back.
-2. **Concepts.** For each concept this slice needs that `docs/LEARNING.md` does not mark `owned`, give 3–6 bullets of _why_, tied to Envision's code. Skip owned ones entirely. Link one official doc page per concept.
+2. **Concepts.** For each concept this slice needs that `docs/LEARNING.md` does not mark `owned`, give 3–6 bullets of _why_, tied to Calibr's code. Skip owned ones entirely. Link one official doc page per concept.
 3. **Branch.** Give the exact command, e.g. `git checkout -b feat/billing-finalize-once`.
 4. **Split the work** in a short table: _Karim writes_ (learn zone) · _Claude may write_ (delegate zone) · _contracts Claude provides_. Keep the learn-zone part as small as possible while still covering what this slice teaches. Speed comes from delegating the plumbing, not from shrinking the learning. Estimate the size: if the slice holds two concerns or looks like > ~400 non-test lines, propose two branches now (splitting later wastes time).
 5. **Ask for Karim's plan.** Ask him to describe, in plain English, the steps of the core function(s) and the failure cases. **Stop and wait.**
