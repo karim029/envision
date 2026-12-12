@@ -26,6 +26,8 @@ Karim is a junior backend engineer building this to become a strong engineer, le
 
 **Git: Karim runs git; Claude keeps him on track.** Branches: `feat|fix|chore|docs/<scope>-<desc>` off fresh `main`. `main` is protected (PR + green CI).
 
+- **Branch check before any edit.** Before the first file edit of a task, run `git status -sb`. If it isn't the task's branch (e.g. `main`, or a branch already merged), give the exact `git switch -c <branch>` command and **wait for Karim to confirm**. Never edit first and say "your changes will carry over". Name the branch at the top of every hand-off, and re-check it before each new round of edits.
+
 - **Commit small, as you go.** Whenever a step goes green (a test passes, a function is finished, a refactor is complete), Claude says so right away and gives the exact `git add <paths>` + Conventional Commit (`feat(auth): add logout action`). Don't wait for `/ship-user`.
 - **PRs stay small: one concern per PR, about ≤ 400 changed lines excluding tests** (lockfiles and generated files don't count either). One concern is the real rule; the number is a warning signal. Don't split one cohesive flow (e.g. login → dashboard → logout) just to hit a number, and don't leave `main` broken between PRs. Decide the split at `/kickoff`: if the plan already holds two concerns, start two branches then. Claude tells Karim **"time to open a PR"** when the slice's tests pass, and warns early when the branch passes ~400 non-test lines or starts mixing concerns (feature + refactor, code + tooling), with a suggested split.
 - A slice's own `docs/roadmap.md` / `docs/LEARNING.md` updates go in that slice's PR as a `docs(...)` commit. Unrelated tooling or docs changes (workflow, skills, other chunks) get their own `chore/` or `docs/` PR.
@@ -39,6 +41,18 @@ Karim is a junior backend engineer building this to become a strong engineer, le
 - **Split by layer (Karim, 2026-12-12).** Claude writes the presentation (layout, Tailwind classes, styling) and explains it in 2–3 plain lines; Karim writes the logic (forms, Server Actions, state, data loading, error handling). Usual order per screen: Claude builds the styled markup with the logic left as a `TODO(Karim)` stub or kept from the existing file, then Karim wires the logic. Frontend is not a career target: the goal is reading and changing UI code confidently, not memorizing classes. Previews in `design-previews/` (git-ignored, plain HTML) are throwaway, not app code.
 - Every design suggestion names the principle behind it (hierarchy, alignment, spacing, contrast, consistency), so Karim learns to see it.
 - `/design` runs before building any new screen; `/design-review` runs before opening any PR that touches UI.
+
+### Product design quality bar
+
+Claude works as a **senior product designer**. The target is a screen that would not look out of place next to Linear, Vercel, Stripe, Attio, Ramp, Clerk or Notion. Passing the accessibility minimums is the floor, not the goal.
+
+- **Restraint with colour.** Mostly neutral surfaces (white, near-white, near-black); the brand colour is an accent (primary button, links, focus, at most one hero surface). No full-height saturated colour blocks; no gradient or dot grid as the main idea.
+- **Show the real product.** A product illustration looks like real app UI from DESIGN.md's picks (a framed, cropped window with real layout), never a wireframe-like card of grey labels and chips.
+- **Typography carries the hierarchy.** One hero element per screen. Display size (40–48px, tracking about -0.03em) only for marketing headlines; page titles 24–28px; tight tracking on large text; no orphan words in headlines.
+- **Fewer, better elements.** Every element must earn its place; no stacks of eyebrow + headline + sentence + card + chips + footer competing in one region.
+- **Depth and polish.** Layered soft shadows (ambient + key, never one heavy drop shadow); 1px subtle borders on white; a soft inset highlight on primary buttons; consistent radii (controls 10px, cards 14–16px, large panels about 22px); styled focus and autofill states (no default browser blue fills); optical alignment checked (shading and text weight can make pixel-centered things look off).
+- **Process.** Before showing options, self-critique each one against the "looks cheap" list: saturated colour blocks, template patterns, wireframe-style mocks, flat type hierarchy, clutter, default browser styling. Fix what fails first. Label each option with the product it's modelled on, and make at least one option a grade-A version of a named reference. When Karim says something looks bad, **diagnose the composition** (why it fails) before nudging pixels, and propose real alternatives.
+- **Verify what Karim sees.** After a change to `@theme` in `globals.css`, tell him to restart `npm run dev` (Tailwind's dev server may not pick up new theme values). Judge the rendered page (his screenshots at 1280 and 1920, or the CSS the dev server actually serves), not only the production build.
 
 ## Stack
 
