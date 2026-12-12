@@ -13,46 +13,51 @@ Anything visual that neither section covers is an **open question**: run `/desig
 
 Copy into `:root` in `src/app/globals.css`. Generated from one hue (Lagoon, OKLCH hue 215) by a script that searches each step for the lightest shade still meeting its minimum, so every pair below is measured, not eyeballed. A new palette = rerun with another hue, then recheck. Components use only the Tailwind names (`bg-primary`, `text-muted-foreground`), never the values.
 
-| Variable                                             | Value                                             | Role                                                                                                                      |
-| ---------------------------------------------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| `--background`                                       | `#F4FCFD`                                         | Page                                                                                                                      |
-| `--foreground`                                       | `#02242B`                                         | Text, including status labels (15.65:1 on the page)                                                                       |
-| `--card` · `--popover`                               | `#FFFFFF`                                         | Floating layers only: dialogs, popovers, menus, toasts                                                                    |
-| `--card-foreground` · `--popover-foreground`         | `#02242B`                                         | Text on them                                                                                                              |
-| `--primary`                                          | `#04778B`                                         | Buttons, links, active nav (white on it 5.23:1; as text on the page 5.03:1). The **only** palette colour allowed for text |
-| `--primary-hover`                                    | `#03697B`                                         | Primary button hover (white on it 6.34:1). Never `bg-primary/90`: opacity lightens it below 4.5:1                         |
-| `--primary-foreground`                               | `#FFFFFF`                                         | Text on primary                                                                                                           |
-| `--secondary` · `--muted` · `--accent`               | `#D5F5FD`                                         | Secondary buttons · skeletons · hover and selected states                                                                 |
-| `--secondary-foreground` · `--accent-foreground`     | `#02242B`                                         | Text on them                                                                                                              |
-| `--muted-foreground`                                 | `#4A6268`                                         | Secondary text (helper text, meta, timestamps); 6.23:1 on the page                                                        |
-| `--border`                                           | `#C8E8F0`                                         | Dividers and section lines (decorative, exempt from 3:1)                                                                  |
-| `--input`                                            | `#5393A3`                                         | Input borders (3.33:1 on the page)                                                                                        |
-| `--ring`                                             | `#0A849A`                                         | Focus ring, at full strength (4.22:1 on the page)                                                                         |
-| `--destructive`                                      | `#A94B55`                                         | Ending/deleting buttons, field errors, failed status dot                                                                  |
-| `--success`                                          | `#3A7556`                                         | Success status dot (e.g. graded)                                                                                          |
-| `--warning`                                          | `#8A6420`                                         | Warning status dot (e.g. low minutes)                                                                                     |
-| `--chart-1` … `--chart-5`                            | `#04778B` `#3894A8` `#6FB0C0` `#A0CDD8` `#C5E4ED` | Charts, darkest first. Only 1–2 reach 3:1 on the page: lighter steps need a darker outline or a label (decide in Chunk 5) |
-| `--sidebar` · `--sidebar-foreground`                 | `#F4FCFD` · `#02242B`                             | Sidebar surface (same as the page) and text                                                                               |
-| `--sidebar-primary` · `--sidebar-primary-foreground` | `#04778B` · `#FFFFFF`                             | Active nav item                                                                                                           |
-| `--sidebar-accent` · `--sidebar-accent-foreground`   | `#D5F5FD` · `#02242B`                             | Nav hover                                                                                                                 |
-| `--sidebar-border` · `--sidebar-ring`                | `#C8E8F0` · `#0A849A`                             | Sidebar edge (if any), focus                                                                                              |
-| `--radius`                                           | `0.875rem`                                        | Corner radius (shadcn derives `rounded-sm` … `rounded-4xl` from it)                                                       |
+| Variable                                             | Value                                             | Role                                                                                                                                              |
+| ---------------------------------------------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--background`                                       | `#F4FCFD`                                         | Page                                                                                                                                              |
+| `--foreground`                                       | `#02242B`                                         | Text, including status labels (15.65:1 on the page)                                                                                               |
+| `--card` · `--popover`                               | `#FFFFFF`                                         | Floating layers only: dialogs, popovers, menus, toasts                                                                                            |
+| `--card-foreground` · `--popover-foreground`         | `#02242B`                                         | Text on them                                                                                                                                      |
+| `--primary`                                          | `#04778B`                                         | Buttons, links, active nav (white on it 5.23:1; as text on the page 5.03:1). The **only** palette colour allowed for text                         |
+| `--primary-hover`                                    | `#03697B`                                         | Primary button hover (white on it 6.34:1). Never `bg-primary/90`: opacity lightens it below 4.5:1                                                 |
+| `--primary-deep`                                     | `color-mix(in oklch, var(--primary), black 32%)`  | Darker end of brand gradients (the logo mark: `bg-linear-to-b from-primary to-primary-deep`). Always darker than `--primary`; follows any palette |
+| `--surface-brand`                                    | `#EAF6F8`                                         | Soft brand tint for **one** showcase surface per page (the auth product panel), with `bg-brand-mesh` on top. Text 15.4:1, muted text 5.9:1        |
+| `--primary-foreground`                               | `#FFFFFF`                                         | Text on primary                                                                                                                                   |
+| `--secondary` · `--muted` · `--accent`               | `#D5F5FD`                                         | Secondary buttons · skeletons · hover and selected states                                                                                         |
+| `--secondary-foreground` · `--accent-foreground`     | `#02242B`                                         | Text on them                                                                                                                                      |
+| `--muted-foreground`                                 | `#4A6268`                                         | Secondary text (helper text, meta, timestamps); 6.23:1 on the page                                                                                |
+| `--border`                                           | `#C8E8F0`                                         | Dividers and section lines (decorative, exempt from 3:1)                                                                                          |
+| `--input`                                            | `#7C8D91`                                         | Input borders: a neutral grey, so fields don't look tinted (3.46:1 on white, 3.29:1 on the page)                                                  |
+| `--ring`                                             | `#0A849A`                                         | Focus ring, at full strength (4.22:1 on the page)                                                                                                 |
+| `--destructive`                                      | `#A94B55`                                         | Ending/deleting buttons, field errors, failed status dot                                                                                          |
+| `--success`                                          | `#3A7556`                                         | Success status dot (e.g. graded)                                                                                                                  |
+| `--warning`                                          | `#8A6420`                                         | Warning status dot (e.g. low minutes)                                                                                                             |
+| `--chart-1` … `--chart-5`                            | `#04778B` `#3894A8` `#6FB0C0` `#A0CDD8` `#C5E4ED` | Charts, darkest first. Only 1–2 reach 3:1 on the page: lighter steps need a darker outline or a label (decide in Chunk 5)                         |
+| `--sidebar` · `--sidebar-foreground`                 | `#F4FCFD` · `#02242B`                             | Sidebar surface (same as the page) and text                                                                                                       |
+| `--sidebar-primary` · `--sidebar-primary-foreground` | `#04778B` · `#FFFFFF`                             | Active nav item                                                                                                                                   |
+| `--sidebar-accent` · `--sidebar-accent-foreground`   | `#D5F5FD` · `#02242B`                             | Nav hover                                                                                                                                         |
+| `--sidebar-border` · `--sidebar-ring`                | `#C8E8F0` · `#0A849A`                             | Sidebar edge (if any), focus                                                                                                                      |
+| `--radius`                                           | `0.625rem`                                        | Controls 10px (`rounded-lg`), cards and windows 14px (`rounded-xl`), large panels 22px (`rounded-3xl`)                                            |
 
 - **One token per status:** `--success`, `--warning`, `--destructive`. No `-subtle` / `-strong` variants, no pale status backgrounds. Add `--color-success: var(--success);` and `--color-warning: var(--warning);` to `@theme inline` (`--color-destructive` is already there).
 - **Focus ring at full strength:** in `@layer base`, change `outline-ring/50` to `outline-ring`; in `src/components/ui/button.tsx`, `input.tsx` and `textarea.tsx`, change `focus-visible:ring-ring/50` to `focus-visible:ring-ring`. Check any primitive added later for the same `/50`.
+- **Depth:** layered shadow tokens in `@theme`, tinted from `--foreground`/`--primary`: `shadow-control` (inputs), `shadow-button` (primary buttons, with an inset highlight), `shadow-window` (product windows). Never one heavy drop shadow. **Showcase:** `bg-surface-brand` + `bg-brand-mesh` (two soft spots made from `--primary`), at most one per page.
+- **Autofill:** `globals.css` delays the browser's autofill fill, so inputs stay white.
 - **`.dark { … }`:** not designed, backlog. Nothing adds the `dark` class, so leave the block as it is.
 
 ## Typography
 
 Font family is a pick (Inter): load it with `next/font/google`, `variable: "--font-sans"`, in `src/app/layout.tsx`. Docs: `node_modules/next/dist/docs/01-app/01-getting-started/13-fonts.md`.
 
-| Role          | Size / weight | Tailwind                                                              |
-| ------------- | ------------- | --------------------------------------------------------------------- |
-| Page title    | 28px / 600    | `text-title font-semibold` (add `--text-title: 1.75rem;` to `@theme`) |
-| Section title | 18px / 600    | `text-lg font-semibold`                                               |
-| Body          | 14px / 400    | `text-sm`                                                             |
-| Small         | 13px / 400    | `text-small` (add `--text-small: 0.8125rem;` to `@theme`)             |
-| Label         | 12px / 500    | `text-xs font-medium`                                                 |
+| Role          | Size / weight                | Tailwind                                                                        |
+| ------------- | ---------------------------- | ------------------------------------------------------------------------------- |
+| Display       | 40px / 600, tracking -0.03em | `text-display font-semibold`: marketing headlines only (auth showcase, landing) |
+| Page title    | 28px / 600                   | `text-title font-semibold` (add `--text-title: 1.75rem;` to `@theme`)           |
+| Section title | 18px / 600                   | `text-lg font-semibold`                                                         |
+| Body          | 14px / 400                   | `text-sm`                                                                       |
+| Small         | 13px / 400                   | `text-small` (add `--text-small: 0.8125rem;` to `@theme`)                       |
+| Label         | 12px / 500                   | `text-xs font-medium`                                                           |
 
 - Reading text (transcript, report, descriptions) stops at `max-w-prose` (~65ch).
 - Timers, minutes and table figures use `tabular-nums`, so digits don't jitter.
@@ -70,7 +75,7 @@ Font family is a pick (Inter): load it with `next/font/google`, `variable: "--fo
 - Touch targets ≥ **44px**. This is stricter than WCAG 2.2 AA (24px) on purpose. Set it **once in the shadcn primitives, never per use**: `ui/button.tsx` size `default` → `h-11`, `lg` → `h-12`, `icon` → `size-11`; `ui/input.tsx` → `h-11`. The `xs`, `sm`, `icon-xs` and `icon-sm` button sizes are not used for anything tappable.
 - Real `<button>`, `<a>` and `<label>`; every input has a visible label. Icon-only buttons get an `aria-label`. Errors use `aria-describedby` + `aria-invalid`.
 - Live changes (timer warning, errors) are announced with `aria-live="polite"`.
-- Measured (Lagoon): status colors are ≥ 5.1:1 on the page and ≥ 4.67:1 on `--secondary`, so status text is safe on hover/selected fills too.
+- Measured (Lagoon): input borders 3.46:1 on white. Status colors are ≥ 5.1:1 on the page and ≥ 4.67:1 on `--secondary`, so status text is safe on hover/selected fills too.
 - **If an option Karim likes breaks a minimum, Claude says so and offers the closest passing version.**
 
 ## Behaviour (every screen)
@@ -85,7 +90,7 @@ Font family is a pick (Inter): load it with `next/font/google`, `variable: "--fo
 Karim's choices, newest last. Reuse them; reopen one with `/design <topic>`. Lines in the wireframes mark screen regions, not borders.
 
 - **2026-12-11 · Palette.** Picked: the 7-shade blue `#4D5A8F` `#6D7CB0` `#8F9DCC` `#B3C0E6` `#CED8F2` `#E3EAFA` `#F5F8FF`, light mode only for the beta. Rejected: indigo, teal and green presets; a dark theme. **Superseded 2026-12-12 by Lagoon** (below).
-- **2026-12-11 · Type and shape.** Picked: Inter; round corners (`--radius: 0.875rem`). Rejected: not recorded.
+- **2026-12-11 · Type and shape.** Picked: Inter; round corners (`--radius: 0.875rem`). Rejected: not recorded. **Radius changed 2026-12-12** to `0.625rem` with the product-window pick (controls 10px, cards 14px, panels 22px).
 - **2026-12-11 · App shell (S1).** Picked: left sidebar on every signed-in page except the live interview: logo, nav, free-minutes meter, account at the bottom; content `max-w-5xl`; under 768px a top bar + menu sheet (shadcn `sidebar` includes it). The sidebar and side panels use the page background, never brighter than it. Rejected: a white sidebar; a darker `#E3EAFA` sidebar.
 
   ```
@@ -123,7 +128,7 @@ Karim's choices, newest last. Reuse them; reopen one with `/design <topic>`. Lin
 
 - **2026-12-11 · Lists (L1).** Picked: tables for comparable records. Rejected: L2 list rows, L3 card grid.
 - **2026-12-11 · Input border.** (Values superseded by Lagoon; the rule stays: `--input` is its own token, ≥ 3:1, lighter than the ring.) Picked: B `#7786B8` as its own `--input` token (3.36:1 on the page, still lighter than the ring, so focus changes both the border and the halo). `--border` stays `#CED8F2` for dividers. Rejected: A `#7E8DBE` (3.07:1, too close to the minimum on dim screens), C `#6D7CB0` (same as the ring, so focus only adds the halo).
-- **2026-12-11 · Login layout (B).** Picked: a solid `bg-primary` brand panel (logo, eyebrow, headline, one sentence, 3 steps; the pitch centered under the logo) beside the form on the page background; under 768px the panel shrinks to a logo band above the form. **An exception to "No boxes"** for this page: the panel is a page region that tells the story, not a container grouping content. Rejected: A centered column (calmest, but says nothing about Envision), C quiet split on the page background (keeps "No boxes", less striking). No "beta" wording anywhere in the UI (2026-12-11): testers and the public see a finished product; "beta" is internal only.
+- **2026-12-11 · Login layout (B).** **Superseded 2026-12-12 by "Auth pages: product window".** Picked: a solid `bg-primary` brand panel (logo, eyebrow, headline, one sentence, 3 steps; the pitch centered under the logo) beside the form on the page background; under 768px the panel shrinks to a logo band above the form. **An exception to "No boxes"** for this page: the panel is a page region that tells the story, not a container grouping content. Rejected: A centered column (calmest, but says nothing about Envision), C quiet split on the page background (keeps "No boxes", less striking). No "beta" wording anywhere in the UI (2026-12-11): testers and the public see a finished product; "beta" is internal only.
 
   ```
   ┌──────────────────────────┬──────────────────────────────┐
@@ -138,11 +143,13 @@ Karim's choices, newest last. Reuse them; reopen one with `/design <topic>`. Lin
    <768px: [◼ Envision] band, then the form
   ```
 
-- **2026-12-12 · Signup layout.** Picked: the login layout (shared `AuthPanel` component) with its own panel text, written for the finished product (eyebrow "Interview practice for HR teams", headline "Hire better by interviewing better.", one sentence on the AI candidate and the scoring). Rejected: the same pitch and steps as login. **Copy rule (Karim, 2026-12-12):** screen text describes the finished product, never the testing phase: no invites, beta or free-minute numbers in marketing copy (error messages that describe how the code works today are fine).
-- **2026-12-12 · Check-email layout.** Picked: the auth layout with the signup panel (shared `SignupPanel`), so signup → check-email reads as one flow; right side: a mail icon, "Check your email", one sentence, a spam hint and a "Back to log in" link. Rejected: a centered page with no panel (calm, but breaks the flow from signup).
+- **2026-12-12 · Signup layout.** **Superseded 2026-12-12 by "Auth pages: product window".** Picked: the login layout (shared `AuthPanel` component) with its own panel text, written for the finished product (eyebrow "Interview practice for HR teams", headline "Hire better by interviewing better.", one sentence on the AI candidate and the scoring). Rejected: the same pitch and steps as login. **Copy rule (Karim, 2026-12-12):** screen text describes the finished product, never the testing phase: no invites, beta or free-minute numbers in marketing copy (error messages that describe how the code works today are fine).
+- **2026-12-12 · Check-email layout.** **Superseded 2026-12-12 by "Auth pages: product window".** Picked: the auth layout with the signup panel (shared `SignupPanel`), so signup → check-email reads as one flow; right side: a mail icon, "Check your email", one sentence, a spam hint and a "Back to log in" link. Rejected: a centered page with no panel (calm, but breaks the flow from signup).
 - **2026-12-12 · Palette: Lagoon.** Picked: Lagoon (`--primary` `#04778B`), a cool teal-blue, from 10 generated palettes that all pass every contrast pair (Teal, Emerald, Ocean, Indigo, Violet, Plum, Rose, Ember, Lagoon, Graphite). Teal was the close runner-up. Rejected: the earlier blue (Karim wasn't convinced), Rose and Ember (too close to the error red), Emerald (too close to the success green), Graphite (least memorable). Light mode only. The logo is still a placeholder.
+- **2026-12-12 · Auth pages: product window (direction 2).** Picked for login, signup and check-email (one `AuthLayout`): the form on **white** (`bg-card`, so the tinted panel separates clearly from the page) with the logo top-left and a privacy line at the bottom ("CVs are read as text. The original file is never stored.", must stay true); on laptops (`lg`+) an inset tinted panel (`bg-surface-brand` + `bg-brand-mesh`, `rounded-3xl`, 12px inset) on the right with a display headline, one sentence, and a framed window of the live interview screen (transcript + JD topics, pick I2) cropped off the panel's edge. Neutral grey input borders, white inputs, layered shadows, 10px radius. Modelled on Stripe, Attio, Ramp and Clerk. Rejected: 1 "Quiet" centered column with no panel (Linear/Vercel: timeless but shows nothing of the product), 3 "Dark editorial" near-black panel with a waveform (Vercel/Raycast: bold, but dark needs care everywhere), and the earlier saturated teal panel with a persona card (read as a template: colour block, wireframe-like card, flat type hierarchy, clutter).
 
 ## Open questions (not decided: show options, don't assume)
 
+- **How the HR interviewer level (Junior → Lead) is presented**, in the report and in any marketing. Beware: next to a job title ("Backend Engineer · Senior") it reads like the _candidate's_ seniority. Decide with the level design in Chunk 5.
 - **How table rows and sections are separated.** Candidates: space only + hover tint · soft stripes · whisper lines (`--border`). The next `/design` that includes a table must show these options.
 - Also open (they were rules in the first draft, never picked): tables under 640px · the dot for in-flight statuses (starting, live, grading) · button styles beyond primary · the layout of every screen not designed yet (auth error, onboarding, dashboard, new interview, results report, settings; for the auth pages, reusing the login layout is the obvious first option to show).

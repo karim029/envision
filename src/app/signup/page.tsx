@@ -5,37 +5,32 @@ import { AlertCircleIcon } from "lucide-react";
 import { checkInvite } from "@/server/services/invite-service";
 import { INVITE_PROBLEM_MESSAGES, MISSING_INVITE_MESSAGE } from "./messages";
 import { SignupForm } from "./signup-form";
-import { SignupPanel } from "./signup-panel";
+import { AuthLayout } from "@/components/auth-panel";
 
 export const metadata: Metadata = { title: "Create account" };
 
 export default function SignupPage({ searchParams }: PageProps<"/signup">) {
   return (
-    <div className="flex min-h-svh flex-col md:flex-row">
-      <SignupPanel />
-      <main className="flex flex-1 items-center justify-center px-4 pt-8 pb-12 md:p-12">
-        <div className="flex w-full max-w-sm flex-col gap-8">
-          <div className="flex flex-col gap-2">
-            <h1 className="text-title font-semibold">Create your account</h1>
-            <p className="text-muted-foreground">
-              Get your team practicing in minutes.
-            </p>
-          </div>
-          <Suspense fallback={<FormSkeleton />}>
-            <InviteGate searchParams={searchParams} />
-          </Suspense>
-          <p className="text-small text-muted-foreground">
-            Already have an account?{" "}
-            <Link
-              href="/login"
-              className="font-medium text-primary underline-offset-4 hover:underline"
-            >
-              Log in
-            </Link>
-          </p>
-        </div>
-      </main>
-    </div>
+    <AuthLayout>
+      <div className="flex flex-col gap-2">
+        <h1 className="text-title font-semibold">Create your account</h1>
+        <p className="text-muted-foreground">
+          Get your team practicing in minutes.
+        </p>
+      </div>
+      <Suspense fallback={<FormSkeleton />}>
+        <InviteGate searchParams={searchParams} />
+      </Suspense>
+      <p className="text-small text-muted-foreground">
+        Already have an account?{" "}
+        <Link
+          href="/login"
+          className="font-medium text-primary underline-offset-4 hover:underline"
+        >
+          Log in
+        </Link>
+      </p>
+    </AuthLayout>
   );
 }
 
