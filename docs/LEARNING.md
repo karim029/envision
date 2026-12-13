@@ -86,6 +86,25 @@ Product thinking, practised through `/product` and the map in `docs/PRODUCT.md`.
 | Prioritizing tester value: value vs effort and scope risk, saying no                              | new    |                                                    |
 | Information architecture: which screens exist, what lives on each, how you move between them      | new    |                                                    |
 
+## Senior track
+
+One senior concept per slice, learned when the product needs it: `/kickoff` teaches it (the "senior lens"), `/ship-user` asks about it in the teach-back. Rows are added as slices meet new ones.
+
+| Concept / pattern                                                                                | When it shows up                   | Status    | Evidence (file, PR or commit)                          |
+| ------------------------------------------------------------------------------------------------ | ---------------------------------- | --------- | ------------------------------------------------------ |
+| Build vs buy: what to own (your value) vs rent (commodity), and the cost of switching later      | AI stack decisions, before 4b      | new       |                                                        |
+| Latency budgets: every hop of a real-time path spends part of ~1 s                               | 4b voice spike                     | new       |                                                        |
+| Capability tokens: a token that says _what_ you may do and expires (LiveKit JWT)                 | 4c token route                     | new       |                                                        |
+| Two processes, one source of truth: who owns a session's state (web app vs worker)               | 4c / 4d                            | new       |                                                        |
+| At-least-once delivery + reconciliation: duplicate, late or lost webhooks; ending stuck sessions | 4d webhook                         | new       |                                                        |
+| Safe deploys and rollbacks: calls in progress while the worker redeploys                         | 4e                                 | new       |                                                        |
+| Queues, retries, backoff, dead letters                                                           | Chunk 5 grading job                | new       |                                                        |
+| Evals for LLM features: measure quality on a fixed set before changing a model or prompt         | Chunk 5 grader                     | new       |                                                        |
+| Unit economics: cost per interview minute, margin, pricing from real usage                       | first tester calls, before pricing | new       |                                                        |
+| Observability + SLOs: logs, metrics, traces, targets like "99% of reports within 2 min"          | Chunk 6                            | new       |                                                        |
+| Threat modelling + data privacy: what can go wrong with CVs, data minimization, retention        | before testers (Chunk 6)           | new       |                                                        |
+| ADRs and trade-off writing                                                                       | always                             | practiced | `docs/roadmap.md` decisions log (each entry is an ADR) |
+
 ## Teach-back log
 
 Short answers you gave in `/ship-user`, kept so you can see progress. Newest first.
