@@ -13,6 +13,9 @@ Installed shadcn primitives:
 Learning tracker (what Karim already owns, so you know what to explain and what to skip):
 !`cat docs/LEARNING.md 2>/dev/null || true`
 
+Product map (each screen's purpose, data, main action and states; the shared components):
+!`cat docs/PRODUCT.md 2>/dev/null || echo "no PRODUCT.md yet"`
+
 **Visual choices are Karim's.** Claude shows options, recommends one and waits. Foundations and accessibility minimums in `docs/DESIGN.md` are fixed. UI work is **split by layer** (CLAUDE.md): Claude writes the presentation (layout, Tailwind, styling), Karim writes the logic (forms, Server Actions, state, data loading, errors). Every recommendation names the principle behind it (hierarchy, alignment, spacing, contrast, consistency).
 
 **Hold the Product design quality bar in CLAUDE.md** (senior product designer, references like Linear, Vercel, Stripe, Attio): restraint with colour, real product shots, typographic hierarchy, few elements, depth and polish. Accessibility minimums are the floor, not the goal.
@@ -21,7 +24,8 @@ Learning tracker (what Karim already owns, so you know what to explain and what 
 
 0. **Branch check.** Run `git status -sb`. Previews are git-ignored, but the pick (DESIGN.md) and the build go on `feat/ui-<screen>`: if you're not on it, give the `git switch -c` command and wait before writing any tracked file.
 1. **Frame it.** Read `docs/DESIGN.md`. In a few lines:
-   - The user, their **one** main goal on this screen, and the data shown (and which service provides it).
+   - The user, their **one** main goal on this screen, and the data shown (and which service provides it). Take the purpose, data, main action and states from the screen's row in `docs/PRODUCT.md`. If the screen isn't on the map, stop and suggest `/product <screen>` first.
+   - **Components to reuse** from PRODUCT.md's component inventory, before inventing new ones. A new shared component is proposed for the inventory too.
    - **Picks that apply** (reused as they are, e.g. S1 shell, no boxes, status dots).
    - **Open questions** this screen raises: anything in DESIGN.md's open list it touches, plus any visual question no pick covers. For a new screen, its overall layout is always one of them.
 2. **Build the preview:** one static file, `design-previews/<screen>.html` at the repo root (git-ignored, throwaway, never inside `src/`).

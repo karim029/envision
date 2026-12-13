@@ -18,11 +18,14 @@ Progress tracker:
 Learning tracker:
 !`cat docs/LEARNING.md || true`
 
+Product map:
+!`cat docs/PRODUCT.md 2>/dev/null || echo "no PRODUCT.md yet"`
+
 Read `docs/BUILD_PLAN.md` for the chunk's goal and Done Gate.
 
 ## Steps (stop and wait for Karim where marked)
 
-1. **Orient (3 lines max).** Which chunk, which part of it, and the Done Gate this slice moves toward. If the slice is out of order or is a backlog item, say so and push back.
+1. **Orient (3 lines max).** Which chunk, which part of it, and the Done Gate this slice moves toward. If the slice is out of order or is a backlog item, say so and push back. **Product map check:** if the slice adds a screen, component or feature that isn't in `docs/PRODUCT.md`, or pulls one in from the vision column or a growth slot, flag it and push back. If Karim still wants it, it goes on the map first with `/product <topic>`.
 2. **Concepts.** For each concept this slice needs that `docs/LEARNING.md` does not mark `owned`, give 3–6 bullets of _why_, tied to Calibr's code. Skip owned ones entirely. Link one official doc page per concept.
 3. **Branch.** Give the exact command, e.g. `git checkout -b feat/billing-finalize-once`.
 4. **Split the work** in a short table: _Karim writes_ (learn zone) · _Claude may write_ (delegate zone) · _contracts Claude provides_. Keep the learn-zone part as small as possible while still covering what this slice teaches. Speed comes from delegating the plumbing, not from shrinking the learning. Estimate the size: if the slice holds two concerns or looks like > ~400 non-test lines, propose two branches now (splitting later wastes time).
