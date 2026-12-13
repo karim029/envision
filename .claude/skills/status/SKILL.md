@@ -32,4 +32,4 @@ Read `docs/BUILD_PLAN.md` and open the changed files as needed.
 3. **In progress:** what the uncommitted changes are, and whether they're a finished step worth committing now (give the `git add` + commit if so).
 4. **Left for this branch:** the remaining pieces to finish this slice, including anything the code points to that doesn't exist yet (e.g. a redirect to a page nobody has built).
 5. **PR check:** non-test lines changed vs the ~400-line budget (tests, lockfiles, generated excluded), whether it mixes concerns (the main rule), and whether it's time to open a PR, split the branch, or keep going.
-6. **Next step:** exactly one concrete thing to do next. If it's new learn-zone work, suggest `/kickoff <slice>`.
+6. **Lane and next step.** Name the lane (full / light / thinking, per CLAUDE.md's workflow map) and where Karim is in it. If a step was skipped (no `/kickoff` before the slice, UI changed but no `/design-review`, a new vendor without `/decide`), say so once. Then give exactly one concrete next thing, ending with `Next: /<skill> …` (or the light-lane step). If the riskiest open item in the roadmap isn't what this branch is doing, say so in one line.

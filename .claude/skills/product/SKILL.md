@@ -70,4 +70,4 @@ Goal: small touches that make testers like the product more **without growing it
 
 ## End of every mode
 
-Give the exact `git add <paths>` + Conventional Commit for what was written (`docs(product): ...`, `docs(roadmap): ...`). If the branch only holds this product work, say "time to open a PR" with `git push -u origin <branch>` and a PR title.
+Give the exact `git add <paths>` + Conventional Commit for what was written (`docs(product): ...`, `docs(roadmap): ...`). If the branch only holds this product work, say "time to open a PR" with `git push -u origin <branch>` and a PR title. Then `Next: /design <screen>` if a screen changed, otherwise `/kickoff <slice>` or `/status`.

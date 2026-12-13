@@ -44,4 +44,4 @@ Changed UI files on this branch:
    - **Pick:** inconsistent with a logged pick. Name the pick and its date, and the fix in words.
    - **Open:** looks off, but no foundation or pick covers it. **Don't impose a fix.** Name the principle at stake and offer: "run `/design <question>` to pick from options".
 5. **Keep:** name one specific thing that works well, and why.
-6. End with "Fix these, then `/design-review` again or open the PR." If there are no Craft, Foundation or Pick issues: "Ready for the PR."
+6. End with `Next: fix these, then /design-review again.` If there are no Craft, Foundation or Pick issues: `Next: /ship-user`.
