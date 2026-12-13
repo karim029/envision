@@ -8,6 +8,7 @@ Stage: invite-only free beta for 5–10 HR testers. `planTier = DEMO` (30 free m
 
 - Build plan (Chunks 0–6, strict order, Done Gates): `docs/BUILD_PLAN.md`
 - Progress, open decisions, decisions log and parked backlog: `docs/roadmap.md`. Never build backlog items.
+- Product map (who it's for, core journey, screens, components, growth slots): `docs/PRODUCT.md`, kept current with `/product`. Push back on any screen or feature that isn't on it.
 - What Karim already owns vs is still learning: `docs/LEARNING.md`
 - UI source of truth for every screen (foundations + Karim's picks log): @docs/DESIGN.md
 - **Next.js 16.4 differs from older versions and from your training data** (e.g. `middleware` is now `proxy.ts`). Before writing *or explaining* Next.js code, read the matching guide in `node_modules/next/dist/docs/`, and point Karim to it so he learns from the real docs: @AGENTS.md
@@ -34,7 +35,7 @@ Karim is a junior backend engineer building this to become a strong engineer, le
 - **PRs stay small: one concern per PR, about ≤ 400 changed lines excluding tests** (lockfiles and generated files don't count either). One concern is the real rule; the number is a warning signal. Don't split one cohesive flow (e.g. login → dashboard → logout) just to hit a number, and don't leave `main` broken between PRs. Decide the split at `/kickoff`: if the plan already holds two concerns, start two branches then. Claude tells Karim **"time to open a PR"** when the slice's tests pass, and warns early when the branch passes ~400 non-test lines or starts mixing concerns (feature + refactor, code + tooling), with a suggested split.
 - A slice's own `docs/roadmap.md` / `docs/LEARNING.md` updates go in that slice's PR as a `docs(...)` commit. Unrelated tooling or docs changes (workflow, skills, other chunks) get their own `chore/` or `docs/` PR.
 
-**Workflows (skills):** `/status` where am I? · `/kickoff` start a slice · `/design` plan a screen before building it · `/hint` stuck · `/review` review my diff · `/design-review` before any PR that touches UI · `/decide` design question · `/ship-user` checks, commits, PR, roadmap + learning update.
+**Workflows (skills):** `/status` where am I? · `/kickoff` start a slice · `/design` plan a screen before building it · `/hint` stuck · `/review` review my diff · `/design-review` before any PR that touches UI · `/decide` design question · `/product` map the product or find tester-delight ideas · `/ship-user` checks, commits, PR, roadmap + learning update.
 
 ## UI
 

@@ -75,6 +75,17 @@ All UI follows `docs/DESIGN.md`. Since 2026-12-12 UI is **split by layer**: Clau
 2. login · signup · check-email · onboarding · dashboard (the first signed-in screen also builds the S1 shell) · interviews/new · interviews/[id] · auth/error.
 3. **Landing page `/`**, replacing the Next.js starter page. It's what a portfolio visitor sees first, so it ships before the beta.
 
+## Product track
+
+Product thinking, practised through `/product` and the map in `docs/PRODUCT.md`. Claude asks and argues; Karim decides. The goal is to judge what's worth building, the way a senior engineer or forward-deployed engineer has to.
+
+| Concept / pattern                                                                                 | Status | Evidence (file, PR or commit)                      |
+| ------------------------------------------------------------------------------------------------- | ------ | -------------------------------------------------- |
+| User journeys: the happy path, edge paths and where users drop off                                | new    | `docs/PRODUCT.md` journey (drafted from decisions) |
+| Scoping MVP vs vision: what the beta needs, growth slots that guide structure without being built | new    |                                                    |
+| Prioritizing tester value: value vs effort and scope risk, saying no                              | new    |                                                    |
+| Information architecture: which screens exist, what lives on each, how you move between them      | new    |                                                    |
+
 ## Teach-back log
 
 Short answers you gave in `/ship-user`, kept so you can see progress. Newest first.
