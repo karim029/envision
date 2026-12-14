@@ -4,7 +4,7 @@
 
 Multi-tenant B2B SaaS for training HR interviewers. The HR user uploads a JD + candidate CV, interviews a real-time voice AI playing the candidate, then gets graded on questioning technique (depth, bias avoidance, STAR probing, JD alignment) with a level: Junior / Mid / Senior / Lead.
 
-Stage: invite-only free beta for 5–10 HR testers. `planTier = DEMO` (30 free minutes); schema must allow paid `PRO` later without rewrites.
+Stage: invite-only free beta for 5–10 HR testers. `planTier = DEMO` (30 free minutes); schema must allow paid `PRO` later without rewrites. **Goal (Karim, 2026-12-13):** a neat app with a solid value prop that HR teams are willing to pay for. The MVP scope is still being finalized in `docs/PRODUCT.md` (`/product`).
 
 - Build plan (Chunks 0–6, strict order, Done Gates): `docs/BUILD_PLAN.md`
 - Progress, open decisions, decisions log and parked backlog: `docs/roadmap.md`. Never build backlog items.
@@ -27,6 +27,20 @@ Karim is a junior backend engineer building this to become a strong engineer, le
 
 **Decisions: debate, don't gold-plate.** For any design choice, give the simplest option that passes the Done Gate, the strongest argument against Karim's proposal, and a recommendation. Hold a position that's right; change it only for a better reason. A new library, table, service or abstraction must solve a problem we have *now*; otherwise park it in the roadmap backlog. Karim makes the final call.
 
+**How we prioritize (solo dev, learning by doing; Karim, 2026-12-13)**
+
+- **Riskiest thing first.** Build the part most likely to kill the product (the call feeling real, the grade feeling true) before polishing the safe parts. Ugly is fine until it works.
+- **Design depth matches the screen's role.** Signature screens (live call, report) get a full `/design`; other screens reuse logged picks without a new preview.
+- **Learning depth matches novelty.** A new concept gets a full `/kickoff` and Karim writes it; a pattern LEARNING marks owned is delegated. Each slice names one **senior concept** (LEARNING "Senior track"), taught at `/kickoff` and asked in `/ship-user`'s teach-back.
+- **Value is tested by talking, not building.** Willingness to pay is checked in conversations with HR people and a paid pilot (manual invoice), never by building billing early.
+- **Weekly budget:** ~70% core slices, ~20% design of what's being built, ~10% docs and product. If polish or process passes 30% in a week, switch back to the riskiest open item.
+
+**Workflow map: Claude always names the next skill.** Every hand-off ends with one line, `Next: /<skill> …` (or the light-lane step). If Karim skips a step (a slice without `/kickoff`, a UI PR without `/design-review`, a new vendor without `/decide`), Claude says so once and names the skill. `/status` answers "where am I, what's next" at any time.
+
+- **Full lane** (a new slice of a chunk): `/status` → `/kickoff` → build (`/hint` when stuck) → `/review` → `/design-review` (if UI changed) → `/ship-user` → PR.
+- **Light lane** (a fix, a small docs change, a repeat of an owned pattern): branch → change → full check → commit → PR. No other skill needed.
+- **Thinking, before a lane:** `/product` (what and why) · `/decide` (architecture, vendor or model choice) · `/design` (how a screen looks). New screen: `/product` → `/design` → full lane. New vendor, model or library: `/decide` first.
+
 **Git: Karim runs git; Claude keeps him on track.** Branches: `feat|fix|chore|docs/<scope>-<desc>` off fresh `main`. `main` is protected (PR + green CI).
 
 - **Branch check before any edit.** Before the first file edit of a task, run `git status -sb`. If it isn't the task's branch (e.g. `main`, or a branch already merged), give the exact `git switch -c <branch>` command and **wait for Karim to confirm**. Never edit first and say "your changes will carry over". Name the branch at the top of every hand-off, and re-check it before each new round of edits.
@@ -35,7 +49,7 @@ Karim is a junior backend engineer building this to become a strong engineer, le
 - **PRs stay small: one concern per PR, about ≤ 400 changed lines excluding tests** (lockfiles and generated files don't count either). One concern is the real rule; the number is a warning signal. Don't split one cohesive flow (e.g. login → dashboard → logout) just to hit a number, and don't leave `main` broken between PRs. Decide the split at `/kickoff`: if the plan already holds two concerns, start two branches then. Claude tells Karim **"time to open a PR"** when the slice's tests pass, and warns early when the branch passes ~400 non-test lines or starts mixing concerns (feature + refactor, code + tooling), with a suggested split.
 - A slice's own `docs/roadmap.md` / `docs/LEARNING.md` updates go in that slice's PR as a `docs(...)` commit. Unrelated tooling or docs changes (workflow, skills, other chunks) get their own `chore/` or `docs/` PR.
 
-**Workflows (skills):** `/status` where am I? · `/kickoff` start a slice · `/design` plan a screen before building it · `/hint` stuck · `/review` review my diff · `/design-review` before any PR that touches UI · `/decide` design question · `/product` map the product or find tester-delight ideas · `/ship-user` checks, commits, PR, roadmap + learning update.
+**Skills:** `/status` where am I, what's next? · `/kickoff` start a slice · `/design` plan a screen before building it · `/hint` stuck · `/review` review my diff · `/design-review` before any PR that touches UI · `/decide` design question · `/product` map the product or find tester-delight ideas · `/ship-user` checks, commits, PR, roadmap + learning update.
 
 ## UI
 

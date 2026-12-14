@@ -20,3 +20,5 @@ Open decisions and past decisions:
    and say whether CLAUDE.md or `docs/BUILD_PLAN.md` needs a one-line update. Offer to write those edits (docs are delegate zone).
 
 If the decision is to defer something, add it to the roadmap backlog with its trigger instead of building it.
+
+End with `Next:` the slice this decision unblocks (`/kickoff <slice>`), or the next open decision (`/decide <question>`).
