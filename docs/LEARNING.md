@@ -105,6 +105,25 @@ One senior concept per slice, learned when the product needs it: `/kickoff` teac
 | Threat modelling + data privacy: what can go wrong with CVs, data minimization, retention        | before testers (Chunk 6)           | new       |                                                        |
 | ADRs and trade-off writing                                                                       | always                             | practiced | `docs/roadmap.md` decisions log (each entry is an ADR) |
 
+## AI engineering track
+
+What makes Calibr an AI product rather than a wrapper is the system around the model. Training LLMs from scratch is ML research and out of scope (a tiny laptop GPT is fine as a side-quest). Evals and unit economics also sit in the Senior track; here they're listed as AI skills. `later` rows wait for their backlog trigger in `docs/roadmap.md`; they're never built just to learn.
+
+| Skill                                                                                                   | When it shows up                           | Status    | Evidence (file, PR or commit) |
+| ------------------------------------------------------------------------------------------------------- | ------------------------------------------ | --------- | ----------------------------- |
+| Context engineering: what goes in the prompt, in what order, and when it fits whole vs needs retrieval  | 3b persona prompt                          | practiced | `candidate-prompt.ts` (3b)    |
+| Prompt-injection containment, direct and indirect (spoken by the HR user, leaked through the candidate) | 3b, Chunk 5 grader                         | practiced | `candidate-prompt.ts` (3b)    |
+| Real-time voice agents: streaming, VAD, turn detection, interruptions                                   | 4b voice spike                             | new       |                               |
+| Choosing models by measurement: time to first token, quality, cost per call, version pinning            | 4b scorecard, persona harness              | new       |                               |
+| Evals: a fixed test set scored automatically, run before any model or prompt change                     | persona harness (after 4b), Chunk 5 grader | new       |                               |
+| Token cost: context growth per turn, prompt caching                                                     | 4b scorecard                               | new       |                               |
+| Structured outputs: a JSON schema the model must follow, validated with Zod                             | Chunk 5 grader                             | new       |                               |
+| LLM-as-judge: rubric design, agreement with human labels, run-to-run consistency                        | Chunk 5 grader                             | new       |                               |
+| LLM observability: prompts, outputs, tokens and latency logged per call                                 | Chunk 6                                    | new       |                               |
+| RAG: chunking, embeddings, retrieval, and when _not_ to use it                                          | backlog (customer handbook)                | later     |                               |
+| Inference basics: tokens/sec, model size vs quality, why GPUs                                           | backlog side-quest (Kokoro, Ollama)        | later     |                               |
+| Fine-tuning a small model on our own graded transcripts                                                 | backlog (once there's data)                | later     |                               |
+
 ## Teach-back log
 
 Short answers you gave in `/ship-user`, kept so you can see progress. Newest first.
