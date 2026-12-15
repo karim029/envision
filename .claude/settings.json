@@ -19,7 +19,7 @@
       "Edit(/src/lib/supabase/**)",
       "Edit(/src/proxy.ts)",
       "Edit(/src/env*.ts)",
-      "Edit(/src/worker/**)",
+      "Edit(/worker/**)",
       "Edit(/prisma/schema.prisma)",
       "Edit(/prisma/migrations/**)"
     ],
