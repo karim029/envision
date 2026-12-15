@@ -25,7 +25,7 @@ Build strictly in order. A chunk is done when its **Done Gate** passes. Progress
 
 ## Chunk 4: Mic check, LiveKit rooms & voice worker
 
-- **Goal:** 4a new-interview page (paste JD + upload CV → parse → `PENDING` session storing `cvText`/`jdText`, max 1 active session per user); pre-call mic permission + level check UI; `POST /api/livekit/token` (balance > 0, max 1 active session per user, `emptyTimeout: 60`, `maxParticipants: 2`); countdown UI with 1-min warning before the 10-min `DEMO` cutoff (45 min `PRO`); `POST /api/webhooks/livekit` (signature verified); `@livekit/agents` worker. Decide worker hosting first (roadmap D3).
+- **Goal:** 4a new-interview page (paste JD + upload CV → parse → `PENDING` session storing `cvText`/`jdText`, max 1 active session per user); pre-call mic permission + level check UI; `POST /api/livekit/token` (balance > 0, max 1 active session per user, `emptyTimeout: 60`, `maxParticipants: 2`); countdown UI with 1-min warning before the 10-min `DEMO` cutoff (45 min `PRO`); `POST /api/webhooks/livekit` (signature verified); Python LiveKit Agents worker in `worker/`, which owns the persona prompt (ported from 3b) and reaches our data only through internal Next.js endpoints (roadmap 2026-12-15). Decide worker hosting first (roadmap D3).
 - **Done Gate:** Complete a live mock interview in the browser, watch the countdown, hang up (or hit cutoff), verify transcript + minute deduction in Postgres.
 
 ## Chunk 5: Async grading & report UI
