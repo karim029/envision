@@ -123,3 +123,4 @@ Next.js App Router (TS strict) on Vercel Hobby · Supabase Postgres + Auth (`@su
 - Vercel previews are auth-protected: check them in a logged-in browser, not `curl`.
 - Prisma 7 `migrate dev` does **not** run `prisma generate`. After a schema change, run `npx prisma generate` or the client types are stale.
 - Write partial-index predicates in Postgres's normalized form (`status = ANY (ARRAY['A'::"Enum", ...])`), or every `migrate dev` sees drift. Check with `npx prisma migrate diff --from-config-datasource --to-schema prisma/schema.prisma --script` (must print an empty migration).
+- A new CI job isn't required on `main` until it's added to the ruleset's required status checks, and GitHub only offers it after it has run once. Pin actions to a tag that exists: `astral-sh/setup-uv` has no short major tag after `v7`.
