@@ -13,7 +13,8 @@
     "format:check": "prettier --check .",
     "postinstall": "prisma generate",
     "test:integration": "vitest run --project integration",
-    "invite:create": "tsx scripts/create-invite.ts"
+    "invite:create": "tsx scripts/create-invite.ts",
+    "worker:check": "cd worker && uv sync --locked && uv run ruff check . && uv run ruff format --check . && uv run pyright && uv run pytest"
   },
   "dependencies": {
     "@prisma/adapter-pg": "7.10.1",

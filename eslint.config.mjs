@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Python worker: ruff lints it; its .venv ships JS files (pyright).
+    "worker/**",
   ]),
 ]);
 

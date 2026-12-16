@@ -75,3 +75,37 @@ jobs:
 
       - name: Build
         run: npm run build
+
+  # The Python voice worker (worker/). Runs in parallel with the web job.
+  worker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: worker
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up uv (Python version from worker/.python-version)
+        uses: astral-sh/setup-uv@v10
+        with:
+          working-directory: worker
+          enable-cache: true
+
+      # --locked fails if uv.lock is out of date with pyproject.toml.
+      - name: Install dependencies
+        run: uv sync --locked
+
+      - name: Lint
+        run: uv run ruff check .
+
+      - name: Format check
+        run: uv run ruff format --check .
+
+      - name: Typecheck
+        run: uv run pyright
+
+      - name: Tests
+        run: uv run pytest

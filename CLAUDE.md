@@ -78,9 +78,10 @@ Next.js App Router (TS strict) on Vercel Hobby · Supabase Postgres + Auth (`@su
 ## Commands
 
 - `docker compose up -d`: local Postgres 17 on port 5433 (`envision` dev, `envision_test` tests)
-- `npm run dev`. The voice worker runs from `worker/` with uv (exact commands arrive with the 4b scaffold)
+- `npm run dev`. Voice worker: `cd worker`, then `uv sync` (install), `uv run pytest`; the run command arrives with the agent (4b)
+- `npm run worker:check`: the worker's full check (same as its CI job): lint, format, `pyright` strict, `pytest`
 - `npx prisma migrate dev --name <name>`: never `db push`. New table → `--create-only`, add `ALTER TABLE "<T>" ENABLE ROW LEVEL SECURITY;`, then apply.
-- Full pre-commit check (same as CI): `npm run format:check && npm run lint && npm run typecheck && npm run test:unit && npm run test:integration && npm run build`
+- Full pre-commit check (same as CI): `npm run format:check && npm run lint && npm run typecheck && npm run test:unit && npm run test:integration && npm run build && npm run worker:check`
 - `npm run invite:create -- "<who>"`: owner-only invite link (`--yes` for a non-local DB)
 
 ## Architecture
@@ -88,7 +89,7 @@ Next.js App Router (TS strict) on Vercel Hobby · Supabase Postgres + Auth (`@su
 - `src/server/services/*`: pure TS domain logic; every function takes an explicit `tenantId`. Pages, Server Actions and Route Handlers call services, never `prisma` directly.
 - `src/server/auth/`: `getAuthContext()` (tested service) + `requireAuthContext()` (thin `server-only` wrapper) → `{ userId, tenantId, role }` from our DB, never from the token or client.
 - `src/lib/supabase/`: Supabase clients + adapters that turn Supabase responses into our own result types (unit-tested). `src/proxy.ts`: refreshes the session on each request; authorization happens in `requireAuthContext()`, not here.
-- `src/server/db/`: Prisma singleton + transaction helpers. `src/server/prompts/`: rubric (the candidate persona moves to the worker in 4b).
+- `src/server/db/`: Prisma singleton + transaction helpers. The candidate persona prompt lives in `worker/` (moved from `src/server/prompts/` in 4b); the grader rubric's home is decided with D11 (Chunk 5).
 - `worker/` (Python): the LiveKit voice agent and the candidate persona prompt. No database access: it gets session context from, and sends the transcript to, internal Next.js endpoints (from 4c/4d). `src/lib/analytics/`: PostHog + structured logger.
 - `tests/unit/`, `tests/integration/`: integration runs serially against `envision_test` only (harness refuses DB names not ending in `_test`).
 
