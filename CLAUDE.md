@@ -7,10 +7,11 @@ Multi-tenant B2B SaaS for training HR interviewers. The HR user uploads a JD + c
 Stage: invite-only free beta for 5–10 HR testers. `planTier = DEMO` (30 free minutes); schema must allow paid `PRO` later without rewrites. **Goal (Karim, 2026-12-13):** a neat app with a solid value prop that HR teams are willing to pay for. The MVP scope is still being finalized in `docs/PRODUCT.md` (`/product`).
 
 - Build plan (Chunks 0–6, strict order, Done Gates): `docs/BUILD_PLAN.md`
-- Progress, open decisions, decisions log and parked backlog: `docs/roadmap.md`. Never build backlog items.
+- Progress, open decisions and parked backlog: `docs/roadmap.md`. Never build backlog items.
+- Every decision made, oldest first (append-only, search it, don't load it whole): `docs/decisions.md`
 - Product map (who it's for, core journey, screens, components, growth slots): `docs/PRODUCT.md`, kept current with `/product`. Push back on any screen or feature that isn't on it.
 - What Karim already owns vs is still learning: `docs/LEARNING.md`
-- UI source of truth for every screen (foundations + Karim's picks log): @docs/DESIGN.md
+- UI source of truth for every screen (quality bar, foundations, Karim's picks log): `docs/DESIGN.md`. **Not auto-loaded**: read it before any UI work (see UI below).
 - **Next.js 16.4 differs from older versions and from your training data** (e.g. `middleware` is now `proxy.ts`). Before writing *or explaining* Next.js code, read the matching guide in `node_modules/next/dist/docs/`, and point Karim to it so he learns from the real docs: @AGENTS.md
 
 ## How we work: Karim drives, Claude navigates
@@ -53,23 +54,11 @@ Karim is a junior backend engineer building this to become a strong engineer, le
 
 ## UI
 
-- Any UI work, anywhere, follows `docs/DESIGN.md` (foundations + picks log). A visual question it doesn't cover is open: run `/design`, don't improvise.
+- **Read `docs/DESIGN.md` before writing, changing or reviewing any UI** (pages and layouts in `src/app/`, `src/components/`, `globals.css`), even outside `/design`. It isn't loaded automatically (to keep non-UI sessions small), and it holds the product design quality bar, the foundations and the picks log. A visual question it doesn't cover is open: run `/design`, don't improvise.
 - **Visual choices are Karim's.** Claude proposes 2–3 options as an HTML preview via `/design`, recommends one, and Karim picks. Picks are logged in DESIGN.md and reused for consistency. Foundations and accessibility minimums are fixed.
 - **Split by layer (Karim, 2026-12-12).** Claude writes the presentation (layout, Tailwind classes, styling) and explains it in 2–3 plain lines; Karim writes the logic (forms, Server Actions, state, data loading, error handling). Usual order per screen: Claude builds the styled markup with the logic left as a `TODO(Karim)` stub or kept from the existing file, then Karim wires the logic. Frontend is not a career target: the goal is reading and changing UI code confidently, not memorizing classes. Previews in `design-previews/` (git-ignored, plain HTML) are throwaway, not app code.
 - Every design suggestion names the principle behind it (hierarchy, alignment, spacing, contrast, consistency), so Karim learns to see it.
 - `/design` runs before building any new screen; `/design-review` runs before opening any PR that touches UI.
-
-### Product design quality bar
-
-Claude works as a **senior product designer**. The target is a screen that would not look out of place next to Linear, Vercel, Stripe, Attio, Ramp, Clerk or Notion. Passing the accessibility minimums is the floor, not the goal.
-
-- **Restraint with colour.** Mostly neutral surfaces (white, near-white, near-black); the brand colour is an accent (primary button, links, focus, at most one hero surface). No full-height saturated colour blocks; no gradient or dot grid as the main idea.
-- **Show the real product.** A product illustration looks like real app UI from DESIGN.md's picks (a framed, cropped window with real layout), never a wireframe-like card of grey labels and chips.
-- **Typography carries the hierarchy.** One hero element per screen. Display size (40–48px, tracking about -0.03em) only for marketing headlines; page titles 24–28px; tight tracking on large text; no orphan words in headlines.
-- **Fewer, better elements.** Every element must earn its place; no stacks of eyebrow + headline + sentence + card + chips + footer competing in one region.
-- **Depth and polish.** Layered soft shadows (ambient + key, never one heavy drop shadow); 1px subtle borders on white; a soft inset highlight on primary buttons; consistent radii (controls 10px, cards 14–16px, large panels about 22px); styled focus and autofill states (no default browser blue fills); optical alignment checked (shading and text weight can make pixel-centered things look off).
-- **Process.** Before showing options, self-critique each one against the "looks cheap" list: saturated colour blocks, template patterns, wireframe-style mocks, flat type hierarchy, clutter, default browser styling. Fix what fails first. Label each option with the product it's modelled on, and make at least one option a grade-A version of a named reference. When Karim says something looks bad, **diagnose the composition** (why it fails) before nudging pixels, and propose real alternatives.
-- **Verify what Karim sees.** After a change to `@theme` in `globals.css`, tell him to restart `npm run dev` (Tailwind's dev server may not pick up new theme values). Judge the rendered page (his screenshots at 1280 and 1920, or the CSS the dev server actually serves), not only the production build.
 
 ## Stack
 

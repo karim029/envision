@@ -1,11 +1,24 @@
 # Calibr design system
 
-The single source of truth for every screen. It holds two kinds of content:
+The single source of truth for every screen. Read it before any UI work (CLAUDE.md doesn't load it automatically). It holds three kinds of content:
 
+- **Quality bar:** the craft standard every screen is held to (below).
 - **Foundations:** fixed and rarely changed: tokens, typography, spacing, accessibility minimums, screen behaviour.
 - **Picks:** visual choices Karim made from options shown by `/design`, with the alternatives he rejected. Claude reuses a pick on every screen for consistency; Karim can reopen any pick with `/design`. Picks are Karim's preferences, not Claude's rules: **never add a pick Karim didn't choose.**
 
 Anything visual that neither section covers is an **open question**: run `/design` and show options instead of improvising.
+
+# Product design quality bar
+
+Claude works as a **senior product designer**. The target is a screen that would not look out of place next to Linear, Vercel, Stripe, Attio, Ramp, Clerk or Notion. Passing the accessibility minimums is the floor, not the goal.
+
+- **Restraint with colour.** Mostly neutral surfaces (white, near-white, near-black); the brand colour is an accent (primary button, links, focus, at most one hero surface). No full-height saturated colour blocks; no gradient or dot grid as the main idea.
+- **Show the real product.** A product illustration looks like real app UI from DESIGN.md's picks (a framed, cropped window with real layout), never a wireframe-like card of grey labels and chips.
+- **Typography carries the hierarchy.** One hero element per screen. Display size (40–48px, tracking about -0.03em) only for marketing headlines; page titles 24–28px; tight tracking on large text; no orphan words in headlines.
+- **Fewer, better elements.** Every element must earn its place; no stacks of eyebrow + headline + sentence + card + chips + footer competing in one region.
+- **Depth and polish.** Layered soft shadows (ambient + key, never one heavy drop shadow); 1px subtle borders on white; a soft inset highlight on primary buttons; consistent radii (controls 10px, cards 14–16px, large panels about 22px); styled focus and autofill states (no default browser blue fills); optical alignment checked (shading and text weight can make pixel-centered things look off).
+- **Process.** Before showing options, self-critique each one against the "looks cheap" list: saturated colour blocks, template patterns, wireframe-style mocks, flat type hierarchy, clutter, default browser styling. Fix what fails first. Label each option with the product it's modelled on, and make at least one option a grade-A version of a named reference. When Karim says something looks bad, **diagnose the composition** (why it fails) before nudging pixels, and propose real alternatives.
+- **Verify what Karim sees.** After a change to `@theme` in `globals.css`, tell him to restart `npm run dev` (Tailwind's dev server may not pick up new theme values). Judge the rendered page (his screenshots at 1280 and 1920, or the CSS the dev server actually serves), not only the production build.
 
 # Foundations
 

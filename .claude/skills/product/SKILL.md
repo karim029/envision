@@ -34,7 +34,7 @@ Per CLAUDE.md, before writing anything: run `git status -sb`. Product-map and ro
 Karim makes the product decisions. Claude asks, teaches and challenges; it never decides.
 
 - **Each question names its product concept** in 1–2 plain lines before asking, so Karim learns to think this way: _user journey_ (the steps someone takes to reach their goal, and where they can fall off), _scope_ (MVP vs vision: what the 5–10 tester beta needs vs what waits), _information architecture_ (which screens exist, what lives on each, how you move between them), _prioritization_ (tester value against effort and risk).
-- Give the options you see and your recommendation with its reason. Facts already settled in `docs/roadmap.md` or `docs/DESIGN.md` are cited, not asked again.
+- Give the options you see and your recommendation with its reason. Facts already settled in `docs/roadmap.md`, `docs/decisions.md` (grep it) or `docs/DESIGN.md` are cited, not asked again.
 - **After Karim answers, give the strongest argument against his choice**, once, the way a skeptical senior PM would. Hold a position that's right; change it only for a better reason. His call.
 - **Record his decision, in his words where possible.** Never write a decision he didn't make. A question he skips or defers goes to "Open product questions".
 - Stay on product. A visual question → `/design`; an architecture question → `/decide`. Backlog items stay in the backlog; vision and growth-slot items never get a chunk from here.
