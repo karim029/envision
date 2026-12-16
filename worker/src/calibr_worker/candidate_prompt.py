@@ -26,8 +26,8 @@ CANDIDATE_RULES: Final = (
 def _escape_tags(text: str) -> str:
     """Turn every < into &lt; and every > into &gt;, so untrusted text can't
     open or close a tag."""
-    new_text = text.replace("<", "&lt;")
-    return new_text.replace(">", "&gt;")
+    escaped_text = text.replace("<", "&lt;")
+    return escaped_text.replace(">", "&gt;")
 
 
 def build_candidate_prompt(cv_text: str, jd_text: str) -> str:

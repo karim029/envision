@@ -1,6 +1,6 @@
 """Ported 1:1 from tests/unit/candidate-prompt.test.ts (3b)."""
 
-from calibr_worker.candidate_prompt import build_candidate_prompt
+from calibr_worker.candidate_prompt import CANDIDATE_RULES, build_candidate_prompt
 
 CV = "Jane Doe, backend engineer"
 JD = "Senior Backend Engineer at Acme"
@@ -55,3 +55,17 @@ def test_neutralizes_a_closing_tag_inside_the_jd() -> None:
 
     assert prompt.count("</job_description>") == 1
     assert "&lt;/job_description&gt;" in prompt
+
+
+def test_includes_every_rule_as_a_bullet_line() -> None:
+    prompt = build_candidate_prompt(CV, JD)
+
+    for rule in CANDIDATE_RULES:
+        assert f"- {rule}" in prompt
+
+
+def test_ends_with_the_last_rule() -> None:
+    prompt = build_candidate_prompt(CV, JD)
+
+    last_rule = CANDIDATE_RULES[-1]
+    assert prompt.endswith(last_rule)
