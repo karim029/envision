@@ -51,3 +51,9 @@ next-env.d.ts
 
 # Throwaway HTML design previews from /design (not app code)
 /design-previews/
+
+# Python voice worker (uv)
+/worker/.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
