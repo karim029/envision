@@ -1,0 +1,40 @@
+# Voice spike scorecard (4b)
+
+Measures which voice setup testers get. It is decided by the 2026-12-14 and 2026-12-15 entries in `docs/decisions.md`.
+Every run uses the same CV, JD and questions: `worker/spike/` (`script.md`). The latency numbers come from
+`summarize_latencies` at the end of each call. Write them here in **milliseconds**.
+
+## Decision rule (from the decisions log)
+
+- The default is the cascade (Deepgram STT → Gemini Flash → TTS).
+- Switch to Gemini Live (speech-to-speech) **only if** the cascade's median e2e is still **over ~1.5 s after tuning**,
+  or the blind listen clearly prefers Gemini Live.
+- The TTS voice is the one that wins the blind listen, unless it costs much more per call.
+
+## 1. Turn-taking tuning (cascade, one TTS)
+
+Change one setting per run. Keep the row that best balances a short gap against no cut-offs.
+
+| Run | Endpointing mode | `min_delay` | `max_delay` | Median e2e | p90 e2e | Median end-of-turn | Cut-offs (Q3 pause) | Notes |
+| --- | ---------------- | ----------- | ----------- | ---------- | ------- | ------------------ | ------------------- | ----- |
+| 1   | default          | default     | default     |            |         |                    |                     |       |
+
+## 2. Setups compared (with the tuned settings from section 1)
+
+| Setup                     | Median e2e | p90 e2e | Median LLM TTFT | Median TTS TTFB | Sounds real (1–5) | Stays in character (Q5) | CV-only (Q4) | Stops when interrupted | Transcript matches script | Cost per 10-min call |
+| ------------------------- | ---------- | ------- | --------------- | --------------- | ----------------- | ----------------------- | ------------ | ---------------------- | ------------------------- | -------------------- |
+| B1 · cascade + Aura-2     |            |         |                 |                 |                   |                         |              |                        |                           |                      |
+| B2 · cascade + Cartesia   |            |         |                 |                 |                   |                         |              |                        |                           |                      |
+| B3 · cascade + ElevenLabs |            |         |                 |                 |                   |                         |              |                        |                           |                      |
+| C · Gemini Live           |            |         | n/a             | n/a             |                   |                         |              |                        |                           |                      |
+
+- **Sounds real:** score it in a **blind** listen. Record each candidate's answer to Q1, ask someone to label the files A/B/C/D without telling you which is which, then score.
+- **Transcript matches script:** compare the user lines in the history with `script.md`. Count words wrong per question.
+- **Cost:** STT + LLM + TTS + LiveKit per 10 minutes, from each vendor's pricing page on the day (write the date).
+
+## 3. Result
+
+- Chosen setup:
+- Tuned turn-taking settings:
+- Why (one line per criterion that decided it):
+- Surprises / follow-ups for 4c:

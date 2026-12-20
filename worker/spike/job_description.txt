@@ -1,0 +1,19 @@
+Backend Engineer (Payments), Nilepay, Cairo (hybrid)
+
+Nilepay is a fictional Egyptian fintech that lets small shops accept card and wallet payments through a phone app. We process about 2 million transactions a month and are growing fast.
+
+What you'll do
+- Build and run the services that authorise, capture and refund payments.
+- Keep the ledger correct: every piastre of money is recorded once, even when a provider times out or a request is retried.
+- Cut the time a shop waits for "payment approved"; today our p95 is 1.8 seconds.
+- Join the on-call rotation and lead the review after an incident.
+
+What we're looking for
+- 3+ years building backend services in production (we use Python and Go, PostgreSQL and Redis).
+- You've worked on something where correctness under retries mattered: payments, bookings, inventory or similar.
+- You can explain a design choice and its trade-offs to a product manager.
+- Nice to have: message queues (Kafka or RabbitMQ), PCI-DSS, experience with Egyptian payment providers.
+
+What we offer
+- A small team where you own whole services.
+- Hybrid work from our office in New Cairo, two days a week.

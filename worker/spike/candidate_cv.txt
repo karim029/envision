@@ -1,0 +1,26 @@
+Omar Hassan (fictional test candidate)
+Backend Engineer · Cairo, Egypt
+
+Summary
+Backend engineer with 4 years of experience building order and payment services in Python. I like boring, correct systems and clear incident reviews.
+
+Experience
+
+Backend Engineer, Souqly (e-commerce marketplace, fictional), Cairo · 2023 to now
+- Own the checkout service (Python, FastAPI, PostgreSQL) handling about 30,000 orders a day.
+- Added idempotency keys to the payment-capture endpoint after a double-charge incident; duplicate charges dropped to zero in the following 6 months.
+- Cut the checkout API's p99 latency by 40% (from 900 ms to 540 ms) by removing N+1 queries and adding two indexes.
+- Wrote the team's incident-review template and led 5 reviews.
+
+Junior Backend Developer, Rihla Travel (fictional), Cairo · 2021 to 2023
+- Built the hotel-booking API in Django; fixed a race condition that let two customers book the last room.
+- Moved nightly reports from cron scripts to a Celery queue with retries.
+
+Skills
+Python, FastAPI, Django, PostgreSQL, Redis, Celery, RabbitMQ, Docker, GitHub Actions, pytest
+
+Education
+B.Sc. Computer Engineering, Ain Shams University, 2021
+
+Languages
+Arabic (native), English (fluent)
