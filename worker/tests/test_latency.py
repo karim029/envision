@@ -21,3 +21,13 @@ def test_pairs_each_answer_with_the_question_before_it() -> None:
             first_sound_wait=0.21,
         )
     ]
+
+
+def test_candidate_speaks_first() -> None:
+    answer = ChatMessage(
+        role="assistant",
+        content=["an answer"],
+        metrics={"e2e_latency": 1.05, "llm_node_ttft": 0.38, "tts_node_ttfb": 0.21},
+    )
+    rows = conversation_timings([answer])
+    assert rows[0].end_of_turn_wait is None
