@@ -2,9 +2,9 @@
 
 **Calibr** is the public brand users see; `envision` stays the internal codename (repo, package, database names, Vercel and Supabase projects). Never rename those. The brand name lives only in `src/lib/brand.ts` and the wordmark in `src/components/logo.tsx`. Name and colours are provisional until the product is done.
 
-Multi-tenant B2B SaaS for training HR interviewers. The HR user uploads a JD + candidate CV, interviews a real-time voice AI playing the candidate, then gets graded on questioning technique (depth, bias avoidance, STAR probing, JD alignment) with a level: Junior / Mid / Senior / Lead.
+Multi-tenant B2B SaaS for training HR interviewers. The HR user pastes a JD or picks a sample role, reads a **fictional** candidate's CV, and runs a live voice screening interview with an AI playing that candidate, who may be hiding something. The report reveals what was hidden, what they uncovered or missed, and scores their interviewing skills.
 
-Stage: invite-only free beta for 5–10 HR testers. `planTier = DEMO` (30 free minutes); schema must allow paid `PRO` later without rewrites. **Goal (Karim, 2026-12-13):** a neat app with a solid value prop that HR teams are willing to pay for. The MVP scope is still being finalized in `docs/PRODUCT.md` (`/product`).
+Stage: invite-only free beta for 5–10 HR testers. `planTier = DEMO` (30 free minutes); schema must allow paid `PRO` later without rewrites. **Goal (Karim, 2026-12-13):** a neat app with a solid value prop that HR teams are willing to pay for. The MVP scope was locked on 2026-12-24 (`docs/PRODUCT.md`): one screening stage, English first, no real CVs, no Junior–Lead level. Still open: which skills are scored and which archetypes come first.
 
 - Build plan (Chunks 0–6, strict order, Done Gates): `docs/BUILD_PLAN.md`
 - Progress, open decisions and parked backlog: `docs/roadmap.md`. Never build backlog items.
@@ -82,6 +82,13 @@ Next.js App Router (TS strict) on Vercel Hobby · Supabase Postgres + Auth (`@su
 - `worker/` (Python): the LiveKit voice agent and the candidate persona prompt. No database access: it gets session context from, and sends the transcript to, internal Next.js endpoints (from 4c/4d). `src/lib/analytics/`: PostHog + structured logger.
 - `tests/unit/`, `tests/integration/`: integration runs serially against `envision_test` only (harness refuses DB names not ending in `_test`).
 
+## Product terms (use these words in code, docs and UI discussions)
+
+- **Role:** the job being interviewed for, from a pasted JD or a sample role.
+- **Archetype:** a reusable type of tricky candidate (e.g. takes credit for the team's work). Some candidates are **clean**, with nothing to hide.
+- **Candidate case:** role + archetype + personality + details, fixed and saved **before** the call: the CV, 1–2 **hidden facts**, the clue for each, and what unlocks it. The generator writes it, the voice agent acts it out, the grader checks against it. No code after setup asks whether the role was a sample or a pasted JD.
+- **Blind Challenge:** the MVP's only mode. The tester learns what was hidden, or that nothing was, only in the report.
+
 ## Architecture rules (boundaries and coupling)
 
 - **Two languages, split by responsibility (2026-12-15):** TypeScript owns the product (auth, tenants, minutes, sessions, webhooks, the database). Python (`worker/`) owns the live call (persona prompt, voice pipeline). The worker holds no database credentials and talks to Next.js only through internal endpoints protected by a shared secret. Code moves between the two only for a real need, never for consistency, and a rule lives in one language only (never duplicated).
@@ -101,7 +108,8 @@ Next.js App Router (TS strict) on Vercel Hobby · Supabase Postgres + Auth (`@su
 4. Atomic writes: invite claim, state transitions and minute deduction are single conditional `updateMany` calls checked by `count`, inside `$transaction`. Never read-then-write.
 5. Session state machine `PENDING → IN_PROGRESS → COMPLETED → GRADED | GRADING_FAILED`; `count === 0` on `IN_PROGRESS → COMPLETED` means already finalized → return 200, do nothing.
 6. LiveKit webhooks verified with `WebhookReceiver`; grading is async via Inngest, never inside the webhook.
-7. Untrusted CV/JD text only inside `<candidate_cv>` / `<job_description>` tags; agent locked to candidate persona.
+7. Untrusted CV/JD text only inside `<candidate_cv>` / `<job_description>` tags; agent locked to candidate persona. A generated CV counts as untrusted too: it was written from a pasted JD.
+8. The hidden part of a candidate case (archetype, hidden facts, clues, unlock rules) never reaches the browser before the report: not in props, API responses, LiveKit metadata or error messages.
 
 ## Gotchas we've hit
 
