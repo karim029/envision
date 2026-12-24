@@ -34,7 +34,7 @@ Product map (each screen's purpose, data, main action and states; the shared com
 2. **Build the preview:** one static file, `design-previews/<screen>.html` at the repo root (git-ignored, throwaway, never inside `src/`).
    - Plain HTML + CSS. No React, no Tailwind, no JS unless a hover/toggle needs it to be judged.
    - Inter from Google Fonts (`<link>`), and the **exact tokens** from DESIGN.md as CSS variables in `:root`.
-   - Realistic Calibr content (roles, synthetic candidate names, durations, levels, minutes left). Never real personal data.
+   - Realistic Calibr content (roles, synthetic candidate names, durations, skill scores, minutes left). Never real personal data.
    - For each open question: **2–3 genuinely different** options, side by side, labelled **A / B / C**, each with one line on its trade-off and the **product it's modelled on**. At least one option is a grade-A version of a named reference. Every option already applies the existing picks.
    - **Self-critique before handing over:** check each option against the quality bar's "looks cheap" list and fix what fails. Don't show Karim an option you wouldn't defend to a senior designer.
    - Each option must pass the accessibility minimums. If one can't, say which minimum it breaks and show the closest passing version instead.

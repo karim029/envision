@@ -19,7 +19,7 @@ Read the full diff with `git diff main...HEAD` (or the base in $ARGUMENTS) and o
 ## Check, in this order
 
 1. **Correctness & Done Gate.** Does it do what the slice promised? Do the tests prove it, or only the happy path?
-2. **Non-negotiables** from CLAUDE.md: server-derived `tenantId` on every query; no `prisma` outside services; atomic conditional updates checked by `count`; state machine transitions; RLS on new tables; webhook verification; untrusted text inside XML tags.
+2. **Non-negotiables** from CLAUDE.md: server-derived `tenantId` on every query; no `prisma` outside services; atomic conditional updates checked by `count`; state machine transitions; RLS on new tables; webhook verification; untrusted text inside XML tags; the hidden part of a candidate case never sent to the browser before the report.
 3. **Concurrency.** Read-then-write, check-then-act, missing transaction, wrong isolation assumption.
 4. **Failure paths.** What happens on DB error, duplicate request, retry, partial failure? Are errors swallowed or misreported?
 5. **Security.** Secrets in logs, open redirects, trusting client input, missing auth check.
