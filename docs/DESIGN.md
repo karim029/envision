@@ -165,6 +165,8 @@ Karim's choices, newest last. Reuse them; reopen one with `/design <topic>`. Lin
 
 ## Open questions (not decided: show options, don't assume)
 
-- **How the HR interviewer level (Junior → Lead) is presented**, in the report and in any marketing. Beware: next to a job title ("Backend Engineer · Senior") it reads like the _candidate's_ seniority. Decide with the level design in Chunk 5.
+- **How the report shows the reveal and the skill scores.** The Junior–Lead level was dropped (2026-12-24); the scores and scale are still open (D13 in the roadmap). Decide in `/design report` (Chunk 5).
+- **What stays on the live interview's right panel (pick I2).** It shows JD topics and grading criteria, which may give away what the interviewer should ask in a Blind Challenge. Options to show: keep both · topics only · notes or the CV instead. Decide in `/design` for the call page (4c).
+- **The layouts of the briefing and the verdict**, new screens in `docs/PRODUCT.md`.
 - **How table rows and sections are separated.** Candidates: space only + hover tint · soft stripes · whisper lines (`--border`). The next `/design` that includes a table must show these options.
 - Also open (they were rules in the first draft, never picked): tables under 640px · the dot for in-flight statuses (starting, live, grading) · button styles beyond primary · the layout of every screen not designed yet (auth error, dashboard, new interview, results report, settings; for the auth pages, reusing the login layout is the obvious first option to show).
