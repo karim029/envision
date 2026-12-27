@@ -1,6 +1,7 @@
 from pathlib import Path
 
-from livekit.agents import AgentSession
+from dotenv import load_dotenv
+from livekit.agents import Agent, AgentServer, AgentSession, JobContext, cli
 from livekit.plugins import deepgram, google
 
 from calibr_worker.candidate_prompt import build_candidate_prompt
@@ -19,6 +20,22 @@ def load_spike_prompt() -> str:
 def build_session() -> AgentSession[None]:
     return AgentSession(
         stt=deepgram.STTv2(model="flux-general-en"),
-        llm=google.LLM(model="gemini-3.8-flash"),
+        llm=google.LLM(model="gemini-3.5-flash-lite"),
         tts=deepgram.TTS(model="aura-2-apollo-en"),
     )
+
+
+load_dotenv(".env.local")
+
+server = AgentServer()
+
+
+@server.rtc_session()
+async def start_call(ctx: JobContext) -> None:
+    session = build_session()
+    omar = Agent(instructions=load_spike_prompt())
+    await session.start(agent=omar, room=ctx.room)  # pyright: ignore[reportUnknownMemberType]
+
+
+if __name__ == "__main__":
+    cli.run_app(server)
