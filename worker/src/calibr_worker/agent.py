@@ -2,6 +2,7 @@ import logging
 from pathlib import Path
 
 from dotenv import load_dotenv
+from google.genai import types
 from livekit.agents import (
     Agent,
     AgentServer,
@@ -30,7 +31,10 @@ def build_session() -> AgentSession[None]:
     return AgentSession(
         stt=deepgram.STTv2(model="flux-general-en"),
         llm=google.LLM(
-            model="gemini-3.5-flash-lite", thinking_config={"thinking_level": "minimal"}
+            model="gemini-3.5-flash-lite",
+            thinking_config=types.ThinkingConfig(
+                thinking_level=types.ThinkingLevel.MINIMAL
+            ),
         ),
         tts=deepgram.TTS(model="aura-2-apollo-en"),
     )
