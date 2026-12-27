@@ -15,9 +15,10 @@ Every run uses the same CV, JD and questions: `worker/spike/` (`script.md`). The
 
 Change one setting per run. Keep the row that best balances a short gap against no cut-offs.
 
-| Run | Endpointing mode | `min_delay` | `max_delay` | Median e2e | p90 e2e | Median end-of-turn | Cut-offs (Q3 pause) | Notes |
-| --- | ---------------- | ----------- | ----------- | ---------- | ------- | ------------------ | ------------------- | ----- |
-| 1   | default          | default     | default     |            |         |                    |                     |       |
+| Run | Endpointing mode | `min_delay` | `max_delay` | Median e2e | p90 e2e               | Median end-of-turn | Cut-offs (Q3 pause)         | Notes                                                                                                                             |
+| --- | ---------------- | ----------- | ----------- | ---------- | --------------------- | ------------------ | --------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | default          | default     | default     | 2,450      | max 5,690 (6 answers) | 530                | Turn ended during the pause | 2026-12-27. Gemini 3.5 Flash-Lite (free tier), thinking not set; first word 550 to 5,000. 3.8 Flash failed with 503s and timeouts |
+| 2   | default          | default     | default     | 1,650      | max 3,960 (6 answers) | 530                | Turn ended during the pause | 2026-12-27. Same, with thinking set to `minimal`. The slowest answer was the one after the Q3 pause                               |
 
 ## 2. Setups compared (with the tuned settings from section 1)
 
