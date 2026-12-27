@@ -1,6 +1,6 @@
 Backend Engineer (Payments), Nilepay, Cairo (hybrid)
 
-Nilepay is a fictional Egyptian fintech that lets small shops accept card and wallet payments through a phone app. We process about 2 million transactions a month and are growing fast.
+Nilepay is an Egyptian fintech that lets small shops accept card and wallet payments through a phone app. We process about 2 million transactions a month and are growing fast.
 
 What you'll do
 - Build and run the services that authorise, capture and refund payments.
