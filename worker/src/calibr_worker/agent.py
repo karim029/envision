@@ -2,11 +2,10 @@ import logging
 from pathlib import Path
 
 from dotenv import load_dotenv
-from google.genai import types
 from livekit.agents import Agent, AgentServer, AgentSession, JobContext, cli, inference
-from livekit.plugins import deepgram, google
+from livekit.plugins import deepgram
 
-from calibr_worker.candidate_prompt import build_candidate_prompt
+from calibr_worker.candidate_prompt import CANDIDATE_DELIVERY, build_candidate_prompt
 from calibr_worker.latency import conversation_timings
 
 SPIKE_DIR = Path(__file__).parents[2] / "spike"
@@ -24,20 +23,23 @@ def load_spike_prompt() -> str:
 def build_session() -> AgentSession[None]:
     return AgentSession(
         stt=deepgram.STTv2(model="flux-general-en"),
-        llm=google.LLM(
+        llm=inference.LLM(
             model="gemini-3.5-flash-lite",
-            thinking_config=types.ThinkingConfig(
-                thinking_level=types.ThinkingLevel.MINIMAL
-            ),
+            extra_kwargs={"reasoning_effort": "minimal"},
         ),
         tts=inference.TTS(
-            model="cartesia/sonic-3.6", voice="a167e0f3-df7e-4d52-a9c3-f949145efdab"
+            model="fishaudio/s3-pro",
+            voice="07b24b514d844d589e8fd3d68ca15bd4",
+            language="en",
         ),
         turn_handling={
             "endpointing": {"min_delay": 1.5},
             "preemptive_generation": {"preemptive_tts": True},
         },
-        expressive=True,
+        expressive={
+            "tts_instructions_append": CANDIDATE_DELIVERY,
+            "speech_steering": {"nonverbal_sounds": {"reflex_sounds": False}},
+        },
     )
 
 
