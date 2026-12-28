@@ -37,6 +37,7 @@ def build_session() -> AgentSession[None]:
             "endpointing": {"min_delay": 1.5},
             "preemptive_generation": {"preemptive_tts": True},
         },
+        expressive=True,
     )
 
 
