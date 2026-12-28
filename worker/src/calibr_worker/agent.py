@@ -24,7 +24,7 @@ def build_session() -> AgentSession[None]:
     return AgentSession(
         stt=deepgram.STTv2(model="flux-general-en"),
         llm=inference.LLM(
-            model="gemini-3.5-flash-lite",
+            model="google/gemini-3.5-flash-lite",
             extra_kwargs={"reasoning_effort": "minimal"},
         ),
         tts=inference.TTS(
