@@ -4,12 +4,18 @@ from calibr_worker.candidate_prompt import CANDIDATE_RULES, build_candidate_prom
 
 CV = "Jane Doe, backend engineer"
 JD = "Senior Backend Engineer at Acme"
+HIDDEN_FACT = "I only changed the indexes"
 
 
 def test_puts_the_cv_inside_candidate_cv_tags() -> None:
     prompt = build_candidate_prompt(CV, JD)
 
     assert f"<candidate_cv>\n{CV}\n</candidate_cv>" in prompt
+
+
+def test_includes_the_hidden_fact() -> None:
+    prompt = build_candidate_prompt(CV, JD, hidden_fact=HIDDEN_FACT)
+    assert HIDDEN_FACT in prompt
 
 
 def test_puts_the_jd_inside_job_description_tags() -> None:

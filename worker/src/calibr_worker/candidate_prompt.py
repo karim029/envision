@@ -39,7 +39,9 @@ def _escape_tags(text: str) -> str:
     return escaped_text.replace(">", "&gt;")
 
 
-def build_candidate_prompt(cv_text: str, jd_text: str) -> str:
+def build_candidate_prompt(
+    cv_text: str, jd_text: str, hidden_fact: str | None = None
+) -> str:
     """Role, then <job_description>, then <candidate_cv>, then "Rules:" last,
     one "- " line per rule. CV and JD are escaped before they are wrapped."""
     safe_cv = _escape_tags(cv_text)
@@ -50,6 +52,11 @@ def build_candidate_prompt(cv_text: str, jd_text: str) -> str:
         CANDIDATE_ROLE,
         f"<job_description>\n{safe_jd}\n</job_description>",
         f"<candidate_cv>\n{safe_cv}\n</candidate_cv>",
-        f"Rules:\n{rules}",
     ]
+    if hidden_fact is not None:
+        safe_hidden_fact = _escape_tags(hidden_fact)
+        parts.append(f"What you are hiding:\n{safe_hidden_fact}")
+
+    parts.append(f"Rules:\n{rules}")
+
     return "\n\n".join(parts)
