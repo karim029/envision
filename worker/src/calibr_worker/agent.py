@@ -3,13 +3,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 from google.genai import types
-from livekit.agents import (
-    Agent,
-    AgentServer,
-    AgentSession,
-    JobContext,
-    cli,
-)
+from livekit.agents import Agent, AgentServer, AgentSession, JobContext, cli, inference
 from livekit.plugins import deepgram, google
 
 from calibr_worker.candidate_prompt import build_candidate_prompt
@@ -36,7 +30,13 @@ def build_session() -> AgentSession[None]:
                 thinking_level=types.ThinkingLevel.MINIMAL
             ),
         ),
-        tts=deepgram.TTS(model="aura-2-apollo-en"),
+        tts=inference.TTS(
+            model="cartesia/sonic-3.6", voice="a167e0f3-df7e-4d52-a9c3-f949145efdab"
+        ),
+        turn_handling={
+            "endpointing": {"min_delay": 1.5},
+            "preemptive_generation": {"preemptive_tts": True},
+        },
     )
 
 
