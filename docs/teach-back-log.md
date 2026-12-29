@@ -2,6 +2,10 @@
 
 Short answers you gave in `/ship-user`, kept so you can see progress. Newest first. `/ship-user` adds 1 line per question at the top; the matching status changes go in `docs/LEARNING.md`.
 
+- 2026-12-29 · 4b voice spike · _Why facts worked better than the dodge rule:_ mostly right (content and a scenario instead of a rule). Added: the rule only said what not to say, and the truth was the only detail he had, so he used it; once the facts run out, he goes back to it.
+- 2026-12-29 · 4b voice spike · _`min_delay` from 1.5 to 0.5:_ right (faster, but he interrupts pauses). Added: a latency budget is choosing where to spend the wait, and in an interview interrupting is worse than being a bit slow.
+- 2026-12-29 · 4b voice spike · _A leak check that also works for the next candidate:_ partly (more keywords, like "senior teammate"). Corrected: check the meaning with an LLM judge that gets the hidden fact and the answer; the check stays the same and only the fact changes. Keywords stay as a cheap first look.
+
 - 2026-12-16 · 4b worker prompt port · _Why the prompt lives in Python, not built by Next.js:_ partly ("separation of concerns"). Added: code lives with its only user (the live call) and deploys with it; it's tuned with the voice pipeline, the harness tests it without Next.js, and two deploys can't drift out of sync on one rule.
 - 2026-12-16 · 4b worker prompt port · _`uv sync` without `--locked` in CI:_ didn't know (new concept), taught. A lock that no longer matches `pyproject.toml` gets re-resolved quietly, so CI goes green on versions you never ran and the committed `uv.lock` is out of date; `--locked` makes it red instead.
 - 2026-12-16 · 4b worker prompt port · _A TS grader needs escaping too:_ right (copy it with its own tests). Added: escaping is a technique, not a rule, so a copy doesn't break "one rule in one language"; the same containment tests are the shared spec. A shared package or an HTTP call would couple two deploys to save two lines.
