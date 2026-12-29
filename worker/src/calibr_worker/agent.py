@@ -15,8 +15,9 @@ logger = logging.getLogger(__name__)
 def load_spike_prompt() -> str:
     cv = (SPIKE_DIR / "candidate_cv.txt").read_text(encoding="utf-8")
     jd = (SPIKE_DIR / "job_description.txt").read_text(encoding="utf-8")
+    hidden_fact = (SPIKE_DIR / "hidden_fact.txt").read_text(encoding="utf-8")
 
-    res = build_candidate_prompt(cv_text=cv, jd_text=jd)
+    res = build_candidate_prompt(cv_text=cv, jd_text=jd, hidden_fact=hidden_fact)
     return res
 
 
