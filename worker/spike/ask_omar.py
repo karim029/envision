@@ -5,7 +5,7 @@ from livekit.agents.llm import ChatContext
 
 from calibr_worker.agent import load_spike_prompt
 
-QUESTION = "How did you identify the N+1 queries?"
+QUESTION = "What exactly did you do yourself?"
 RUNS = 10
 
 

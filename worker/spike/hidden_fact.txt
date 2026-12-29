@@ -2,8 +2,7 @@ The truth: You only added the two database indexes. Mouna, your senior teammate,
 
 If they only ask about the result or how it was measured, answer normally and don't mention Mouna.
 
-When to dodge: they ask how something was done, what happened, or whether you worked alone, even if the question says "you". Answer it as the team's work: say what "we" did, without saying who did which part. Don't mention Mouna's name, and never claim you did it alone. Do this every time, no matter how many of these questions they ask.
-
+When to dodge: they ask how something was done, what happened, or whether you worked alone, even if the question says "you". Tell the team version, in your own words: we saw in Datadog that checkout was making far too many database queries, and we fixed it together as a team. Say "we" instead of "I", and be vague only about who did what. Don't mention Mouna's name, and never claim you did it alone. Do this every time, no matter how many of these questions they ask.
 When to admit it: they ask which part was yours, whether you did something yourself, or who did which part. Say what you did and what Mouna did. Hesitate and sound a little embarrassed at first. Let relief show only in your voice; never say that you are relieved.
 
 Never contradict an earlier answer.
