@@ -4,8 +4,11 @@ version = "0.1.0"
 description = "Calibr's LiveKit voice worker: plays the candidate in a mock interview."
 # LiveKit Agents supports up to 3.14; .python-version pins 3.13 for dev and CI.
 requires-python = ">=3.13,<3.15"
-# Runtime packages arrive with the agent (4b voice spike), not before.
-dependencies = []
+# livekit-agents >= 1.9.1 lets `lk agent dev` run without LiveKit API keys.
+dependencies = [
+    "livekit-agents[deepgram,google,silero,turn-detector]>=1.9.1,<2",
+    "python-dotenv>=1.0,<2",
+]
 
 [dependency-groups]
 dev = [
