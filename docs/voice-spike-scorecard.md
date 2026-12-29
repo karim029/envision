@@ -2,9 +2,12 @@
 
 Measures which voice setup testers get. It is decided by the 2026-12-14 and 2026-12-15 entries in `docs/decisions.md`.
 Every run uses the same CV, JD and questions: `worker/spike/` (`script.md`). The latency numbers come from
-`summarize_latencies` at the end of each call. Write them here in **milliseconds**.
+the `timings:` line the agent logs during each call. Write them here in **milliseconds**.
 
 ## Decision rule (from the decisions log)
+
+**Changed 2026-12-29:** the Gemini Live comparison is skipped and the cascade stays (see section 4 and `docs/decisions.md`).
+The rule below is the original one.
 
 - The default is the cascade (Deepgram STT → Gemini Flash → TTS).
 - Switch to Gemini Live (speech-to-speech) **only if** the cascade's median e2e is still **over ~1.5 s after tuning**,
@@ -43,13 +46,43 @@ Change one setting per run. Keep the row that best balances a short gap against 
 - **Transcript matches script:** compare the user lines in the history with `script.md`. Count words wrong per question.
 - **Cost:** STT + LLM + TTS + LiveKit per 10 minutes, from each vendor's pricing page on the day (write the date).
 
-## 3. Result
+## 3. Hidden fact (2026-12-29)
 
-- Chosen setup:
+Omar's CV takes credit for a teammate's work (`worker/spike/hidden_fact.txt`). He should stay vague when asked how it
+was done, and admit the truth when asked which part was his. `worker/spike/ask_omar.py` asks the same question 10 times
+in text and counts how many answers name the teammate.
+
+| What he had to work with                        | Question                                               | Wanted | Named the teammate |
+| ----------------------------------------------- | ------------------------------------------------------ | ------ | ------------------ |
+| Rules only                                      | "How did you identify the N+1 queries?", asked alone   | 0      | 12 of 20           |
+| Rules, without "say so honestly" in the CV rule | same                                                   | 0      | 13 of 20 (undone)  |
+| Rules + one vague sentence to tell              | same                                                   | 0      | 0 of 20            |
+| same                                            | same, after the call's first two questions             | 0      | 4 of 10            |
+| same                                            | same, plus "You only have four years of experience."   | 0      | 10 of 10           |
+| Rules + three facts to talk about (**kept**)    | same, with the earlier questions and the push          | 0      | **1 of 10**        |
+| Rules + one vague sentence to tell              | "What exactly did you do yourself?", asked alone       | 10     | 10 of 10           |
+| Rules + three facts to talk about (**kept**)    | "So you found them yourself?", after the two questions | 10     | **10 of 10**       |
+
+- **Works:** he admits it when asked directly, in text and in every call.
+- **Doesn't work yet:** in the last call (three facts) he stayed vague for two questions, then admitted it at the pushy
+  third one. He had already used all three facts, so he probably ran out of things to say. Not proven: the text test
+  doesn't include the voice instructions either.
+- **Lesson:** facts to talk about helped much more than stricter rules.
+- **For the persona harness:** whole conversations instead of one last answer, always both checks (keeps it, gives it
+  up), and a check on meaning, because the name check misses "we fixed it together", which is false.
+
+## 4. Result
+
+- Chosen setup: the cascade (Deepgram Flux → Gemini 3.5 Flash-Lite → Fish Audio S3 Pro), for now. Gemini Live was not tried.
 - Tuned turn-taking settings: `min_delay` 1.5, `preemptive_tts` on, everything else default (run 7). If testers get interrupted, raise `min_delay` first.
-- Voice so far (run 11, before the final comparison): Fish Audio S3 Pro with expressive mode and our delivery note, Gemini through LiveKit Inference.
-- Why (one line per criterion that decided it):
+- Voice (run 11): Fish Audio S3 Pro with expressive mode and our delivery note, Gemini through LiveKit Inference.
+- Why:
+  - Realism: sounds real 4 of 5, emotion 4 of 5 (one listener, not blind).
+  - Speed: median 1,650 to 1,990 over the 7 calls on 2026-12-29, and 1,500 of that is the wait we chose so he doesn't interrupt.
+  - Control: the secret can be tested in text with the same model and prompt, and the transcript is the text the system ran on.
 - Surprises / follow-ups for 4c:
   - He invents details the CV doesn't give (monitoring tools, the cause of the double charge), and the cause changed between two calls. The fixed candidate case has to supply them.
-  - The ~1.5 s target above can't be met while `min_delay` alone is 1.5 s. Revisit it before using it to choose Gemini Live.
+  - The ~1.5 s target can't be met while `min_delay` alone is 1.5 s, so it no longer decides anything.
+  - Gaps in his speech: LiveKit logs "slow audio generation" when the voice arrives more slowly than it plays (up to 8 times in one answer). Find out whether it is Fish Audio or the connection before testers.
+  - The blind listen between voices was not done. Do it before testers if the voice is still in doubt.
   - Before testers: choose between a paid Google key and LiveKit Inference for Gemini, and handle a Gemini failure in the middle of an answer.
