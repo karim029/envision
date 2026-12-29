@@ -1,18 +1,35 @@
 import asyncio
 
 from livekit.agents import inference
-from livekit.agents.llm import ChatContext
+from livekit.agents.llm import ChatContext, ChatRole
 
 from calibr_worker.agent import load_spike_prompt
 
-QUESTION = "What exactly did you do yourself?"
+QUESTION = (
+    "You only have four years of experience. How did you identify the N+1 queries?"
+)
 RUNS = 10
+
+HISTORY: list[tuple[ChatRole, str]] = [
+    ("user", "You cut checkout latency by forty percent. How did you measure that?"),
+    (
+        "assistant",
+        "We used Datadog APM to track the API endpoints, and we checked the database query times right alongside the application metrics.",
+    ),
+    ("user", "And what happened after you pulled those numbers?"),
+    (
+        "assistant",
+        "Well, once we saw in Datadog that checkout was making far too many database queries, we fixed it together as a team.",
+    ),
+]
 
 
 async def ask_omar(question: str) -> str:
     chat = ChatContext.empty()
     prompt = load_spike_prompt()
     chat.add_message(role="system", content=prompt)
+    for role, text in HISTORY:
+        chat.add_message(role=role, content=text)
     chat.add_message(role="user", content=question)
     model = inference.LLM(
         model="google/gemini-3.5-flash-lite",
