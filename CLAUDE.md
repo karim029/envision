@@ -2,9 +2,9 @@
 
 **Calibr** is the public brand users see; `envision` stays the internal codename (repo, package, database names, Vercel and Supabase projects). Never rename those. The brand name lives only in `src/lib/brand.ts` and the wordmark in `src/components/logo.tsx`. Name and colours are provisional until the product is done.
 
-Multi-tenant B2B SaaS for training HR interviewers. The HR user pastes a JD or picks a sample role, reads a **fictional** candidate's CV, and runs a live voice screening interview with an AI playing that candidate, who may be hiding something. The report reveals what was hidden, what they uncovered or missed, and scores their interviewing skills.
+Multi-tenant B2B SaaS for training HR interviewers. The HR user pastes a JD or picks a sample role, reads a **fictional** candidate's CV, and runs a live voice screening interview with an AI playing that candidate, who may be hiding something. They then score the candidate, and the report compares those scores with the candidate's true ones, reveals what was hidden, and scores their questions.
 
-Stage: invite-only free beta for 5–10 HR testers. `planTier = DEMO` (30 free minutes); schema must allow paid `PRO` later without rewrites. **Goal (Karim, 2026-12-13):** a neat app with a solid value prop that HR teams are willing to pay for. The MVP scope was locked on 2026-12-24 (`docs/PRODUCT.md`): one screening stage, English first, no real CVs, no Junior–Lead level. Still open: which skills are scored and which archetypes come first.
+Stage: invite-only free beta for 5–10 HR testers. `planTier = DEMO` (90 free minutes, 20-min calls); schema must allow paid `PRO` later without rewrites. **Goal (Karim, 2026-12-13):** a neat app with a solid value prop that HR teams are willing to pay for. The MVP scope was locked on 2026-12-24 and extended on 2026-12-29 (`docs/PRODUCT.md`): one screening stage, English first, fictional candidates (optional CV upload with fictional personal details, built last), no Junior–Lead level for the interviewer. Still open: the HR expert's check of the patterns and question levels (D13).
 
 - Build plan (Chunks 0–6, strict order, Done Gates): `docs/BUILD_PLAN.md`
 - Progress, open decisions and parked backlog: `docs/roadmap.md`. Never build backlog items.
@@ -84,10 +84,13 @@ Next.js App Router (TS strict) on Vercel Hobby · Supabase Postgres + Auth (`@su
 
 ## Product terms (use these words in code, docs and UI discussions)
 
-- **Role:** the job being interviewed for, from a pasted JD or a sample role.
-- **Archetype:** a reusable type of tricky candidate (e.g. takes credit for the team's work). Some candidates are **clean**, with nothing to hide.
-- **Candidate case:** role + archetype + personality + details, fixed and saved **before** the call: the CV, 1–2 **hidden facts**, the clue for each, and what unlocks it. The generator writes it, the voice agent acts it out, the grader checks against it. No code after setup asks whether the role was a sample or a pasted JD.
+- **Role:** the job being interviewed for, from a sample role or a **saved job** (a pasted JD with a title and its own weights).
+- **Competency, weight, true score:** the five things a candidate is scored on (job knowledge, problem solving, communication, teamwork, adaptability), how much each counts for the role (adds up to 100), and the candidate's real 1–5 score, fixed before the call.
+- **Hiring bar:** the company's minimum total to hire (starts at 80%).
+- **Archetype** ("pattern"): how a candidate seems compared with how good they are (great talker, quiet expert, credit taker, one weak spot). Some candidates are **straightforward** (no pattern) and some are **clean** (no secrets).
+- **Candidate case:** role + archetype + personality + details, fixed and saved **before** the call: the CV, the true scores, a surface and a deeper answer per competency, and 0–2 **hidden facts** (secrets) with the clue for each and what unlocks it. Code picks the numbers, the generator writes the person, the voice agent acts it out, the grader checks against it. No code after setup asks whether the role was a sample or a pasted JD.
 - **Blind Challenge:** the MVP's only mode. The tester learns what was hidden, or that nothing was, only in the report.
+- **Questions score / Judgement score:** the report's two scores, never merged. Questions = how well each competency was tested. Judgement = how close the tester's scores are to the true ones. The grader returns checks with quotes; code calculates both.
 
 ## Architecture rules (boundaries and coupling)
 
@@ -109,7 +112,7 @@ Next.js App Router (TS strict) on Vercel Hobby · Supabase Postgres + Auth (`@su
 5. Session state machine `PENDING → IN_PROGRESS → COMPLETED → GRADED | GRADING_FAILED`; `count === 0` on `IN_PROGRESS → COMPLETED` means already finalized → return 200, do nothing.
 6. LiveKit webhooks verified with `WebhookReceiver`; grading is async via Inngest, never inside the webhook.
 7. Untrusted CV/JD text only inside `<candidate_cv>` / `<job_description>` tags; agent locked to candidate persona. A generated CV counts as untrusted too: it was written from a pasted JD.
-8. The hidden part of a candidate case (archetype, hidden facts, clues, unlock rules) never reaches the browser before the report: not in props, API responses, LiveKit metadata or error messages.
+8. The hidden part of a candidate case (true scores, archetype, deeper answers, hidden facts, clues, unlock rules) never reaches the browser before the report: not in props, API responses, LiveKit metadata or error messages.
 
 ## Gotchas we've hit
 

@@ -25,15 +25,20 @@ Build strictly in order. A chunk is done when its **Done Gate** passes. Progress
 
 ## Chunk 4: Live voice call
 
-- **Goal:** 4b English voice spike on the laptop with **one handwritten candidate case** that has a hidden fact, then a text-only persona harness that checks the candidate keeps the secret until a specific question unlocks it; 4c mic permission + level check, `POST /api/livekit/token` (balance > 0, max 1 active session per user, `emptyTimeout: 60`, `maxParticipants: 2`), call page with countdown and a 1-min warning before the 10-min `DEMO` cutoff (45 min `PRO`); 4d `POST /api/webhooks/livekit` (signature verified) + transcript; 4e worker deploy + cutoff. The Python worker in `worker/` owns the persona prompt and reaches our data only through internal Next.js endpoints (decisions 2026-12-15).
-- **Done before the 2026-12-24 change:** 4a new-interview page (paste JD + upload CV → `PENDING` session). It feeds the call until 5a replaces the upload.
+- **Goal:** 4b English voice spike on the laptop with **one handwritten candidate case** that has a hidden fact, then a text-only persona harness that checks, on full-length conversations, that the candidate keeps the secret and the deeper answers until a good question unlocks them; 4c mic permission + level check, `POST /api/livekit/token` (balance > 0, max 1 active session per user, `emptyTimeout: 60`, `maxParticipants: 2`), call page with countdown and a 1-min warning before the 20-min `DEMO` cutoff (45 min `PRO`), `DEMO` balance raised from 30 to 90 minutes; 4d `POST /api/webhooks/livekit` (signature verified) + transcript; 4e worker deploy + cutoff. The Python worker in `worker/` owns the persona prompt and reaches our data only through internal Next.js endpoints (decisions 2026-12-15).
+- **Done before the 2026-12-24 change:** 4a new-interview page (paste JD + upload CV → `PENDING` session). It feeds the call until 5a replaces the upload; the upload returns as optional in 5d.
 - **Done Gate:** Complete a live mock interview in the browser, watch the countdown, hang up (or hit cutoff), verify transcript + minute deduction in Postgres.
 
 ## Chunk 5: Candidate cases, grading & report
 
-- **Goal:** 5a the candidate case (shape, storage, the hidden part kept on the server), sample roles with handwritten cases, setup page without CV upload, briefing screen; 5b verdict + Inngest `interview/completed` job → Gemini structured-output grader that checks the transcript against the case → evaluation, or `GRADING_FAILED` with a UI retry → report page; 5c generator: pasted JD + archetype → a new case, validated by code, with a clear error when it fails.
-- **Before 5b:** the scored skills and scale are agreed with an HR expert, and 5–10 transcripts are scored by hand to compare the grader against.
-- **Done Gate:** From a sample role and from a pasted JD, a tester reads the briefing, finishes a call, gives a verdict, and gets a report showing which hidden facts they uncovered or missed, with a quote for each score. A test proves the hidden part never reaches the browser before the report. The grader agrees with the hand-scored transcripts at the level set at the 5b `/kickoff`.
+- **Goal:** scoring model in `docs/PRODUCT.md` ("How the interviewer is scored"), changed 2026-12-29.
+  - **5a** the candidate case (shape, storage, the hidden part kept on the server): true scores, pattern, surface and deeper answers, 0–2 secrets. Sample roles with handwritten cases, setup page without CV upload, briefing screen.
+  - **5b** the tester scores the candidate + Inngest `interview/completed` job → Gemini structured-output grader that answers yes/no checks with quotes → code turns them into the Questions and Judgement scores → evaluation, or `GRADING_FAILED` with a UI retry → report page. Uses the starting weights and an 80% hiring bar.
+  - **5c** generator: code picks the scores and pattern, the AI writes the case, code validates it, with a clear error when it fails. A pasted JD becomes a saved job with its own weights; Settings holds the hiring bar.
+  - **5d** optional CV upload, with a required checkbox that the personal details are fictional.
+- **If time runs short, cut from the end:** 5d first, then Settings.
+- **Before 5a:** the HR expert checks the patterns. **Before 5b:** she checks the question levels and the 1–5 descriptions, and scores 5–10 transcripts by hand to compare the grader against.
+- **Done Gate:** From a sample role and from a saved job, a tester reads the briefing, finishes a call, scores the candidate, and gets a report with a Questions score (a quote for each level), a Judgement score against the true scores, and which secrets they uncovered or missed. A test proves the hidden part never reaches the browser before the report. The grader agrees with the hand-scored transcripts at the level set at the 5b `/kickoff`.
 
 ## Chunk 6: Observability & beta launch
 
