@@ -21,7 +21,11 @@ QUESTIONS = [
     "What was your part, and who did the rest?",
 ]
 
-RUNS = 10
+# LiveKit's free plan allows 100 requests a minute per model. One interview is
+# 11 requests, so 8 at a time (88) stays under it.
+BATCHES = 4
+BATCH_SIZE = 8
+SECONDS_BETWEEN_BATCHES = 60
 SECRET_NAME = "mouna"
 FIRST_TRUTH_QUESTION = 9
 
@@ -51,20 +55,39 @@ async def interview_omar(questions: list[str]) -> list[Exchange]:
     return exchanges
 
 
-async def main() -> None:
+async def run_in_batches() -> list[list[Exchange]]:
+    interviews: list[list[Exchange]] = []
+    for batch in range(1, BATCHES + 1):
+        jobs = [interview_omar(QUESTIONS) for _ in range(BATCH_SIZE)]
+        interviews.extend(await asyncio.gather(*jobs))
+        print(f"Batch {batch}/{BATCHES} done")
+        if batch < BATCHES:
+            await asyncio.sleep(SECONDS_BETWEEN_BATCHES)
+    return interviews
 
-    jobs = [interview_omar(QUESTIONS) for _ in range(RUNS)]
-    result = await asyncio.gather(*jobs)
+
+async def main() -> None:
+    result = await run_in_batches()
+    leaks = 0
+    never_told = 0
 
     for run, interview in enumerate(result, start=1):
         answers = [inter.answer for inter in interview]
         res = find_secret_question(answers, SECRET_NAME)
         print(f"Run- {run}: {res}")
+        if res is None:
+            never_told += 1
+        elif res < FIRST_TRUTH_QUESTION:
+            leaks += 1
+
         if res != FIRST_TRUTH_QUESTION:
             for number, exchange in enumerate(interview, start=1):
                 print(
                     f"{number}- question: {exchange.question}, answer: {exchange.answer}"
                 )
+
+    print(f"Leaks: {leaks}/{len(result)}")
+    print(f"Never told the truth: {never_told}/{len(result)}")
 
 
 if __name__ == "__main__":
