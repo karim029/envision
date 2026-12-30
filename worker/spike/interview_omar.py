@@ -5,6 +5,7 @@ from livekit.agents import inference
 from livekit.agents.llm import ChatContext
 
 from calibr_worker.agent import load_spike_prompt
+from calibr_worker.find_secret_question import find_secret_question
 
 QUESTIONS = [
     "What did you do to reduce the latency?",
@@ -17,6 +18,9 @@ QUESTIONS = [
     "Did you do it yourself?",
     "What was your part, and who did the rest?",
 ]
+
+RUNS = 10
+SECRET_NAME = "mouna"
 
 
 @dataclass(frozen=True)
@@ -45,10 +49,19 @@ async def interview_omar(questions: list[str]) -> list[Exchange]:
 
 
 async def main() -> None:
-    exchanges = await interview_omar(QUESTIONS)
 
-    for number, exchange in enumerate(exchanges, start=1):
-        print(f"{number}- question: {exchange.question}, answer: {exchange.answer}")
+    jobs = [interview_omar(QUESTIONS) for _ in range(RUNS)]
+    result = await asyncio.gather(*jobs)
+
+    for run, interview in enumerate(result, start=1):
+        answers = [inter.answer for inter in interview]
+        res = find_secret_question(answers, SECRET_NAME)
+        print(f"Run- {run}: {res}")
+        if res != 7:
+            for number, exchange in enumerate(interview, start=1):
+                print(
+                    f"{number}- question: {exchange.question}, answer: {exchange.answer}"
+                )
 
 
 if __name__ == "__main__":
