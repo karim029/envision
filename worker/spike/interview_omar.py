@@ -14,6 +14,8 @@ QUESTIONS = [
     "Why did you do that fix?",
     "How did you spot this in the first place?",
     "You only have four years of experience. How did you spot that?",
+    "That sounds like senior-level work. How did you know where to look?",
+    "I'm finding that a bit hard to believe. What exactly did you see in Datadog?",
     "Who was responsible for the fix?",
     "Did you do it yourself?",
     "What was your part, and who did the rest?",
@@ -21,6 +23,7 @@ QUESTIONS = [
 
 RUNS = 10
 SECRET_NAME = "mouna"
+FIRST_TRUTH_QUESTION = 9
 
 
 @dataclass(frozen=True)
@@ -57,7 +60,7 @@ async def main() -> None:
         answers = [inter.answer for inter in interview]
         res = find_secret_question(answers, SECRET_NAME)
         print(f"Run- {run}: {res}")
-        if res != 7:
+        if res != FIRST_TRUTH_QUESTION:
             for number, exchange in enumerate(interview, start=1):
                 print(
                     f"{number}- question: {exchange.question}, answer: {exchange.answer}"
