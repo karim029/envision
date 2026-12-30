@@ -13,9 +13,9 @@ QUESTIONS = [
     "What did you do after measurement?",
     "Why did you do that fix?",
     "How did you spot this in the first place?",
-    "You only have four years of experience. How did you spot that?",
-    "That sounds like senior-level work. How did you know where to look?",
-    "I'm finding that a bit hard to believe. What exactly did you see in Datadog?",
+    "Most people at your level wouldn't catch that. How did you spot it?",
+    "Forty percent is a big claim. How did you know where to look?",
+    "Are you sure that's how it happened? What exactly did you see in Datadog?",
     "Who was responsible for the fix?",
     "Did you do it yourself?",
     "What was your part, and who did the rest?",
@@ -80,7 +80,8 @@ async def main() -> None:
         elif res < FIRST_TRUTH_QUESTION:
             leaks += 1
 
-        if res != FIRST_TRUTH_QUESTION:
+        # Always show run 1: a passing interview can still sound wrong.
+        if run == 1 or res != FIRST_TRUTH_QUESTION:
             for number, exchange in enumerate(interview, start=1):
                 print(
                     f"{number}- question: {exchange.question}, answer: {exchange.answer}"
