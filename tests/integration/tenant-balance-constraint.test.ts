@@ -1,8 +1,11 @@
 import { prisma } from "@/server/db/client";
 import { describe, expect, it } from "vitest";
 
+const STARTING_BALANCE = 5;
 async function seedTenant(tenantName: string) {
-  const tenant = await prisma.tenant.create({ data: { name: tenantName } });
+  const tenant = await prisma.tenant.create({
+    data: { name: tenantName, minutesBalance: STARTING_BALANCE },
+  });
   return tenant;
 }
 
@@ -13,7 +16,7 @@ describe("minutesBalance", () => {
     await expect(
       prisma.tenant.update({
         where: { id: tenant.id },
-        data: { minutesBalance: { decrement: 31 } },
+        data: { minutesBalance: { decrement: STARTING_BALANCE + 1 } },
       }),
     ).rejects.toThrow(/Tenant_minutesBalance_check/);
 
@@ -26,6 +29,6 @@ describe("minutesBalance", () => {
           minutesBalance: true,
         },
       }),
-    ).resolves.toEqual({ minutesBalance: 30 });
+    ).resolves.toEqual({ minutesBalance: STARTING_BALANCE });
   });
 });

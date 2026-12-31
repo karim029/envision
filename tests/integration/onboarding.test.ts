@@ -1,5 +1,5 @@
 // Chunk 1 Done Gate: signing up with a valid invite link creates a DEMO tenant with
-// 30 minutes and an ADMIN user; invalid, used or expired invites are rejected.
+// 90 minutes and an ADMIN user; invalid, used or expired invites are rejected.
 import { createHash, randomBytes, randomUUID } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { prisma } from "@/server/db/client";
@@ -39,7 +39,7 @@ function signupInput(
 }
 
 describe("onboardTenant", () => {
-  it("creates a DEMO tenant with 30 minutes and an ADMIN user for a valid invite", async () => {
+  it("creates a DEMO tenant with 90 minutes and an ADMIN user for a valid invite", async () => {
     const { token, inviteId } = await seedInvite();
     const input = signupInput(token, { email: "hr.lead@acme.test" });
 
@@ -54,7 +54,7 @@ describe("onboardTenant", () => {
     expect(tenant).toMatchObject({
       name: "Acme Corp",
       planTier: "DEMO",
-      minutesBalance: 30,
+      minutesBalance: 90,
     });
 
     const user = await prisma.user.findUniqueOrThrow({
