@@ -554,4 +554,28 @@ describe("startCall", () => {
       endsAt: endsAt,
     });
   });
+  it("returns ended if the endsAt time expired", async () => {
+    const ctx = await seedUser();
+    const endsAt = new Date(Date.now() - 60_000);
+    const session = await seedExistingSession(
+      ctx,
+      SessionStatus.IN_PROGRESS,
+      endsAt,
+    );
+    await expect(startCall(ctx, { sessionId: session })).resolves.toEqual({
+      result: "ended",
+    });
+  });
+  it("returns ended if the session is already completed", async () => {
+    const ctx = await seedUser();
+    const endsAt = new Date(Date.now() + 14 * 60_000);
+    const session = await seedExistingSession(
+      ctx,
+      SessionStatus.COMPLETED,
+      endsAt,
+    );
+    await expect(startCall(ctx, { sessionId: session })).resolves.toEqual({
+      result: "ended",
+    });
+  });
 });

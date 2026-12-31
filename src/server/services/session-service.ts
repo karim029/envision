@@ -275,6 +275,7 @@ export async function startCall(
         endsAt: endsAt,
       };
     }
+    throw new Error("TODO: implement");
   }
 
   if (
@@ -287,5 +288,7 @@ export async function startCall(
       endsAt: session.endsAt,
     };
   }
-  throw new Error("TODO: implement");
+  return {
+    result: "ended",
+  };
 }
