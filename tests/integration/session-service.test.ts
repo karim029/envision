@@ -9,6 +9,7 @@ import {
   startCall,
 } from "@/server/services/session-service";
 import { MIN_JD_CHARS } from "@/server/services/jd-service";
+import { id } from "zod/v4/locales";
 
 /** The `ctx` a service receives: who is calling, as requireAuthContext() would resolve it. */
 type TestCtx = { tenantId: string; userId: string };
@@ -461,6 +462,26 @@ describe("startCall", () => {
     const wrongCompany = { tenantId: ctx_B.tenantId, userId: ctx_A.userId };
     await expect(
       startCall(wrongCompany, { sessionId: sessionId }),
+    ).resolves.toEqual({ result: "not_found" });
+    await expect(readStatus(sessionId)).resolves.toBe(SessionStatus.PENDING);
+  });
+
+  it("returns not found when a different user under the same company tries to start the call", async () => {
+    const ctx_A = await seedUser();
+    const sessionId = await seedExistingSession(ctx_A, SessionStatus.PENDING);
+    const user = await prisma.user.create({
+      data: {
+        email: "collegue@test.com",
+        tenantId: ctx_A.tenantId,
+        id: randomUUID(),
+      },
+      select: {
+        id: true,
+      },
+    });
+    const wrongUser = { tenantId: ctx_A.tenantId, userId: user.id };
+    await expect(
+      startCall(wrongUser, { sessionId: sessionId }),
     ).resolves.toEqual({ result: "not_found" });
     await expect(readStatus(sessionId)).resolves.toBe(SessionStatus.PENDING);
   });
