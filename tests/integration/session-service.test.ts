@@ -578,4 +578,23 @@ describe("startCall", () => {
       result: "ended",
     });
   });
+  it("returns can_join for 5 starts at the same moment", async () => {
+    const ctx = await seedUser();
+    const session = await seedExistingSession(ctx, SessionStatus.PENDING);
+    const results = await Promise.all(
+      Array.from({ length: 5 }, () => startCall(ctx, { sessionId: session })),
+    );
+    const saved = await prisma.interviewSession.findUniqueOrThrow({
+      select: {
+        endsAt: true,
+      },
+      where: {
+        id: session,
+      },
+    });
+    expect(saved.endsAt).not.toBeNull();
+    for (const result of results) {
+      expect(result).toEqual({ result: "can_join", endsAt: saved.endsAt });
+    }
+  });
 });

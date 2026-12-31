@@ -275,7 +275,7 @@ export async function startCall(
         endsAt: endsAt,
       };
     }
-    throw new Error("TODO: implement");
+    return await startCall(ctx, input);
   }
 
   if (
