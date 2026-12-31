@@ -454,4 +454,14 @@ describe("startCall", () => {
       result: "not_found",
     });
   });
+  it("returns not found when using another company sessionId", async () => {
+    const ctx_A = await seedUser();
+    const sessionId = await seedExistingSession(ctx_A, SessionStatus.PENDING);
+    const ctx_B = await seedUser();
+    const wrongCompany = { tenantId: ctx_B.tenantId, userId: ctx_A.userId };
+    await expect(
+      startCall(wrongCompany, { sessionId: sessionId }),
+    ).resolves.toEqual({ result: "not_found" });
+    await expect(readStatus(sessionId)).resolves.toBe(SessionStatus.PENDING);
+  });
 });
