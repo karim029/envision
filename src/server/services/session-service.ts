@@ -222,6 +222,7 @@ export async function startCall(
     select: {
       status: true,
       id: true,
+      endsAt: true,
 
       tenant: {
         select: {
@@ -274,6 +275,17 @@ export async function startCall(
         endsAt: endsAt,
       };
     }
+  }
+
+  if (
+    session.status === SessionStatus.IN_PROGRESS &&
+    session.endsAt !== null &&
+    session.endsAt > new Date(Date.now())
+  ) {
+    return {
+      result: "can_join",
+      endsAt: session.endsAt,
+    };
   }
   throw new Error("TODO: implement");
 }

@@ -43,6 +43,7 @@ async function seedUser({
 async function seedExistingSession(
   ctx: TestCtx,
   status: SessionStatus,
+  endsAt?: Date,
 ): Promise<string> {
   const session = await prisma.interviewSession.create({
     data: {
@@ -52,6 +53,7 @@ async function seedExistingSession(
       // Tests that seed sessions never read the documents; any text satisfies NOT NULL.
       cvText: "test cv",
       jdText: "test jd",
+      endsAt,
     },
   });
   return session.id;
@@ -538,5 +540,18 @@ describe("startCall", () => {
     expect(callResult.endsAt.getTime()).toBeLessThanOrEqual(
       after + eightMinutesMs,
     );
+  });
+  it("returns can_join if the session is IN_PROGRESS and there are minutes left even if the balance is 0", async () => {
+    const ctx = await seedUser({ startingBalance: 0 });
+    const endsAt = new Date(Date.now() + 14 * 60_000);
+    const session = await seedExistingSession(
+      ctx,
+      SessionStatus.IN_PROGRESS,
+      endsAt,
+    );
+    await expect(startCall(ctx, { sessionId: session })).resolves.toEqual({
+      result: "can_join",
+      endsAt: endsAt,
+    });
   });
 });
