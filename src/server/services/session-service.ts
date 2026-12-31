@@ -194,3 +194,28 @@ export async function createInterviewSession(
     throw error;
   }
 }
+
+export type StartCallInput = {
+  sessionId: string;
+};
+export type StartCallResult =
+  | {
+      result: "can_join";
+      endsAt: Date;
+    }
+  | {
+      result: "ended";
+    }
+  | {
+      result: "out_of_minutes";
+    }
+  | {
+      result: "not_found";
+    };
+
+export async function startCall(
+  ctx: Pick<AuthContext, "tenantId" | "userId">,
+  input: StartCallInput,
+): Promise<StartCallResult> {
+  throw new Error("TODO: implement");
+}
