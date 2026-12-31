@@ -249,8 +249,12 @@ export async function startCall(
   }
   if (session.status === SessionStatus.PENDING) {
     const limit = PLAN_CONFIG[session.tenant.planTier];
+    const callMinutes = Math.min(
+      limit.maxMinutesPerInterview,
+      session.tenant.minutesBalance,
+    );
     const endsAt = new Date(
-      Date.now() + ONE_MINUTE_IN_MILLISECONDS * limit.maxMinutesPerInterview,
+      Date.now() + ONE_MINUTE_IN_MILLISECONDS * callMinutes,
     );
     const row = await prisma.interviewSession.updateMany({
       where: {

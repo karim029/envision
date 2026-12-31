@@ -14,6 +14,7 @@ import { MIN_JD_CHARS } from "@/server/services/jd-service";
 type TestCtx = { tenantId: string; userId: string };
 
 const demoCallMs = 20 * 60_000;
+const eightMinutesMs = 8 * 60_000;
 
 /** A tenant with `startingBalance` minutes and one user in it. */
 async function seedUser({
@@ -521,5 +522,21 @@ describe("startCall", () => {
       },
     });
     expect(saved.endsAt).toEqual(callResult.endsAt);
+  });
+  it("returns can_join and the minutes left if the balance is less than the plan maximum call limit", async () => {
+    const ctx = await seedUser({ startingBalance: 8 });
+    const session = await seedExistingSession(ctx, SessionStatus.PENDING);
+    const before = Date.now();
+    const callResult = await startCall(ctx, { sessionId: session });
+    const after = Date.now();
+    if (callResult.result !== "can_join") {
+      throw new Error(`expected can_join, got ${callResult.result}`);
+    }
+    expect(callResult.endsAt.getTime()).toBeGreaterThanOrEqual(
+      before + eightMinutesMs,
+    );
+    expect(callResult.endsAt.getTime()).toBeLessThanOrEqual(
+      after + eightMinutesMs,
+    );
   });
 });
