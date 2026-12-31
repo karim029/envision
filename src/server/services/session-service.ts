@@ -4,9 +4,10 @@ import { validateJd, type JdValidationResult } from "./jd-service";
 import { parseCv, type ParseCvResult } from "./cv-parser-service";
 import type { AuthContext } from "./auth-context-service";
 import { Prisma } from "@/generated/prisma/client";
+import { PLAN_CONFIG } from "./plan-config";
 
 const ONE_MINUTE_IN_SECONDS = 60;
-
+const ONE_MINUTE_IN_MILLISECONDS = 60_000;
 export function minutesForDuration(seconds: number): number {
   if (seconds < 0) {
     throw new Error("Negative numbers are not valid");
@@ -220,9 +221,12 @@ export async function startCall(
   const session = await prisma.interviewSession.findUnique({
     select: {
       status: true,
+      id: true,
+
       tenant: {
         select: {
           minutesBalance: true,
+          planTier: true,
         },
       },
     },
@@ -242,6 +246,30 @@ export async function startCall(
     return {
       result: "out_of_minutes",
     };
+  }
+  if (session.status === SessionStatus.PENDING) {
+    const limit = PLAN_CONFIG[session.tenant.planTier];
+    const endsAt = new Date(
+      Date.now() + ONE_MINUTE_IN_MILLISECONDS * limit.maxMinutesPerInterview,
+    );
+    const row = await prisma.interviewSession.updateMany({
+      where: {
+        id: session.id,
+        tenantId: ctx.tenantId,
+        userId: ctx.userId,
+        status: SessionStatus.PENDING,
+      },
+      data: {
+        status: SessionStatus.IN_PROGRESS,
+        endsAt: endsAt,
+      },
+    });
+    if (row.count === 1) {
+      return {
+        result: "can_join",
+        endsAt: endsAt,
+      };
+    }
   }
   throw new Error("TODO: implement");
 }

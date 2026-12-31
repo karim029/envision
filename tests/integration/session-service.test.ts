@@ -13,6 +13,8 @@ import { MIN_JD_CHARS } from "@/server/services/jd-service";
 /** The `ctx` a service receives: who is calling, as requireAuthContext() would resolve it. */
 type TestCtx = { tenantId: string; userId: string };
 
+const demoCallMs = 20 * 60_000;
+
 /** A tenant with `startingBalance` minutes and one user in it. */
 async function seedUser({
   tenantName = "test tenant",
@@ -493,5 +495,31 @@ describe("startCall", () => {
       result: "out_of_minutes",
     });
     await expect(readStatus(session)).resolves.toBe(SessionStatus.PENDING);
+  });
+  it("returns can_join when there is enough balance and saves the endsAt time", async () => {
+    const ctx = await seedUser({ startingBalance: 90 });
+    const session = await seedExistingSession(ctx, SessionStatus.PENDING);
+    const before = Date.now();
+    const callResult = await startCall(ctx, { sessionId: session });
+    const after = Date.now();
+    if (callResult.result !== "can_join") {
+      throw new Error(`expected can_join, got ${callResult.result}`);
+    }
+    await expect(readStatus(session)).resolves.toBe(SessionStatus.IN_PROGRESS);
+    expect(callResult.endsAt.getTime()).toBeGreaterThanOrEqual(
+      before + demoCallMs,
+    );
+    expect(callResult.endsAt.getTime()).toBeLessThanOrEqual(after + demoCallMs);
+    const saved = await prisma.interviewSession.findUniqueOrThrow({
+      select: {
+        endsAt: true,
+      },
+      where: {
+        id: session,
+        tenantId: ctx.tenantId,
+        userId: ctx.userId,
+      },
+    });
+    expect(saved.endsAt).toEqual(callResult.endsAt);
   });
 });
