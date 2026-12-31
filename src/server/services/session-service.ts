@@ -220,6 +220,11 @@ export async function startCall(
   const session = await prisma.interviewSession.findUnique({
     select: {
       status: true,
+      tenant: {
+        select: {
+          minutesBalance: true,
+        },
+      },
     },
     where: {
       id: input.sessionId,
@@ -230,6 +235,13 @@ export async function startCall(
   if (!session) {
     return { result: "not_found" };
   }
-
+  if (
+    session.tenant.minutesBalance === 0 &&
+    session.status === SessionStatus.PENDING
+  ) {
+    return {
+      result: "out_of_minutes",
+    };
+  }
   throw new Error("TODO: implement");
 }

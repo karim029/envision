@@ -9,7 +9,6 @@ import {
   startCall,
 } from "@/server/services/session-service";
 import { MIN_JD_CHARS } from "@/server/services/jd-service";
-import { id } from "zod/v4/locales";
 
 /** The `ctx` a service receives: who is calling, as requireAuthContext() would resolve it. */
 type TestCtx = { tenantId: string; userId: string };
@@ -484,5 +483,15 @@ describe("startCall", () => {
       startCall(wrongUser, { sessionId: sessionId }),
     ).resolves.toEqual({ result: "not_found" });
     await expect(readStatus(sessionId)).resolves.toBe(SessionStatus.PENDING);
+  });
+
+  it("returns out_of_minutes if the balance is 0 and the session is pending", async () => {
+    const ctx = await seedUser({ startingBalance: 0 });
+    const session = await seedExistingSession(ctx, SessionStatus.PENDING);
+
+    await expect(startCall(ctx, { sessionId: session })).resolves.toEqual({
+      result: "out_of_minutes",
+    });
+    await expect(readStatus(session)).resolves.toBe(SessionStatus.PENDING);
   });
 });
