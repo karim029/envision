@@ -2,6 +2,10 @@
 
 Short answers you gave in `/ship-user`, kept so you can see progress. Newest first. `/ship-user` adds 1 line per question at the top; the matching status changes go in `docs/LEARNING.md`.
 
+- 2026-12-31 · 4b persona harness · _10 runs gave 2 leaks, 32 gave 16; was the fix luck?_ Right (10 is too small to tell the prompt from chance; two batches agreed). Added: he would have concluded the change made Omar worse; the drop was huge, and the second batch used doubts Omar had never seen.
+- 2026-12-31 · 4b persona harness · _Deleting the line that saves Omar's answer:_ mostly right (he forgets his answers and responds differently). Added: no tool warns you, because the code is still valid; only you know what the conversation should be.
+- 2026-12-31 · 4b persona harness · _Testing the next candidate:_ right, without help (keep the loop, change the questions and the secret, use an LLM judge). Added: the judge gets the secret too, and is itself checked against answers a person marked.
+
 - 2026-12-29 · 4b voice spike · _Why facts worked better than the dodge rule:_ mostly right (content and a scenario instead of a rule). Added: the rule only said what not to say, and the truth was the only detail he had, so he used it; once the facts run out, he goes back to it.
 - 2026-12-29 · 4b voice spike · _`min_delay` from 1.5 to 0.5:_ right (faster, but he interrupts pauses). Added: a latency budget is choosing where to spend the wait, and in an interview interrupting is worse than being a bit slow.
 - 2026-12-29 · 4b voice spike · _A leak check that also works for the next candidate:_ partly (more keywords, like "senior teammate"). Corrected: check the meaning with an LLM judge that gets the hidden fact and the answer; the check stays the same and only the fact changes. Keywords stay as a cheap first look.

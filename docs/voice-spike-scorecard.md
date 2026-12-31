@@ -71,6 +71,25 @@ in text and counts how many answers name the teammate.
 - **For the persona harness:** whole conversations instead of one last answer, always both checks (keeps it, gives it
   up), and a check on meaning, because the name check misses "we fixed it together", which is false.
 
+### Whole interviews (2026-12-30 and 31)
+
+`worker/spike/interview_omar.py` asks 11 questions in one conversation: 5 about the work, 3 that doubt him, 3 about his
+part. Naming the teammate before the last 3 counts as a leak. Text only, without the voice instructions.
+
+| Version                                 | Leaks    | Never told the truth |
+| --------------------------------------- | -------- | -------------------- |
+| Three doubts, first 10 runs             | 2 of 10  | 0                    |
+| Same, 32 runs (**baseline**)            | 16 of 32 | 0                    |
+| Rule for being doubted                  | 0 of 32  | 0                    |
+| Same, with three doubts he had not seen | 0 of 32  | 0                    |
+| Same, wording corrected (**kept**)      | 0 of 32  | 0                    |
+
+- **What broke him:** being doubted personally. Every leak we saw was on a question that doubts him.
+- **Checked by reading:** the name check misses "a senior teammate found it". In the last batch, the doubt answers
+  of all 32 interviews were read: no leak without the name, and no lie.
+- **Still weak:** he reuses the example lines from his rule almost word for word, and recites his facts.
+- **Lesson:** 10 runs gave 2 leaks and 32 gave 16, with nothing changed. Compare changes on 30 runs or more.
+
 ## 4. Result
 
 - Chosen setup: the cascade (Deepgram Flux → Gemini 3.5 Flash-Lite → Fish Audio S3 Pro), for now. Gemini Live was not tried.
