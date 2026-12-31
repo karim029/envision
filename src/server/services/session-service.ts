@@ -217,5 +217,19 @@ export async function startCall(
   ctx: Pick<AuthContext, "tenantId" | "userId">,
   input: StartCallInput,
 ): Promise<StartCallResult> {
+  const session = await prisma.interviewSession.findUnique({
+    select: {
+      status: true,
+    },
+    where: {
+      id: input.sessionId,
+      tenantId: ctx.tenantId,
+      userId: ctx.userId,
+    },
+  });
+  if (!session) {
+    return { result: "not_found" };
+  }
+
   throw new Error("TODO: implement");
 }

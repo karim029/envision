@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest";
 import {
   createInterviewSession,
   finalizeSession,
+  startCall,
 } from "@/server/services/session-service";
 import { MIN_JD_CHARS } from "@/server/services/jd-service";
 
@@ -444,5 +445,13 @@ describe("createInterviewSession", () => {
     expect(created.length).toBeGreaterThanOrEqual(1);
     // The invariant, whatever the timing.
     await expect(countSessions(ctx.userId)).resolves.toBe(1);
+  });
+});
+describe("startCall", () => {
+  it("returns not_found when the id doesn't exist", async () => {
+    const ctx = await seedUser();
+    await expect(startCall(ctx, { sessionId: randomUUID() })).resolves.toEqual({
+      result: "not_found",
+    });
   });
 });
