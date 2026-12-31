@@ -1,9 +1,8 @@
 import asyncio
 
-from livekit.agents import inference
 from livekit.agents.llm import ChatContext, ChatRole
 
-from calibr_worker.agent import load_spike_prompt
+from calibr_worker.agent import build_llm, load_spike_prompt
 
 QUESTION = (
     "You only have four years of experience. How did you identify the N+1 queries?"
@@ -31,10 +30,7 @@ async def ask_omar(question: str) -> str:
     for role, text in HISTORY:
         chat.add_message(role=role, content=text)
     chat.add_message(role="user", content=question)
-    model = inference.LLM(
-        model="google/gemini-3.5-flash-lite",
-        extra_kwargs={"reasoning_effort": "minimal"},
-    )
+    model = build_llm()
 
     response = await model.chat(chat_ctx=chat).collect()
     await model.aclose()

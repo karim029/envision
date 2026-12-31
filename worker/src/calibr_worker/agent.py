@@ -21,13 +21,19 @@ def load_spike_prompt() -> str:
     return res
 
 
+def build_llm() -> inference.LLM:
+    """Omar's language model. The spike scripts use it too, so they always test
+    the same model as the live call."""
+    return inference.LLM(
+        model="google/gemini-3.5-flash-lite",
+        extra_kwargs={"reasoning_effort": "minimal"},
+    )
+
+
 def build_session() -> AgentSession[None]:
     return AgentSession(
         stt=deepgram.STTv2(model="flux-general-en"),
-        llm=inference.LLM(
-            model="google/gemini-3.5-flash-lite",
-            extra_kwargs={"reasoning_effort": "minimal"},
-        ),
+        llm=build_llm(),
         tts=inference.TTS(
             model="fishaudio/s3-pro",
             voice="07b24b514d844d589e8fd3d68ca15bd4",

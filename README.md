@@ -8,14 +8,14 @@ I'm Karim, and I'm building Calibr as a startup. The code is public so you can s
 
 > **Status: in development**, before the first invite-only beta with HR teams. `envision` is the internal codename.
 
-| Part                                                                    | Status                  |
-| ----------------------------------------------------------------------- | ----------------------- |
-| Invite-only signup, login, companies kept separate                      | Works                   |
-| Creating an interview from a job description, with a free-minutes limit | Works                   |
-| Live voice call with one handwritten candidate                          | Prototype, runs locally |
-| Automatic tests that the candidate keeps a secret until asked well      | Next                    |
-| Voice call inside the web app                                           | Planned                 |
-| Generated candidates, scoring and the report                            | Planned                 |
+| Part                                                                    | Status                   |
+| ----------------------------------------------------------------------- | ------------------------ |
+| Invite-only signup, login, companies kept separate                      | Works                    |
+| Creating an interview from a job description, with a free-minutes limit | Works                    |
+| Live voice call with one handwritten candidate                          | Prototype, runs locally  |
+| Automatic tests that the candidate keeps a secret until asked well      | Works for that candidate |
+| Voice call inside the web app                                           | Planned                  |
+| Generated candidates, scoring and the report                            | Planned                  |
 
 ## How it fits together
 
